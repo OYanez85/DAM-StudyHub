@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>05 DHCP NAT y gateway | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>05 DHCP NAT y gateway</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/ccst_networking/05_DHCP_NAT_y_gateway.md">Archivo Markdown original exportado</a></p>
+<h1>DHCP, NAT y puerta de enlace</h1>
+<blockquote>
+<p>Sistemas Informáticos · CCST Networking · DAM StudyHub</p>
+</blockquote>
+<h2>Apuntes de estudio complementarios</h2>
+<p>DHCP asigna parámetros de red. Secuencia inicial habitual DORA: Discover, Offer, Request, ACK. Usa UDP 67/68. Un cliente necesita IP, prefijo y, para redes remotas, una ruta; DNS permite resolver nombres.</p>
+<p>NAT traduce direcciones; PAT permite compartir una dirección mediante puertos. NAT no equivale a un firewall. El gateway predeterminado es el siguiente salto para destinos sin ruta más específica.</p>
+<pre><code class="language-bash">ip addr
+ip route
+ip route get 1.1.1.1
+</code></pre>
+<p><strong>Diagnóstico:</strong> si un host alcanza vecinos pero no destinos remotos, revisa su gateway, el encaminamiento y las políticas de filtrado.</p>
+<h2>Prácticas del material Cisco Networking Essentials 3.0</h2>
+<p>Los objetivos y preguntas siguientes proceden de las guías del ZIP del proyecto. Los apuntes anteriores son explicaciones complementarias, no transcripciones oficiales.</p>
+<h3>11.2.3 — Packet Tracer: Configurar DHCP en un enrutador inalámbrico</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Conectar 3 PC a un enrutador inalámbrico</li>
+<li>Cambiar la configuración del DHCP a un rango de red específico</li>
+<li>Configurar los clientes para obtener su dirección mediante DHCP</li>
+</ul>
+<p>Fuente: <code>11.2.3 Packet Tracer - Configure DHCP on a Wireless Router.docx</code>.</p>
+<h3>12.2.2 — Packet Tracer: Examinar NAT en un enrutador inalámbrico</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Examinar la configuración NAT en un router inalámbrico</li>
+<li>Configurar 4 PC para que se conecten a un router inalámbrico mediante DHCP</li>
+<li>Examinar el tráfico que atraviesa la red mediante NAT</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Es una dirección privada o una pública?</li>
+<li>¿Son direcciones privadas o públicas?</li>
+</ul>
+<p>Fuente: <code>12.2.2 Packet Tracer - Examine NAT on a Wireless Router.docx</code>.</p>
+<h3>28.4.5 — Packet Tracer: Solución de problemas del gateway predeterminado</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Parte 1: Verificar el registro de la red y descartar problemas</li>
+<li>Parte 2: Implementar, verificar y registrar las soluciones</li>
+</ul>
+<p><strong>Secuencia de trabajo indicada:</strong></p>
+<ul>
+<li>Parte 1: Verificar el registro de la red y descartar problemas</li>
+<li>Parte 2: Implementar, verificar y registrar las soluciones</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Se realizó correctamente?</li>
+</ul>
+<p>Fuente: <code>28.4.5 Packet Tracer - Troubleshoot Default Gateway Issues.docx</code>.</p>
+<h2>Registro de aprendizaje</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Leer y comprender los conceptos.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizar las prácticas disponibles.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Registrar comandos, resultados y errores.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Responder las preguntas sin consultar los apuntes.</li>
+</ul>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

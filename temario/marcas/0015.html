@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unidad 03 - Tema 01 - Hojas de estilo CSS | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Unidad 03 - Tema 01 - Hojas de estilo CSS</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/marcas/03%20-%20CSS3/Unidad%2003%20-%20Tema%2001%20-%20Hojas%20de%20estilo%20CSS.md">Archivo Markdown original exportado</a></p>
+<hr />
+<p>tags:</p>
+<ul>
+<li>examen</li>
+<li>unidad-03</li>
+<li>tema-01</li>
+<li>css3</li>
+<li>material-profesor
+estado: pendiente
+fuente: Capturas del apartado «5. Hojas de estilo CSS», facilitadas el 27 y el 28-11-2026
+tipo: apuntes-y-preguntas</li>
+</ul>
+<hr />
+<h1>Unidad 03 · Tema 01 — Hojas de estilo CSS</h1>
+<aside class="study-callout"><div class="study-callout-title">Alcance del tema</div><p>Apuntes de <strong>Unidad 03, Tema 01</strong>, elaborados a partir de las capturas del apartado «5. Hojas de estilo CSS», aportadas el 27 y 28 de noviembre de 2026. Se cubren la introducción, compatibilidad entre navegadores, maneras de aplicar CSS, vinculación a archivos externos, reglas CSS, reglas <code>@</code>, unidades de medida y el inicio de <strong>D. Propiedades de CSS (D.1 Color y fondo)</strong>. La tabla D.1 se muestra solo parcialmente en la última captura; sus filas posteriores quedan pendientes. Las preguntas propuestas <strong>no están confirmadas por el profesor</strong>.</p>
+</aside>
+<p><strong>Navegación:</strong> [[Inicio]] · [[Apuntes - CSS3]] · [[Preguntas - CSS3]]</p>
+<h2>Índice</h2>
+<ul>
+<li>[[#1. Qué es CSS|1. Qué es CSS]]</li>
+<li>[[#2. Ventajas de utilizar hojas de estilo|2. Ventajas]]</li>
+<li>[[#3. CSS3 y sus capacidades|3. CSS3]]</li>
+<li>[[#4. A. Soporte de CSS en los navegadores|4. Compatibilidad]]</li>
+<li>[[#5. B. Cómo incluir CSS en un documento HTML5|5. Incluir CSS]]</li>
+<li>[[#6. Ejemplo 2 del profesor estilos CSS internos|6. Ejemplo de clase]]</li>
+<li>[[#B. Ampliación del estilo CSS externo|B. Estilo externo ampliado]]</li>
+<li>[[#C. Sintaxis CSS|C. Sintaxis CSS]]
+<ul>
+<li>[[#C.1 Reglas arroba|Reglas @]]</li>
+<li>[[#C.2 Reglas CSS ordinarias|Selectores y declaraciones]]</li>
+<li>[[#C.3 Unidades de medida|Unidades de medida]]</li>
+</ul>
+</li>
+<li>[[#D. Propiedades de CSS|D. Propiedades CSS]]
+<ul>
+<li>[[#D.1 Propiedades de color y fondo|D.1 Color y fondo]]</li>
+</ul>
+</li>
+<li>[[#7. Comparativa de las tres modalidades|7. Comparativa]]</li>
+<li>[[#8. Resumen de examen|8. Resumen]]</li>
+<li>[[#9. Preguntas tipo test|9. Tipo test]]</li>
+<li>[[#10. Verdadero o falso|10. Verdadero o falso]]</li>
+<li>[[#11. Preguntas de desarrollo|11. Desarrollo]]</li>
+<li>[[#12. Ejercicios prácticos|12. Prácticas]]</li>
+<li>[[#13. Seguimiento|13. Seguimiento]]</li>
+</ul>
+<hr />
+<h2>1. Qué es CSS</h2>
+<p><strong>CSS</strong> (<em>Cascading Style Sheets</em>, hojas de estilo en cascada) permite definir el <strong>aspecto visual</strong> de un documento. Según el material de clase, las hojas de estilo pueden utilizarse con documentos <strong>HTML / HTML5</strong> y también en contextos <strong>XML</strong>.</p>
+<p>El <strong>W3C</strong> (<em>World Wide Web Consortium</em>) es el organismo que publica recomendaciones para las hojas de estilo web que sirven de referencia a los navegadores.</p>
+<aside class="study-callout"><div class="study-callout-title">Idea de examen</div><p><strong>HTML proporciona estructura; CSS define la presentación.</strong> Es posible reutilizar una hoja CSS para modificar el aspecto de varias páginas.</p>
+</aside>
+<h2>2. Ventajas de utilizar hojas de estilo</h2>
+<p>En las capturas se enumeran <strong>cinco ventajas</strong>:</p>
+<ol>
+<li><strong>Control centralizado:</strong> una hoja de estilo puede cambiar el aspecto de todas las páginas de un sitio, simplificando las actualizaciones.</li>
+<li><strong>Accesibilidad:</strong> el usuario puede configurar o aplicar su propia hoja de estilo si el navegador y la página lo permiten.</li>
+<li><strong>Presentaciones alternativas:</strong> una misma página puede vincularse a estilos diferentes en función de las necesidades.</li>
+<li><strong>Código HTML más sencillo:</strong> al separar la presentación, se reduce la cantidad de código de estilo repetido en HTML.</li>
+<li><strong>Reutilización:</strong> la misma hoja de estilo puede utilizarse en varias páginas o sitios web.</li>
+</ol>
+<h2>3. CSS3 y sus capacidades</h2>
+<p>El material presenta <strong>CSS3</strong> e incluye entre sus posibilidades:</p>
+<ul>
+<li>Selectores adicionales y pseudoclases.</li>
+<li>Sombras.</li>
+<li>Esquinas redondeadas.</li>
+<li>Múltiples fondos.</li>
+<li>Animaciones.</li>
+<li>Transparencias.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Terminología del material</div><p>Los apuntes hablan de CSS3 como una «versión actual». Se conserva esa denominación por fidelidad al temario; no debes interpretar esta frase como una comprobación del estado actual de todas las especificaciones CSS.</p>
+</aside>
+<h2>4. A. Soporte de CSS en los navegadores</h2>
+<p>Los navegadores no siempre implementan las mismas características de CSS con el mismo grado de compatibilidad. Cada navegador utiliza un <strong>motor de renderizado</strong> para interpretar el código y presentar las páginas. El material insiste en comprobar que el diseño funciona con el navegador usado por el destinatario.</p>
+<h3>4.1. Tabla reproducida de los apuntes</h3>
+<table>
+<thead>
+<tr>
+<th>Navegador</th>
+<th>Motor indicado en las capturas</th>
+<th>Soporte de CSS3 descrito en clase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Chrome</td>
+<td>WebKit</td>
+<td>Selectores, pseudoclases y muchas propiedades</td>
+</tr>
+<tr>
+<td>Microsoft Edge</td>
+<td>WebView2</td>
+<td>Selectores, pseudoclases y muchas propiedades</td>
+</tr>
+<tr>
+<td>Firefox</td>
+<td>Gecko</td>
+<td>Selectores, pseudoclases y muchas propiedades</td>
+</tr>
+<tr>
+<td>Safari</td>
+<td>WebKit</td>
+<td>Selectores, pseudoclases y muchas propiedades</td>
+</tr>
+<tr>
+<td>Opera</td>
+<td>Presto</td>
+<td>Selectores, pseudoclases y muchas propiedades</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Tabla histórica del profesor</div><p>Los nombres de motor de esta tabla se han transcrito <strong>tal como aparecen en las capturas</strong>. Algunas asociaciones son históricas o están simplificadas. Úsala para identificar <strong>qué dice el material</strong>, no como inventario actualizado de los motores actuales.</p>
+</aside>
+<h3>4.2. Herramienta «Can I use»</h3>
+<p>Los apuntes recomiendan <strong><a href="https://caniuse.com/">Can I use</a></strong>, una herramienta que permite consultar:</p>
+<ul>
+<li>Si una propiedad o característica web está soportada por un navegador.</li>
+<li>Las versiones del navegador en las que se admite.</li>
+<li>Si el soporte es parcial o completo.</li>
+<li>Datos agregados de compatibilidad y uso.</li>
+</ul>
+<p><strong>Pregunta frecuente:</strong> ¿Para qué sirve <em>Can I use</em>? → Para <strong>consultar la compatibilidad</strong> de características web entre navegadores y versiones.</p>
+<h2>5. B. Cómo incluir CSS en un documento HTML5</h2>
+<p>Según los apuntes existen <strong>tres formas</strong>:</p>
+<ol>
+<li><strong>Estilo en línea</strong>: atributo <code>style</code> dentro del elemento HTML.</li>
+<li><strong>Estilo interno</strong>: elemento <code>&lt;style&gt;</code> situado habitualmente en el <code>&lt;head&gt;</code>.</li>
+<li><strong>Estilo externo</strong>: un fichero <code>.css</code> enlazado desde el HTML.</li>
+</ol>
+<h3>5.1. Estilo en línea</h3>
+<p>Se aplica directamente a un elemento mediante <code>style</code>.</p>
+<pre><code class="language-html">&lt;p style=&quot;color: blue;&quot;&gt;Esta es mi página&lt;/p&gt;
+</code></pre>
+<p><strong>Resultado esperado:</strong> el texto del párrafo se muestra en azul.</p>
+<ul>
+<li>Ventaja: útil para una modificación puntual.</li>
+<li>Limitación: es poco conveniente repetir el mismo estilo en muchos elementos.</li>
+<li>Referencia del material: <code>UN02_AP05_ejemplo_1.html</code> (archivo mencionado, no aportado).</li>
+</ul>
+<h3>5.2. Estilo CSS interno</h3>
+<p>Se escribe CSS dentro de la etiqueta <code>&lt;style&gt;</code> del <code>&lt;head&gt;</code>. Las reglas pueden aplicarse a todos los elementos seleccionados de la misma página.</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Ejemplo de CSS interno&lt;/title&gt;
+    &lt;style&gt;
+        body {
+            background-color: black;
+            color: blue;
+        }
+        p {
+            color: #ff0000;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;Este encabezado es azul.&lt;/h2&gt;
+    &lt;p&gt;Este párrafo es rojo.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p><strong>Interpretación:</strong></p>
+<ul>
+<li><code>background-color: black</code> establece un <strong>fondo negro</strong>.</li>
+<li><code>color: blue</code> en <code>body</code> establece el color de texto heredable <strong>azul</strong> por defecto.</li>
+<li><code>p { color: #ff0000; }</code> aplica el color <strong>rojo</strong> a los párrafos y prevalece sobre el color heredado de <code>body</code>.</li>
+</ul>
+<h3>5.3. Estilo CSS externo</h3>
+<p>Se crea un archivo de extensión <strong><code>.css</code></strong> que puede compartirse entre varias páginas. El HTML lo enlaza mediante <code>&lt;link&gt;</code> en la cabecera.</p>
+<p><strong><code>index.html</code></strong></p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;CSS externo&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Bienvenidos&lt;/h1&gt;
+    &lt;p&gt;Esta es mi página.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p><strong><code>estilos.css</code></strong></p>
+<pre><code class="language-css">body {
+    background-color: white;
+    color: blue;
+}
+
+p {
+    color: red;
+}
+</code></pre>
+<p><strong>Importante:</strong> ambos archivos deben estar en la misma carpeta para que <code>href=&quot;estilos.css&quot;</code> funcione tal como se muestra. Si el CSS está en una subcarpeta, la ruta deberá ajustarse.</p>
+<h2>6. Ejemplo 2 del profesor: estilos CSS internos</h2>
+<p>La quinta captura muestra el código fuente de <code>UN02_AP05_ejemplo_2.htm</code>. Esta es su estructura y comportamiento, con formato legible:</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;title&gt;Atributos CSS de color y fondo&lt;/title&gt;
+    &lt;style type=&quot;text/css&quot;&gt;
+        body { background-color: black; color: blue; }
+        p { color: #ff0000; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;El fondo es negro, el título y cualquier otro elemento que no sea un párrafo es azul&lt;/h2&gt;
+    &lt;p&gt;El texto del párrafo es rojo.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Selector / propiedad</th>
+<th>Qué modifica</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>body</code> + <code>background-color</code></td>
+<td>Fondo de la página</td>
+<td>Negro</td>
+</tr>
+<tr>
+<td><code>body</code> + <code>color</code></td>
+<td>Color de texto heredable</td>
+<td>Azul</td>
+</tr>
+<tr>
+<td><code>p</code> + <code>color</code></td>
+<td>Color de los párrafos</td>
+<td>Rojo (<code>#ff0000</code>)</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Detalle de sintaxis</div><p>Una regla CSS sigue la estructura <code>selector { propiedad: valor; }</code>. El atributo <code>type=&quot;text/css&quot;</code> del ejemplo es válido, pero en HTML5 normalmente se omite porque CSS es el tipo de estilo predeterminado.</p>
+</aside>
+<h2>B. Ampliación del estilo CSS externo</h2>
+<p>Las nuevas capturas continúan el apartado B de los apuntes. En una <strong>hoja externa</strong> el estilo se almacena en un archivo independiente con extensión <code>.css</code>, que puede utilizarse desde distintas páginas HTML. Esto separa <strong>estructura/contenido (HTML)</strong> y <strong>presentación (CSS)</strong>.</p>
+<h3>Enlazar CSS externo desde <code>head</code></h3>
+<p>El profesor muestra el siguiente ejemplo de cabecera. Se normalizan las comillas de <code>charset</code> para que el código sea válido:</p>
+<p><strong>Archivo <code>index.html</code></strong> (fragmento de la cabecera):</p>
+<pre><code class="language-html">&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;Mi página de prueba&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;
+&lt;/head&gt;
+</code></pre>
+<p><strong>Archivo <code>estilos.css</code>:</strong></p>
+<pre><code class="language-css">p {
+    color: blue;
+}
+</code></pre>
+<p>El efecto es que <strong>todos los párrafos</strong> seleccionados por <code>p</code> aparecen en azul (salvo que otras reglas prevalezcan). El archivo <code>estilos.css</code> debe estar en la ruta indicada por <code>href</code>.</p>
+<h3>Atributos de la etiqueta <code>link</code></h3>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Significado en los apuntes</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rel</code></td>
+<td>Relación entre el recurso enlazado y el documento HTML.</td>
+<td><code>rel=&quot;stylesheet&quot;</code> identifica una hoja de estilo.</td>
+</tr>
+<tr>
+<td><code>href</code></td>
+<td>Dirección URL absoluta o relativa del recurso externo.</td>
+<td><code>href=&quot;estilos.css&quot;</code></td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>Tipo MIME del recurso enlazado. En HTML5 no es necesario para CSS, porque CSS es el tipo por defecto de las hojas de estilo.</td>
+<td><code>type=&quot;text/css&quot;</code> (opcional)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ejemplo completo opcional:</strong></p>
+<pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; type=&quot;text/css&quot; href=&quot;estilos.css&quot;&gt;
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Para el examen</div><p><strong>¿Qué etiqueta vincula una hoja CSS externa?</strong> <code>link</code>. <strong>¿En qué sección?</strong> <code>head</code>. <strong>¿Qué hace <code>rel=&quot;stylesheet&quot;</code>?</strong> Declara la relación de hoja de estilos. <strong>¿Qué contiene <code>href</code>?</strong> La ruta al archivo CSS.</p>
+</aside>
+<hr />
+<h2>C. Sintaxis CSS</h2>
+<p>Según el material, una hoja de estilo está formada por <strong>reglas</strong>. Los apuntes distinguen dos grupos: <strong>reglas arroba</strong> (at-rules) y <strong>reglas ordinarias</strong>, que contienen selectores y declaraciones.</p>
+<h3>C.1 Reglas arroba</h3>
+<p>Una regla arroba empieza por el signo <code>@</code> y una palabra identificadora. La captura utiliza <code>@import</code>:</p>
+<pre><code class="language-css">@import url(&quot;estilo.css&quot;);
+</code></pre>
+<p><strong>Partes de este ejemplo:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Fragmento</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@</code></td>
+<td>Indica que es una regla arroba.</td>
+</tr>
+<tr>
+<td><code>import</code></td>
+<td>Identificador de la regla.</td>
+</tr>
+<tr>
+<td><code>url(&quot;estilo.css&quot;)</code></td>
+<td>Ruta del archivo CSS que se importa.</td>
+</tr>
+<tr>
+<td><code>;</code></td>
+<td>Finaliza esta regla <code>@import</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>La regla <code>@import</code> permite cargar una hoja de estilos desde otra. Según los apuntes, debe aparecer al principio del CSS, antes de las reglas normales.</p>
+<aside class="study-callout"><div class="study-callout-title">Precisión sobre las reglas <code>@</code></div><p>No <strong>todas</strong> las reglas arroba terminan en <code>;</code>: algunas, como <code>@media</code>, emplean un bloque <code>{ ... }</code>. La explicación del profesor sobre el punto y coma se aplica al ejemplo de <code>@import</code>. Tampoco toda regla <code>@</code> provoca una petición de red: una importación externa puede originarla, según la caché y otras condiciones.</p>
+</aside>
+<p><strong>Comparación:</strong></p>
+<pre><code class="language-css">/* Importación de otro archivo: termina en punto y coma */
+@import url(&quot;estilo.css&quot;);
+
+/* Regla con bloque: termina con llave de cierre */
+@media (max-width: 600px) {
+    p { font-size: 14px; }
+}
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Organización del archivo</div><p>Sitúa <code>@import</code> al principio de la hoja, antes de las reglas de estilo ordinarias (con las excepciones previstas para otras reglas iniciales). Un uso excesivo de importaciones puede perjudicar el rendimiento de carga.</p>
+</aside>
+<h3>C.2 Reglas CSS ordinarias</h3>
+<p>Una <strong>regla ordinaria</strong> contiene un <strong>selector</strong> y un <strong>bloque entre llaves</strong> con una o más <strong>declaraciones</strong>:</p>
+<pre><code class="language-css">selector {
+    propiedad: valor;
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>selector</code></td>
+<td>Indica a qué elemento o conjunto de elementos se aplica la regla.</td>
+</tr>
+<tr>
+<td><code>{</code> y <code>}</code></td>
+<td>Abren y cierran el bloque de declaraciones.</td>
+</tr>
+<tr>
+<td><code>propiedad</code></td>
+<td>Aspecto o característica que se desea modificar.</td>
+</tr>
+<tr>
+<td><code>:</code></td>
+<td>Separa una propiedad de su valor.</td>
+</tr>
+<tr>
+<td><code>valor</code></td>
+<td>Establece el valor de la propiedad.</td>
+</tr>
+<tr>
+<td><code>;</code></td>
+<td>Separa/finaliza declaraciones.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ejemplo de los apuntes:</strong></p>
+<pre><code class="language-css">p {
+    color: blue;
+}
+</code></pre>
+<ul>
+<li><strong>Selector:</strong> <code>p</code> (párrafos).</li>
+<li><strong>Declaración:</strong> <code>color: blue;</code>.</li>
+<li><strong>Propiedad:</strong> <code>color</code>.</li>
+<li><strong>Valor:</strong> <code>blue</code>.</li>
+<li><strong>Llaves:</strong> <code>{</code> y <code>}</code> delimitan la regla.</li>
+</ul>
+<p><strong>Ejemplo con dos selectores y varias declaraciones (figura del profesor):</strong></p>
+<pre><code class="language-css">h1 {
+    color: white;
+    background-color: black;
+}
+
+p {
+    color: red;
+    background-color: lightyellow;
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Selector</th>
+<th>Color de texto</th>
+<th>Color de fondo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>h1</code></td>
+<td>Blanco</td>
+<td>Negro</td>
+</tr>
+<tr>
+<td><code>p</code></td>
+<td>Rojo</td>
+<td>Amarillo claro</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Signos que debes recordar</div><p>Las <strong>llaves</strong> <code>{}</code> delimitan el bloque, los <strong>dos puntos</strong> <code>:</code> separan la propiedad y su valor, y el <strong>punto y coma</strong> <code>;</code> separa las declaraciones. El temario recomienda no repetir selectores innecesariamente para evitar confusión.</p>
+</aside>
+<h3>C.3 Unidades de medida</h3>
+<p>La tabla de los apuntes divide las unidades en <strong>absolutas</strong> y <strong>relativas</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Categoría del material</th>
+<th>Unidad</th>
+<th>Abreviatura</th>
+<th>Interpretación de los apuntes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Absoluta</td>
+<td>Milímetros</td>
+<td><code>mm</code></td>
+<td>Unidad de longitud.</td>
+</tr>
+<tr>
+<td>Absoluta</td>
+<td>Centímetros</td>
+<td><code>cm</code></td>
+<td>1 cm = 10 mm.</td>
+</tr>
+<tr>
+<td>Absoluta</td>
+<td>Puntos</td>
+<td><code>pt</code></td>
+<td>1 punto = 1/72 pulgada.</td>
+</tr>
+<tr>
+<td>Absoluta</td>
+<td>Pulgadas</td>
+<td><code>in</code></td>
+<td>1 pulgada = 2,54 cm.</td>
+</tr>
+<tr>
+<td>Relativa</td>
+<td>Em</td>
+<td><code>em</code></td>
+<td>Relacionada con el tamaño tipográfico.</td>
+</tr>
+<tr>
+<td>Relativa, según la tabla del profesor</td>
+<td>Píxeles</td>
+<td><code>px</code></td>
+<td>El material los vincula a la resolución de la pantalla.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ejemplos CSS:</strong></p>
+<pre><code class="language-css">h1 { font-size: 24pt; }
+p  { margin-left: 2cm; }
+article { padding: 1em; }
+small { font-size: 12px; }
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Diferencia entre la clasificación del temario y CSS técnico</div><p>La tabla del profesor incluye <code>px</code> entre las unidades <strong>relativas</strong>. En la clasificación técnica de CSS, <code>px</code> es una <strong>unidad absoluta</strong> (relativa al píxel de referencia, no necesariamente a un píxel físico del monitor). <code>em</code> sí es relativa al tamaño de fuente calculado; no equivale universalmente a un número fijo de puntos. <strong>Para recordar el examen, conoce la clasificación literal del material y esta precisión.</strong></p>
+</aside>
+<p><strong>Conversiones mencionadas en clase:</strong></p>
+<ul>
+<li><code>1 cm = 10 mm</code>.</li>
+<li><code>1 in = 2,54 cm</code>.</li>
+<li><code>1 pt = 1/72 in</code>.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Ejercicio de identificación</div><p>En <code>p { font-size: 1.5em; margin: 12px; }</code> el selector es <code>p</code>, las propiedades son <code>font-size</code> y <code>margin</code>, y sus valores son <code>1.5em</code> y <code>12px</code>.</p>
+</aside>
+<hr />
+<h2>D. Propiedades de CSS</h2>
+<p>Los apuntes comienzan la clasificación de las <strong>propiedades CSS</strong> en distintos grupos. La primera categoría que aparece es <strong>D.1 Propiedades de color y fondo</strong>.</p>
+<h3>D.1 Propiedades de color y fondo</h3>
+<p>La captura muestra el principio de una tabla de propiedades y sus valores:</p>
+<table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Descripción según el profesor</th>
+<th>Valores citados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>color</code></td>
+<td>Define el <strong>color del texto</strong>; lo admiten casi todas las etiquetas HTML.</td>
+<td>Nombre de color o valor RGB.</td>
+</tr>
+<tr>
+<td><code>background-color</code></td>
+<td>Define el <strong>color de fondo</strong> de un elemento.</td>
+<td>Nombre de color, valor RGB o palabra <code>transparent</code>.</td>
+</tr>
+<tr>
+<td><code>background-image</code></td>
+<td>Coloca <strong>una o varias imágenes de fondo</strong> para un elemento.</td>
+<td>Referencia a la imagen mediante una ruta absoluta o relativa.</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Diferencia que debes memorizar</div><p><strong><code>color</code> cambia el texto; <code>background-color</code> cambia el fondo; <code>background-image</code> utiliza una imagen como fondo.</strong></p>
+</aside>
+<p><strong>Ejemplo didáctico para practicar en WebStorm</strong> (añadido para aplicar los conceptos, no transcrito de la captura):</p>
+<pre><code class="language-css">h1 {
+    color: blue;
+    background-color: transparent;
+}
+
+body {
+    background-image: url(&quot;fondo.jpg&quot;);
+}
+</code></pre>
+<ul>
+<li><code>blue</code>: nombre de color utilizado como valor de <code>color</code>.</li>
+<li><code>transparent</code>: deja transparente el fondo del elemento.</li>
+<li><code>url(&quot;fondo.jpg&quot;)</code>: hace referencia a una imagen mediante una ruta relativa. Para ver el fondo, el archivo <code>fondo.jpg</code> debe existir en la ubicación correspondiente.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Alcance de la captura</div><p>La imagen <strong>corta la tabla después del comienzo de <code>background-image</code></strong>. No se añaden otras propiedades de color o fondo hasta que se aporte el resto del material.</p>
+</aside>
+<hr />
+<h2>7. Comparativa de las tres modalidades</h2>
+<table>
+<thead>
+<tr>
+<th>Modalidad</th>
+<th>Dónde se escribe</th>
+<th>Ejemplo</th>
+<th>Uso típico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>En línea</td>
+<td>En el atributo <code>style</code> de un elemento</td>
+<td><code>&lt;p style=&quot;color: blue;&quot;&gt;</code></td>
+<td>Cambio puntual</td>
+</tr>
+<tr>
+<td>Interna</td>
+<td>En <code>&lt;style&gt;</code> dentro de <code>&lt;head&gt;</code></td>
+<td><code>&lt;style&gt;p { color: red; }&lt;/style&gt;</code></td>
+<td>Estilos para una sola página</td>
+</tr>
+<tr>
+<td>Externa</td>
+<td>En un archivo <code>.css</code> enlazado mediante <code>&lt;link&gt;</code></td>
+<td><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;</code></td>
+<td>Reutilizar estilos en varias páginas</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Resumen de examen</h2>
+<table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Respuesta breve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Qué significa CSS?</td>
+<td><em>Cascading Style Sheets</em> (hojas de estilo en cascada).</td>
+</tr>
+<tr>
+<td>¿Qué organismo publica recomendaciones sobre CSS?</td>
+<td>W3C.</td>
+</tr>
+<tr>
+<td>¿Cuáles son las tres formas de incluir CSS?</td>
+<td>En línea, interna y externa.</td>
+</tr>
+<tr>
+<td>¿Qué atributo se usa para CSS en línea?</td>
+<td><code>style</code>.</td>
+</tr>
+<tr>
+<td>¿Qué etiqueta contiene CSS interno?</td>
+<td><code>&lt;style&gt;</code> (normalmente en <code>&lt;head&gt;</code>).</td>
+</tr>
+<tr>
+<td>¿Qué etiqueta enlaza CSS externo?</td>
+<td><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;...&quot;&gt;</code>.</td>
+</tr>
+<tr>
+<td>¿Qué extensión tiene un archivo CSS?</td>
+<td><code>.css</code>.</td>
+</tr>
+<tr>
+<td>¿Qué propiedad controla el color del texto?</td>
+<td><code>color</code>.</td>
+</tr>
+<tr>
+<td>¿Qué propiedad controla el color del fondo?</td>
+<td><code>background-color</code>.</td>
+</tr>
+<tr>
+<td>¿Qué propiedad coloca imágenes de fondo?</td>
+<td><code>background-image</code>.</td>
+</tr>
+<tr>
+<td>¿Qué valor citado permite un fondo transparente?</td>
+<td><code>transparent</code> en <code>background-color</code>.</td>
+</tr>
+<tr>
+<td>¿Cómo se referencia una imagen de fondo?</td>
+<td>Con una ruta absoluta o relativa.</td>
+</tr>
+<tr>
+<td>¿Para qué sirve Can I use?</td>
+<td>Comprobar compatibilidad de características web.</td>
+</tr>
+<tr>
+<td>¿Para qué sirve <code>rel=&quot;stylesheet&quot;</code>?</td>
+<td>Para identificar el enlace como hoja de estilos.</td>
+</tr>
+<tr>
+<td>¿Qué valor contiene <code>href</code>?</td>
+<td>La URL o ruta del archivo externo.</td>
+</tr>
+<tr>
+<td>¿Qué hace <code>@import</code>?</td>
+<td>Importa otra hoja CSS; en el ejemplo termina en <code>;</code>.</td>
+</tr>
+<tr>
+<td>¿Qué partes tiene una regla CSS?</td>
+<td>Selector, llaves y declaraciones <code>propiedad: valor;</code>.</td>
+</tr>
+<tr>
+<td>¿Cómo se separan propiedad y valor?</td>
+<td>Con dos puntos <code>:</code>.</td>
+</tr>
+<tr>
+<td>¿Cómo se separan las declaraciones?</td>
+<td>Con punto y coma <code>;</code>.</td>
+</tr>
+<tr>
+<td>¿Qué unidades absolutas cita el profesor?</td>
+<td><code>mm</code>, <code>cm</code>, <code>pt</code> e <code>in</code>.</td>
+</tr>
+<tr>
+<td>¿Qué unidades aparecen como relativas en su tabla?</td>
+<td><code>em</code> y <code>px</code> (esta última difiere de la clasificación técnica de CSS).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>9. Preguntas tipo test</h2>
+<p>Marca tu respuesta antes de desplegar la solución. Todas son <strong>orientativas</strong> (no preguntas confirmadas del examen).</p>
+<h3>T01. ¿Qué significan las siglas CSS?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Computer Style Syntax</p>
+</li>
+<li>
+<p><strong>B)</strong> Cascading Style Sheets</p>
+</li>
+<li>
+<p><strong>C)</strong> Common Structure System</p>
+</li>
+<li>
+<p><strong>D)</strong> Coded Site Styles</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) Cascading Style Sheets</strong>. CSS significa <em>Cascading Style Sheets</em>.</p>
+</div></details>
+<h3>T02. ¿Cuál es la finalidad principal de CSS?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Almacenar datos</p>
+</li>
+<li>
+<p><strong>B)</strong> Estructurar una base de datos</p>
+</li>
+<li>
+<p><strong>C)</strong> Definir la presentación visual de documentos</p>
+</li>
+<li>
+<p><strong>D)</strong> Reemplazar HTML</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) Definir la presentación visual de documentos</strong>. CSS se utiliza para definir estilos y presentación.</p>
+</div></details>
+<h3>T03. ¿Qué organismo publica recomendaciones para CSS?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> IETF</p>
+</li>
+<li>
+<p><strong>B)</strong> W3C</p>
+</li>
+<li>
+<p><strong>C)</strong> ISO 9001</p>
+</li>
+<li>
+<p><strong>D)</strong> ECMA</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) W3C</strong>. Los apuntes identifican el W3C.</p>
+</div></details>
+<h3>T04. ¿Cuál es una ventaja de utilizar hojas de estilo externas?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Obligan a duplicar todo el código</p>
+</li>
+<li>
+<p><strong>B)</strong> Permiten reutilizar estilos en varias páginas</p>
+</li>
+<li>
+<p><strong>C)</strong> Suprimen el elemento <code>body</code></p>
+</li>
+<li>
+<p><strong>D)</strong> Impiden la accesibilidad</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) Permiten reutilizar estilos en varias páginas</strong>. Un mismo archivo CSS puede aplicarse a distintas páginas.</p>
+</div></details>
+<h3>T05. ¿Qué herramienta sirve para consultar compatibilidad entre navegadores?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Can I use</p>
+</li>
+<li>
+<p><strong>B)</strong> Bloc de notas</p>
+</li>
+<li>
+<p><strong>C)</strong> Paint</p>
+</li>
+<li>
+<p><strong>D)</strong> Administrador de tareas</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) Can I use</strong>. Can I use permite consultar soporte por navegador y versión.</p>
+</div></details>
+<h3>T06. ¿Qué atributo se usa para definir estilos en línea?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> href</p>
+</li>
+<li>
+<p><strong>B)</strong> target</p>
+</li>
+<li>
+<p><strong>C)</strong> style</p>
+</li>
+<li>
+<p><strong>D)</strong> src</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) style</strong>. El atributo <code>style</code> contiene declaraciones CSS de un elemento.</p>
+</div></details>
+<h3>T07. ¿Dónde se coloca habitualmente el elemento <code>&lt;style&gt;</code>?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Dentro de <code>&lt;head&gt;</code></p>
+</li>
+<li>
+<p><strong>B)</strong> Antes de <code>&lt;!DOCTYPE html&gt;</code></p>
+</li>
+<li>
+<p><strong>C)</strong> Después de <code>&lt;/html&gt;</code></p>
+</li>
+<li>
+<p><strong>D)</strong> Dentro de cada atributo <code>href</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) Dentro de <code>&lt;head&gt;</code></strong>. El estilo interno se define en <code>&lt;style&gt;</code> en la cabecera.</p>
+</div></details>
+<h3>T08. ¿Qué etiqueta permite enlazar una hoja CSS externa?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>&lt;script&gt;</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>&lt;link&gt;</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>&lt;img&gt;</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>&lt;meta&gt;</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) <code>&lt;link&gt;</code></strong>. <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;</code> enlaza CSS externo.</p>
+</div></details>
+<h3>T09. ¿Qué extensión tiene normalmente un fichero CSS?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>.html</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>.xml</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>.js</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>.css</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>D) <code>.css</code></strong>. La hoja externa se guarda con extensión <code>.css</code>.</p>
+</div></details>
+<h3>T10. ¿Qué propiedad CSS controla el color de las letras?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> font-size</p>
+</li>
+<li>
+<p><strong>B)</strong> background-color</p>
+</li>
+<li>
+<p><strong>C)</strong> color</p>
+</li>
+<li>
+<p><strong>D)</strong> border</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) color</strong>. <code>color</code> establece el color del texto.</p>
+</div></details>
+<h3>T11. ¿Qué propiedad CSS establece el color de fondo?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> background-color</p>
+</li>
+<li>
+<p><strong>B)</strong> font-family</p>
+</li>
+<li>
+<p><strong>C)</strong> margin</p>
+</li>
+<li>
+<p><strong>D)</strong> text-align</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) background-color</strong>. Se utiliza <code>background-color</code>.</p>
+</div></details>
+<h3>T12. ¿Qué efecto produce <code>p { color: #ff0000; }</code>?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Fondo rojo para el documento</p>
+</li>
+<li>
+<p><strong>B)</strong> Párrafos rojos</p>
+</li>
+<li>
+<p><strong>C)</strong> Todos los títulos rojos</p>
+</li>
+<li>
+<p><strong>D)</strong> Párrafos ocultos</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) Párrafos rojos</strong>. <code>#ff0000</code> es rojo y el selector <code>p</code> apunta a párrafos.</p>
+</div></details>
+<h3>T13. En el ejemplo del profesor, ¿de qué color es el fondo?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Blanco</p>
+</li>
+<li>
+<p><strong>B)</strong> Azul</p>
+</li>
+<li>
+<p><strong>C)</strong> Negro</p>
+</li>
+<li>
+<p><strong>D)</strong> Rojo</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) Negro</strong>. <code>body { background-color: black; }</code>.</p>
+</div></details>
+<h3>T14. En el ejemplo del profesor, ¿qué selector cambia los párrafos a rojo?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> body</p>
+</li>
+<li>
+<p><strong>B)</strong> p</p>
+</li>
+<li>
+<p><strong>C)</strong> h2</p>
+</li>
+<li>
+<p><strong>D)</strong> head</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) p</strong>. La regla <code>p</code> tiene <code>color: #ff0000</code>.</p>
+</div></details>
+<h3>T15. ¿Cuántas formas de incluir CSS en HTML5 describe el material?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Dos</p>
+</li>
+<li>
+<p><strong>B)</strong> Tres</p>
+</li>
+<li>
+<p><strong>C)</strong> Cuatro</p>
+</li>
+<li>
+<p><strong>D)</strong> Cinco</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) Tres</strong>. En línea, interna y externa.</p>
+</div></details>
+<h3>T16. ¿Qué sintaxis CSS es correcta?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>p (color = blue)</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>p: color blue</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>p { color: blue; }</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>&lt;p css=&quot;blue&quot;&gt;</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) <code>p { color: blue; }</code></strong>. Una regla se escribe <code>selector { propiedad: valor; }</code>.</p>
+</div></details>
+<h3>T17. ¿Cuál de estas capacidades se atribuye a CSS3 en los apuntes?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Animaciones y sombras</p>
+</li>
+<li>
+<p><strong>B)</strong> Instalar un sistema operativo</p>
+</li>
+<li>
+<p><strong>C)</strong> Crear bases de datos SQL</p>
+</li>
+<li>
+<p><strong>D)</strong> Compilar Java</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) Animaciones y sombras</strong>. Entre las capacidades indicadas están animaciones, sombras y esquinas redondeadas.</p>
+</div></details>
+<h3>T18. ¿Qué modalidad facilita reutilizar la misma hoja en páginas distintas?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> En línea</p>
+</li>
+<li>
+<p><strong>B)</strong> Solo atributo <code>id</code></p>
+</li>
+<li>
+<p><strong>C)</strong> Hoja externa</p>
+</li>
+<li>
+<p><strong>D)</strong> Solo comentarios HTML</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) Hoja externa</strong>. Las hojas externas son reutilizables.</p>
+</div></details>
+<h3>T19. ¿Qué atributo de <code>&lt;link&gt;</code> indica que el recurso es una hoja de estilos?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>href</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>rel=&quot;stylesheet&quot;</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>src</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>alt</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) <code>rel=&quot;stylesheet&quot;</code></strong>. <code>rel=&quot;stylesheet&quot;</code> indica la relación de hoja de estilos.</p>
+</div></details>
+<h3>T20. ¿Qué atributo de <code>&lt;link&gt;</code> señala la URL o ruta del CSS externo?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>href</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>id</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>lang</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>scope</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) <code>href</code></strong>. <code>href</code> proporciona la dirección del recurso enlazado.</p>
+</div></details>
+<h3>T21. ¿En qué sección se coloca normalmente el enlace a <code>estilos.css</code>?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>&lt;body&gt;</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>&lt;footer&gt;</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>&lt;head&gt;</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>&lt;table&gt;</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) <code>&lt;head&gt;</code></strong>. La hoja externa se vincula mediante <code>&lt;link&gt;</code> en <code>&lt;head&gt;</code>.</p>
+</div></details>
+<h3>T22. ¿Qué atributo de <code>&lt;link&gt;</code> se puede omitir en HTML5 al enlazar CSS?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>rel</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>href</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>type=&quot;text/css&quot;</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>class</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) <code>type=&quot;text/css&quot;</code></strong>. Para una hoja CSS, <code>type=&quot;text/css&quot;</code> es opcional.</p>
+</div></details>
+<h3>T23. ¿Cuál de estas reglas importa otra hoja CSS?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>@import url(&quot;estilo.css&quot;);</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>import = &quot;estilo.css&quot;;</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>&lt;import href=&quot;estilo.css&quot;&gt;</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>p: import;</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) <code>@import url(&quot;estilo.css&quot;);</code></strong>. La sintaxis mostrada por el profesor es <code>@import url(&quot;estilo.css&quot;);</code>.</p>
+</div></details>
+<h3>T24. ¿Qué carácter inicia una regla arroba CSS?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>#</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>.</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>@</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>$</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) <code>@</code></strong>. Las reglas arroba comienzan por <code>@</code>.</p>
+</div></details>
+<h3>T25. ¿Qué componente indica a qué elementos HTML se aplica la regla?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> El valor</p>
+</li>
+<li>
+<p><strong>B)</strong> El selector</p>
+</li>
+<li>
+<p><strong>C)</strong> La llave de cierre</p>
+</li>
+<li>
+<p><strong>D)</strong> El punto y coma</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) El selector</strong>. El selector identifica los elementos afectados.</p>
+</div></details>
+<h3>T26. En <code>p { color: blue; }</code>, ¿cuál es la declaración?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>p</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>{</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>color: blue;</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>}</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) <code>color: blue;</code></strong>. La declaración completa es <code>color: blue;</code>.</p>
+</div></details>
+<h3>T27. En <code>p { color: blue; }</code>, ¿qué fragmento es la propiedad?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>blue</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>p</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>color</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>;</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) <code>color</code></strong>. <code>color</code> es la propiedad y <code>blue</code> el valor.</p>
+</div></details>
+<h3>T28. ¿Qué signo separa una propiedad CSS de su valor?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>=</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>:</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>,</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>/</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) <code>:</code></strong>. CSS utiliza dos puntos: <code>propiedad: valor</code>.</p>
+</div></details>
+<h3>T29. ¿Qué signos delimitan un bloque de declaraciones CSS?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>&lt; &gt;</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>[ ]</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>( )</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>{ }</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>D) <code>{ }</code></strong>. Las llaves delimitan el bloque.</p>
+</div></details>
+<h3>T30. ¿Qué signo separa las declaraciones CSS?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>;</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>:</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>?</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>#</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) <code>;</code></strong>. El punto y coma es el separador habitual de declaraciones.</p>
+</div></details>
+<h3>T31. ¿Qué selector de las capturas define texto blanco con fondo negro?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>p</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>h1</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>body</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>li</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) <code>h1</code></strong>. En la figura, <code>h1 { color: white; background-color: black; }</code>.</p>
+</div></details>
+<h3>T32. ¿Qué unidad es una pulgada en CSS?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>cm</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>pt</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>in</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>em</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) <code>in</code></strong>. <code>in</code> representa pulgadas.</p>
+</div></details>
+<h3>T33. ¿Cuántos milímetros contiene un centímetro?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> 2</p>
+</li>
+<li>
+<p><strong>B)</strong> 10</p>
+</li>
+<li>
+<p><strong>C)</strong> 12</p>
+</li>
+<li>
+<p><strong>D)</strong> 72</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) 10</strong>. 1 cm = 10 mm.</p>
+</div></details>
+<h3>T34. ¿Qué unidad equivale a 1/72 de pulgada?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>pt</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>em</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>cm</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>mm</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) <code>pt</code></strong>. El punto (<code>pt</code>) se define como 1/72 de pulgada.</p>
+</div></details>
+<h3>T35. Según la tabla del profesor, ¿cuáles se enumeran como relativas?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>mm</code> y <code>cm</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>pt</code> e <code>in</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>em</code> y <code>px</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>cm</code> y <code>px</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) <code>em</code> y <code>px</code></strong>. La tabla presenta <code>em</code> y <code>px</code> como relativas; técnicamente CSS clasifica <code>px</code> como absoluta.</p>
+</div></details>
+<h3>T36. ¿Cuál de estas unidades depende del tamaño tipográfico?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>em</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>in</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>cm</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>mm</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) <code>em</code></strong>. <code>em</code> depende del tamaño de la fuente calculado.</p>
+</div></details>
+<h3>T37. ¿Qué propiedad CSS modifica el color del texto?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>background-image</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>color</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>background-color</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>href</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) <code>color</code></strong>. Define el color del texto.</p>
+</div></details>
+<h3>T38. ¿Qué propiedad CSS define el color de fondo de un elemento?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>color</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>background-color</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>src</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>background-image</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) <code>background-color</code></strong>. Define el color de fondo.</p>
+</div></details>
+<h3>T39. ¿Qué valor especial aparece en los apuntes para <code>background-color</code>?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>transparent</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>outline</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>hidden-text</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>no-color</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) <code>transparent</code></strong>. El material lo cita como valor que puede utilizarse para el fondo.</p>
+</div></details>
+<h3>T40. ¿Para qué sirve <code>background-image</code>?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Para definir el tamaño del texto</p>
+</li>
+<li>
+<p><strong>B)</strong> Para definir el color del texto</p>
+</li>
+<li>
+<p><strong>C)</strong> Para colocar una o varias imágenes como fondo de un elemento</p>
+</li>
+<li>
+<p><strong>D)</strong> Para crear un enlace de navegación</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C)</strong> Para colocar imágenes de fondo en un elemento.</p>
+</div></details>
+<h3>T41. ¿Cómo puede referenciarse un archivo de imagen de fondo según el material?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Solo por su extensión</p>
+</li>
+<li>
+<p><strong>B)</strong> Mediante una ruta absoluta o relativa</p>
+</li>
+<li>
+<p><strong>C)</strong> Únicamente con un atributo de HTML</p>
+</li>
+<li>
+<p><strong>D)</strong> Solo mediante JavaScript</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B)</strong> Con una ruta absoluta o relativa.</p>
+</div></details>
+<hr />
+<h2>10. Verdadero o falso</h2>
+<h3>VF01. CSS sirve para definir la presentación visual de documentos.</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Verdadero</p>
+</li>
+<li>
+<p><strong>B)</strong> Falso</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Es la finalidad principal de CSS.</p>
+</div></details>
+<h3>VF02. El W3C se menciona en los apuntes como organismo de recomendaciones CSS.</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Verdadero</p>
+</li>
+<li>
+<p><strong>B)</strong> Falso</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> La fuente identifica al W3C.</p>
+</div></details>
+<h3>VF03. La misma hoja de estilo puede reutilizarse en más de una página.</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Verdadero</p>
+</li>
+<li>
+<p><strong>B)</strong> Falso</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Es una ventaja de las hojas CSS externas.</p>
+</div></details>
+<h3>VF04. Todas las propiedades CSS tienen idéntico soporte en todos los navegadores.</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Verdadero</p>
+</li>
+<li>
+<p><strong>B)</strong> Falso</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> La compatibilidad puede variar entre navegadores y versiones.</p>
+</div></details>
+<h3>VF05. Can I use permite consultar versiones y compatibilidad de una característica.</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Verdadero</p>
+</li>
+<li>
+<p><strong>B)</strong> Falso</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Es la herramienta mencionada en el temario.</p>
+</div></details>
+<h3>VF06. El atributo <code>style</code> define estilos en línea.</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Verdadero</p>
+</li>
+<li>
+<p><strong>B)</strong> Falso</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Se inserta en la etiqueta de apertura.</p>
+</div></details>
+<h3>VF07. Una hoja CSS externa debe insertarse dentro de <code>&lt;body&gt;</code> como texto visible.</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Verdadero</p>
+</li>
+<li>
+<p><strong>B)</strong> Falso</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> Se enlaza normalmente desde <code>&lt;head&gt;</code> mediante <code>&lt;link&gt;</code>.</p>
+</div></details>
+<h3>VF08. Un estilo CSS interno puede definirse en <code>&lt;style&gt;</code>.</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Verdadero</p>
+</li>
+<li>
+<p><strong>B)</strong> Falso</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Habitualmente se sitúa en <code>&lt;head&gt;</code>.</p>
+</div></details>
+<h3>VF09. <code>background-color</code> cambia el color del texto.</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Verdadero</p>
+</li>
+<li>
+<p><strong>B)</strong> Falso</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> Cambia el fondo; el color del texto se define con <code>color</code>.</p>
+</div></details>
+<h3>VF10. En el ejemplo del profesor el párrafo se ve rojo.</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Verdadero</p>
+</li>
+<li>
+<p><strong>B)</strong> Falso</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> <code>p { color: #ff0000; }</code> aplica rojo.</p>
+</div></details>
+<h3>VF11. En CSS, <code>href</code> indica la ruta de la hoja externa.</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Verdadero</p>
+</li>
+<li>
+<p><strong>B)</strong> Falso</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> <code>href</code> contiene la URL o ruta de la hoja CSS.</p>
+</div></details>
+<h3>VF12. <code>type=&quot;text/css&quot;</code> es obligatorio en el elemento <code>&lt;link&gt;</code> en HTML5.</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Verdadero</p>
+</li>
+<li>
+<p><strong>B)</strong> Falso</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> Para vincular CSS puede omitirse.</p>
+</div></details>
+<h3>VF13. La regla <code>@import url(&quot;estilo.css&quot;);</code> permite cargar otra hoja CSS.</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Verdadero</p>
+</li>
+<li>
+<p><strong>B)</strong> Falso</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Es el ejemplo de regla arroba de las capturas.</p>
+</div></details>
+<h3>VF14. Todas las reglas arroba de CSS terminan necesariamente en punto y coma.</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Verdadero</p>
+</li>
+<li>
+<p><strong>B)</strong> Falso</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> Algunas reglas <code>@</code>, como <code>@media</code>, contienen un bloque entre llaves.</p>
+</div></details>
+<h3>VF15. El selector es la parte de la regla que indica qué elementos reciben el estilo.</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Verdadero</p>
+</li>
+<li>
+<p><strong>B)</strong> Falso</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Es la definición del selector en el material.</p>
+</div></details>
+<h3>VF16. En <code>color: blue;</code>, <code>blue</code> es la propiedad y <code>color</code> es el valor.</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Verdadero</p>
+</li>
+<li>
+<p><strong>B)</strong> Falso</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> <code>color</code> es la propiedad; <code>blue</code> es el valor.</p>
+</div></details>
+<h3>VF17. Los dos puntos separan la propiedad CSS del valor.</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Verdadero</p>
+</li>
+<li>
+<p><strong>B)</strong> Falso</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> La sintaxis es <code>propiedad: valor;</code>.</p>
+</div></details>
+<h3>VF18. La tabla del profesor clasifica <code>px</code> como unidad relativa.</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Verdadero</p>
+</li>
+<li>
+<p><strong>B)</strong> Falso</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Así aparece en las capturas; la clasificación técnica de CSS lo considera unidad absoluta.</p>
+</div></details>
+<h3>VF19. La propiedad <code>color</code> se emplea para definir el color del texto.</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Verdadero</p>
+</li>
+<li>
+<p><strong>B)</strong> Falso</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Así figura en la tabla D.1 del profesor.</p>
+</div></details>
+<h3>VF20. <code>background-color</code> admite el valor <code>transparent</code> según los apuntes.</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Verdadero</p>
+</li>
+<li>
+<p><strong>B)</strong> Falso</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Es uno de los valores enumerados en la captura.</p>
+</div></details>
+<h3>VF21. <code>background-image</code> sirve para cambiar el color de las letras.</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Verdadero</p>
+</li>
+<li>
+<p><strong>B)</strong> Falso</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> Permite colocar imágenes de fondo; <code>color</code> modifica el color del texto.</p>
+</div></details>
+<hr />
+<h2>11. Preguntas de desarrollo</h2>
+<h3>D01. Explica qué es CSS y qué relación tiene con HTML.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta orientativa</summary><div class="study-answer"><p>CSS define el aspecto visual; HTML aporta la estructura y el contenido.</p>
+</div></details>
+<h3>D02. Enumera las cinco ventajas de CSS que aparecen en el material.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta orientativa</summary><div class="study-answer"><p>Control centralizado, accesibilidad mediante estilos personalizables, presentaciones alternativas, simplificación del HTML y reutilización de hojas de estilo.</p>
+</div></details>
+<h3>D03. Describe las tres formas de incorporar CSS en HTML5 e indica dónde se escribe cada una.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta orientativa</summary><div class="study-answer"><p>En línea: atributo <code>style</code>; interna: etiqueta <code>&lt;style&gt;</code> en <code>&lt;head&gt;</code>; externa: archivo <code>.css</code> enlazado con <code>&lt;link&gt;</code>.</p>
+</div></details>
+<h3>D04. ¿Por qué debe comprobarse la compatibilidad de CSS con distintos navegadores?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta orientativa</summary><div class="study-answer"><p>Los navegadores y sus versiones pueden admitir las propiedades y características CSS de forma diferente.</p>
+</div></details>
+<h3>D05. Explica qué es Can I use y qué información ofrece.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta orientativa</summary><div class="study-answer"><p>Herramienta para consultar soporte de características web por navegador, versión y grado de compatibilidad.</p>
+</div></details>
+<h3>D06. Explica por qué el párrafo del ejemplo interno es rojo mientras el resto del texto se muestra azul.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta orientativa</summary><div class="study-answer"><p><code>body { color: blue; }</code> establece color heredable; <code>p { color: #ff0000; }</code> asigna directamente rojo a los párrafos.</p>
+</div></details>
+<h3>D07. Explica cómo se enlaza una hoja de estilos externa y qué hacen <code>rel</code>, <code>href</code> y <code>type</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta orientativa</summary><div class="study-answer"><p>En la cabecera se usa <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;</code>. <code>rel</code> identifica el tipo de relación, <code>href</code> indica la ruta y <code>type=&quot;text/css&quot;</code> señala el tipo MIME, pero es opcional en HTML5.</p>
+</div></details>
+<h3>D08. Define qué es una regla arroba y describe el ejemplo <code>@import</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta orientativa</summary><div class="study-answer"><p>Una regla arroba comienza por <code>@</code> y un identificador. <code>@import url(&quot;estilo.css&quot;);</code> incorpora otra hoja de estilos y, en este ejemplo, finaliza con punto y coma.</p>
+</div></details>
+<h3>D09. Identifica todos los componentes de <code>p { color: blue; }</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta orientativa</summary><div class="study-answer"><p><code>p</code> es el selector; <code>{}</code> delimitan la regla; <code>color: blue;</code> es la declaración; <code>color</code> es la propiedad; <code>blue</code> es el valor; <code>:</code> y <code>;</code> forman parte de la sintaxis.</p>
+</div></details>
+<h3>D10. Explica qué separa los bloques, las propiedades y las declaraciones en CSS.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta orientativa</summary><div class="study-answer"><p>Las llaves <code>{}</code> delimitan el bloque; los dos puntos <code>:</code> separan propiedad y valor; el punto y coma <code>;</code> separa las declaraciones.</p>
+</div></details>
+<h3>D11. Enumera las unidades de medida de los apuntes y distingue sus categorías.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta orientativa</summary><div class="study-answer"><p>El material muestra absolutas (<code>mm</code>, <code>cm</code>, <code>pt</code>, <code>in</code>) y relativas (<code>em</code>, <code>px</code>). Aclaración técnica: en CSS, <code>px</code> es una unidad absoluta de longitud; <code>em</code> es relativa al tamaño de fuente.</p>
+</div></details>
+<h3>D12. Explica los efectos de las reglas para <code>h1</code> y <code>p</code> mostradas en la figura del profesor.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta orientativa</summary><div class="study-answer"><p><code>h1</code> recibe texto blanco y fondo negro; <code>p</code> recibe texto rojo y fondo amarillo claro (<code>lightyellow</code>).</p>
+</div></details>
+<h3>D13. Compara las propiedades <code>color</code>, <code>background-color</code> y <code>background-image</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta orientativa</summary><div class="study-answer"><p><code>color</code> establece el color del texto; <code>background-color</code>, el color de fondo; <code>background-image</code>, una o varias imágenes de fondo.</p>
+</div></details>
+<h3>D14. ¿Qué tipos de valores aparecen para las propiedades de color y fondo en la tabla D.1?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta orientativa</summary><div class="study-answer"><p>Para <code>color</code>, nombre del color o valor RGB; para <code>background-color</code>, nombre, RGB o <code>transparent</code>; para <code>background-image</code>, una imagen referenciada con ruta absoluta o relativa.</p>
+</div></details>
+<hr />
+<h2>12. Ejercicios prácticos</h2>
+<h3>P01. Escribe un párrafo con el texto «Esta es mi página» de color azul usando CSS en línea.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar solución</summary><div class="study-answer"><pre><code class="language-html">&lt;p style=&quot;color: blue;&quot;&gt;Esta es mi página&lt;/p&gt;
+</code></pre>
+</div></details>
+<h3>P02. Crea una regla CSS interna que ponga el fondo negro y los párrafos rojos.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar solución</summary><div class="study-answer"><pre><code class="language-html">&lt;style&gt;
+  body { background-color: black; }
+  p { color: #ff0000; }
+&lt;/style&gt;
+</code></pre>
+</div></details>
+<h3>P03. Escribe la etiqueta HTML necesaria para enlazar el archivo <code>estilos.css</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar solución</summary><div class="study-answer"><pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;
+</code></pre>
+</div></details>
+<h3>P04. Escribe una regla CSS que dé a todos los encabezados <code>h2</code> un color azul.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar solución</summary><div class="study-answer"><pre><code class="language-css">h2 {
+    color: blue;
+}
+</code></pre>
+</div></details>
+<h3>P05. Explica los tres colores del Ejemplo 2 del profesor: fondo, encabezado y párrafo.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar solución</summary><div class="study-answer"><p>Fondo: <strong>negro</strong> (<code>background-color: black</code>). Encabezado <code>h2</code>: <strong>azul</strong> (heredado de <code>body</code>). Párrafo <code>p</code>: <strong>rojo</strong> (regla <code>p { color: #ff0000; }</code>).</p>
+</div></details>
+<h3>P06. Enlaza desde <code>head</code> una hoja CSS externa llamada <code>estilos.css</code> con <code>rel</code> y <code>href</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar solución</summary><div class="study-answer"><pre><code class="language-html">&lt;head&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;
+&lt;/head&gt;
+</code></pre>
+</div></details>
+<h3>P07. Escribe el contenido de <code>estilos.css</code> para que todos los párrafos aparezcan en azul.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar solución</summary><div class="study-answer"><pre><code class="language-css">p {
+    color: blue;
+}
+</code></pre>
+</div></details>
+<h3>P08. Importa un archivo <code>colores.css</code> al comienzo de una hoja CSS.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar solución</summary><div class="study-answer"><pre><code class="language-css">@import url(&quot;colores.css&quot;);
+</code></pre>
+</div></details>
+<h3>P09. Escribe dos reglas: encabezados <code>h1</code> con texto blanco/fondo negro y párrafos con texto rojo/fondo amarillo claro.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar solución</summary><div class="study-answer"><pre><code class="language-css">h1 { color: white; background-color: black; }
+p { color: red; background-color: lightyellow; }
+</code></pre>
+</div></details>
+<h3>P10. Señala selector, propiedades, valores y signos en <code>div { margin: 2cm; padding: 1em; }</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar solución</summary><div class="study-answer"><p>El selector es <code>div</code>. Las propiedades son <code>margin</code> y <code>padding</code>; sus valores son <code>2cm</code> y <code>1em</code>. Las llaves delimitan el bloque, los dos puntos separan propiedad y valor y los puntos y coma separan declaraciones.</p>
+</div></details>
+<h3>P11. Escribe un ejemplo de una regla con dos propiedades, y explica las unidades <code>pt</code> y <code>em</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar solución</summary><div class="study-answer"><pre><code class="language-css">p {
+    font-size: 12pt;
+    padding: 1em;
+}
+</code></pre>
+<p><code>pt</code> equivale a 1/72 pulgada; <code>em</code> depende del tamaño de fuente calculado.</p>
+</div></details>
+<h3>P12. Escribe una regla para mostrar los párrafos con texto azul y fondo transparente.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar solución</summary><div class="study-answer"><pre><code class="language-css">p {
+    color: blue;
+    background-color: transparent;
+}
+</code></pre>
+</div></details>
+<h3>P13. Escribe una regla que aplique la imagen <code>fondo.jpg</code> como fondo del elemento <code>body</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar solución</summary><div class="study-answer"><pre><code class="language-css">body {
+    background-image: url(&quot;fondo.jpg&quot;);
+}
+</code></pre>
+<p>Es un ejemplo de ruta relativa para el archivo de imagen. Debe existir <code>fondo.jpg</code> en la ruta indicada.</p>
+</div></details>
+<hr />
+<h2>13. Seguimiento</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> He leído los apartados de teoría y ventajas.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Sé diferenciar CSS en línea, interno y externo.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> He reproducido el ejemplo de estilo interno en WebStorm.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> He creado un <code>index.html</code> enlazado a <code>estilos.css</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distingo <code>rel</code>, <code>href</code> y <code>type</code> en <code>&lt;link&gt;</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Reconozco <code>@import</code>, selector, propiedad, valor, llaves, dos puntos y punto y coma.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Conozco las unidades del temario y la precisión sobre <code>px</code> y <code>em</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distingo las propiedades <code>color</code>, <code>background-color</code> y <code>background-image</code> y sus valores mostrados en clase.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> He repasado las preguntas que he fallado.</li>
+</ul>
+<p><strong>Resultados:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th style="text-align:right">Test correctas / 41</th>
+<th style="text-align:right">V/F correctas / 21</th>
+<th style="text-align:right">Desarrollo revisadas / 14</th>
+<th style="text-align:right">Prácticas completadas / 13</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Para próximas capturas</div><p>La tabla de <strong>D.1 Color y fondo</strong> está incompleta en la última captura. Cuando se aporte su continuación, ampliaremos <strong>esta nota</strong> manteniendo las preguntas anteriores y la estructura de Obsidian.</p>
+</aside>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

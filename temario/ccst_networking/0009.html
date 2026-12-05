@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>08 TCP UDP | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>08 TCP UDP</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/ccst_networking/08_TCP_UDP.md">Archivo Markdown original exportado</a></p>
+<h1>TCP, UDP y puertos</h1>
+<blockquote>
+<p>Sistemas Informáticos · CCST Networking · DAM StudyHub</p>
+</blockquote>
+<h2>Apuntes de estudio complementarios</h2>
+<p>TCP ofrece un flujo de bytes fiable y ordenado, con establecimiento mediante SYN, SYN-ACK y ACK, retransmisión y control de flujo/congestión. UDP ofrece datagramas sin garantizar entrega ni orden por sí mismo. La aplicación puede añadir mecanismos propios de fiabilidad.</p>
+<p>Los puertos identifican extremos de transporte; una conexión TCP se distingue mediante IP y puerto de origen y destino.</p>
+<pre><code class="language-bash">ss -tuln
+ss -tn
+</code></pre>
+<p>En Wireshark: <code>tcp</code>, <code>udp</code>, <code>tcp.flags.syn == 1</code>.</p>
+<p><strong>Autoevaluación:</strong> ¿Por qué DNS puede utilizar UDP y TCP?</p>
+<h2>Prácticas del material Cisco Networking Essentials 3.0</h2>
+<p>Los objetivos y preguntas siguientes proceden de las guías del ZIP del proyecto. Los apuntes anteriores son explicaciones complementarias, no transcripciones oficiales.</p>
+<h3>26.8.1 — Packet Tracer: Comunicaciones de TCP y UDP</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Parte 1: Generar tráfico de red en el modo de simulación</li>
+<li>Parte 2: Examinar la funcionalidad de los protocolos TCP y UDP</li>
+</ul>
+<p><strong>Secuencia de trabajo indicada:</strong></p>
+<ul>
+<li>Parte 1: Generar tráfico de red en el modo de simulación</li>
+<li>Parte 2: Examinar la funcionalidad de los protocolos TCP y UDP</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Cómo se llama esto?</li>
+<li>¿Por qué tardó tanto en aparecer la PDU HTTP?</li>
+<li>¿Cómo se rotula la sección?</li>
+<li>¿Se consideran confiables estas comunicaciones?</li>
+<li>¿Qué indicadores TCP se establecen en esta PDU?</li>
+</ul>
+<p>Fuente: <code>26.8.1 Packet Tracer - TCP and UDP Communications.docx</code>.</p>
+<h2>Registro de aprendizaje</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Leer y comprender los conceptos.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizar las prácticas disponibles.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Registrar comandos, resultados y errores.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Responder las preguntas sin consultar los apuntes.</li>
+</ul>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

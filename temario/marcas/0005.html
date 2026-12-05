@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tema 02 - Conceptos basicos | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Tema 02 - Conceptos basicos</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/marcas/01%20-%20Fundamentos/Tema%2002%20-%20Conceptos%20basicos.md">Archivo Markdown original exportado</a></p>
+<hr />
+<h2>tags: [examen, tema-02, material-profesor]
+estado: pendiente
+fuente: Capturas de los apuntes aportadas el 21-11-2026
+unidad: 1</h2>
+<h1>Tema 02 · Conceptos básicos</h1>
+<p>[[Inicio]] · [[Tema 01 - Tipos y caracteristicas de los lenguajes de marcas]] · [[Registro de errores]]</p>
+<aside class="study-callout"><div class="study-callout-title">Fuente y alcance</div><p>Unidad 1, apartado 2 (A–D): etiquetas o marcas, elementos, atributos y metadatos. Preguntas orientativas derivadas de las siete capturas del material de clase. No son preguntas confirmadas de un examen real. Las reglas sobre omisión de etiquetas y mayúsculas se estudian en el contexto HTML indicado en los apuntes.</p>
+</aside>
+<h2>A. Etiquetas o marcas</h2>
+<p>Las marcas son códigos añadidos al texto para establecer su formato de visualización, su impresión o su estructura. Se añaden al texto, pero no forman parte de su contenido textual. Cada lenguaje tiene su propia colección de marcas, clasificación y significado.</p>
+<table>
+<thead>
+<tr>
+<th>Tipo de etiqueta</th>
+<th>Inicio</th>
+<th>Final</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apertura</td>
+<td><code>&lt;</code></td>
+<td><code>&gt;</code></td>
+<td><code>&lt;p&gt;</code></td>
+</tr>
+<tr>
+<td>Cierre</td>
+<td><code>&lt;/</code></td>
+<td><code>&gt;</code></td>
+<td><code>&lt;/p&gt;</code></td>
+</tr>
+<tr>
+<td>Vacía (forma descrita en los apuntes)</td>
+<td><code>&lt;</code></td>
+<td><code>/&gt;</code></td>
+<td><code>&lt;linea/&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-html">&lt;p&gt;Contenido del párrafo&lt;/p&gt;
+</code></pre>
+<ul>
+<li><code>&lt;p&gt;</code>: etiqueta de apertura.</li>
+<li><code>Contenido del párrafo</code>: contenido.</li>
+<li><code>&lt;/p&gt;</code>: etiqueta de cierre.</li>
+<li>Las marcas pueden ser <strong>etiquetas o referencias a entidades</strong>.</li>
+<li>Se pueden combinar marcas de diferentes lenguajes; la necesidad de una etiqueta de cierre depende del lenguaje.</li>
+<li>En HTML, el navegador interpreta igual <code>&lt;HTML&gt;</code> y <code>&lt;html&gt;</code>; se recomienda utilizar minúsculas.</li>
+</ul>
+<h2>B. Elementos</h2>
+<p>Un elemento representa una estructura lógica completa o un comportamiento concreto. Ejemplos: párrafo, lista, tabla o imagen.</p>
+<p>La estructura habitual de un elemento con contenido es: <strong>etiqueta inicial + contenido + etiqueta final</strong>.</p>
+<pre><code class="language-html">&lt;ul&gt;
+    &lt;li&gt;&lt;p&gt;Contenido 1 de la lista&lt;/p&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;p&gt;Contenido 2 de la lista&lt;/p&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<p>Ejemplo equivalente al de los apuntes, escribiendo también los cierres de <code>li</code> para visualizar el anidamiento. El original omite esos cierres.</p>
+<ul>
+<li><code>ul</code> representa la lista; <code>li</code>, cada ítem; <code>p</code>, cada párrafo.</li>
+<li>Según el material, en HTML ciertas etiquetas de cierre, como las de <code>li</code> y <code>p</code>, pueden omitirse en determinados contextos. También pueden omitirse ciertas etiquetas iniciales, como <code>head</code> y <code>body</code>, cuando se cumplen las condiciones del lenguaje.</li>
+<li>Los apuntes relacionan la obligatoriedad de las etiquetas con la DTD (declaración de tipo de documento). Esta es la formulación del temario.</li>
+<li>Un elemento vacío, como <code>br</code>, no tiene contenido ni etiqueta final y representa un comportamiento concreto: salto de línea.</li>
+</ul>
+<p><strong>Elementos vacíos enumerados en los apuntes:</strong> <code>area</code>, <code>base</code>, <code>br</code>, <code>col</code>, <code>embed</code>, <code>hr</code>, <code>img</code>, <code>input</code>, <code>link</code>, <code>meta</code>, <code>param</code>, <code>source</code>, <code>track</code>, <code>wbr</code>.</p>
+<aside class="study-callout"><div class="study-callout-title">Diferencia esencial</div><p>Una etiqueta es una marca concreta. Un elemento es la estructura lógica completa o el comportamiento que representa. No son sinónimos.</p>
+</aside>
+<h2>C. Atributos</h2>
+<p>Los elementos pueden tener atributos con valores asignados por defecto o por el programador. Los apuntes presentan valores entre comillas dobles o simples.</p>
+<ul>
+<li>Se escriben dentro de las etiquetas de apertura o vacías, nunca en las etiquetas de cierre.</li>
+<li>Si existen varias parejas atributo/valor, se separan por espacios.</li>
+<li>El orden de los atributos es indiferente en los ejemplos del temario.</li>
+</ul>
+<pre><code class="language-html">&lt;html lang=&quot;es&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;author&quot; content=&quot;Nombre del autor&quot; /&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Valor del ejemplo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lang</code></td>
+<td><code>es</code></td>
+<td>Lengua: español</td>
+</tr>
+<tr>
+<td><code>charset</code></td>
+<td><code>utf-8</code></td>
+<td>Codificación de caracteres</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>author</code></td>
+<td>Identifica el tipo de metadato</td>
+</tr>
+<tr>
+<td><code>content</code></td>
+<td><code>Nombre del autor</code></td>
+<td>Contiene la información del metadato</td>
+</tr>
+</tbody>
+</table>
+<h2>D. Metadatos</h2>
+<p>Los metadatos proporcionan información sobre los propios datos. En una página HTML pueden describir el tema, la descripción, la codificación o las palabras que describen la página.</p>
+<p>Los buscadores los utilizan para conocer información de la página; según los apuntes, definirlos correctamente favorece su indexación.</p>
+<p>El elemento HTML asociado es <code>meta</code>.</p>
+<pre><code class="language-html">&lt;meta name=&quot;author&quot; content=&quot;Nombre del autor&quot; /&gt;
+</code></pre>
+<p><code>name</code> identifica que la información es la autoría y <code>content</code> proporciona el nombre del autor.</p>
+<h2>Banco de preguntas</h2>
+<p>Responde sin abrir la solución y marca la casilla cuando domines cada pregunta.</p>
+<h3>Preguntas tipo test (22)</h3>
+<h4>LM-02-MP-01</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Para qué se añaden las marcas al texto?</p>
+<ul>
+<li>A) Para sustituir todo el contenido</li>
+<li>B) Para establecer visualización, impresión o estructura</li>
+<li>C) Para cifrar obligatoriamente el texto</li>
+<li>D) Para eliminar su estructura</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>B.</strong> Permiten establecer el formato de visualización, la impresión o la estructura.</p>
+</div></details>
+<h4>LM-02-MP-02</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Según los apuntes, ¿cuáles son los dos tipos de marcas?</p>
+<ul>
+<li>A) Elementos y atributos</li>
+<li>B) Atributos y metadatos</li>
+<li>C) Etiquetas y referencias a entidades</li>
+<li>D) Listas y párrafos</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>C.</strong> Etiquetas y referencias a entidades.</p>
+</div></details>
+<h4>LM-02-MP-03</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Cuál es una etiqueta de apertura?</p>
+<ul>
+<li>A) <code>&lt;/p&gt;</code></li>
+<li>B) <code>&lt;linea/&gt;</code></li>
+<li>C) <code>p&gt;</code></li>
+<li>D) <code>&lt;p&gt;</code></li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>D.</strong> <code>&lt;p&gt;</code> empieza con <code>&lt;</code> y termina con <code>&gt;</code>.</p>
+</div></details>
+<h4>LM-02-MP-04</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Cuál es una etiqueta de cierre?</p>
+<ul>
+<li>A) <code>&lt;/p&gt;</code></li>
+<li>B) <code>&lt;p&gt;</code></li>
+<li>C) <code>&lt;linea/&gt;</code></li>
+<li>D) <code>&lt;p/&gt;</code></li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>A.</strong> <code>&lt;/p&gt;</code> empieza con <code>&lt;/</code> y termina con <code>&gt;</code>.</p>
+</div></details>
+<h4>LM-02-MP-05</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Cuál representa una etiqueta vacía en la sintaxis descrita en el apartado A?</p>
+<ul>
+<li>A) <code>&lt;/linea&gt;</code></li>
+<li>B) <code>&lt;linea/&gt;</code></li>
+<li>C) <code>&lt;linea&gt;</code></li>
+<li>D) <code>linea</code></li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>B.</strong> <code>&lt;linea/&gt;</code> termina en <code>/&gt;</code>.</p>
+</div></details>
+<h4>LM-02-MP-06</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> En <code>&lt;p&gt;Hola&lt;/p&gt;</code>, ¿qué constituye el contenido?</p>
+<ul>
+<li>A) <code>&lt;p&gt;</code></li>
+<li>B) <code>&lt;/p&gt;</code></li>
+<li>C) <code>Hola</code></li>
+<li>D) Las dos etiquetas</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>C.</strong> <code>Hola</code> es el contenido delimitado por las marcas.</p>
+</div></details>
+<h4>LM-02-MP-07</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué grafía se recomienda para las etiquetas HTML en estos apuntes?</p>
+<ul>
+<li>A) Solo mayúsculas</li>
+<li>B) Alternar mayúsculas y minúsculas</li>
+<li>C) Usar números</li>
+<li>D) Minúsculas</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>D.</strong> Se recomienda utilizar minúsculas.</p>
+</div></details>
+<h4>LM-02-MP-08</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué representa un elemento?</p>
+<ul>
+<li>A) Una estructura lógica completa o un comportamiento concreto</li>
+<li>B) Exclusivamente un atributo</li>
+<li>C) Solo una etiqueta de cierre</li>
+<li>D) Únicamente texto sin marcas</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>A.</strong> Es una estructura lógica completa o un comportamiento concreto.</p>
+</div></details>
+<h4>LM-02-MP-09</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Cuál es la estructura habitual de un elemento con contenido?</p>
+<ul>
+<li>A) Atributo + etiqueta final</li>
+<li>B) Etiqueta inicial + contenido + etiqueta final</li>
+<li>C) Contenido + atributo exclusivamente</li>
+<li>D) Dos etiquetas finales</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>B.</strong> Etiqueta inicial, contenido y etiqueta final.</p>
+</div></details>
+<h4>LM-02-MP-10</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué etiqueta de cierre se omite en el ejemplo de lista de los apuntes?</p>
+<ul>
+<li>A) <code>&lt;/ul&gt;</code></li>
+<li>B) <code>&lt;/html&gt;</code></li>
+<li>C) <code>&lt;/li&gt;</code></li>
+<li>D) <code>&lt;/p&gt;</code></li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>C.</strong> El ejemplo original omite <code>&lt;/li&gt;</code>, aunque escribe los cierres de <code>p</code>.</p>
+</div></details>
+<h4>LM-02-MP-11</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué pareja incluye elementos cuyas etiquetas iniciales pueden omitirse en determinados casos de HTML?</p>
+<ul>
+<li>A) <code>img</code> y <code>br</code></li>
+<li>B) <code>meta</code> y <code>link</code></li>
+<li>C) <code>input</code> y <code>hr</code></li>
+<li>D) <code>head</code> y <code>body</code></li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>D.</strong> <code>head</code> y <code>body</code>, según las condiciones del lenguaje.</p>
+</div></details>
+<h4>LM-02-MP-12</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué comportamiento representa <code>br</code>?</p>
+<ul>
+<li>A) Salto de línea</li>
+<li>B) Creación de una lista</li>
+<li>C) Definición de autor</li>
+<li>D) Cambio de idioma</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>A.</strong> Salto de línea; no tiene contenido ni etiqueta final.</p>
+</div></details>
+<h4>LM-02-MP-13</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué grupo está formado solo por elementos vacíos enumerados en los apuntes?</p>
+<ul>
+<li>A) <code>p</code>, <code>ul</code>, <code>li</code></li>
+<li>B) <code>img</code>, <code>br</code>, <code>meta</code></li>
+<li>C) <code>head</code>, <code>body</code>, <code>p</code></li>
+<li>D) <code>ul</code>, <code>img</code>, <code>li</code></li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>B.</strong> <code>img</code>, <code>br</code> y <code>meta</code> figuran en el listado de elementos vacíos.</p>
+</div></details>
+<h4>LM-02-MP-14</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Dónde pueden incluirse atributos?</p>
+<ul>
+<li>A) Solo en etiquetas de cierre</li>
+<li>B) Fuera de los delimitadores</li>
+<li>C) En etiquetas de apertura y vacías</li>
+<li>D) Únicamente dentro del texto visible</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>C.</strong> En etiquetas de apertura y vacías, no de cierre.</p>
+</div></details>
+<h4>LM-02-MP-15</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Cómo se separan varias parejas atributo/valor?</p>
+<ul>
+<li>A) Con una coma obligatoria</li>
+<li>B) Con punto y coma</li>
+<li>C) Con una barra inclinada</li>
+<li>D) Con un espacio en blanco</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>D.</strong> Con espacios en blanco.</p>
+</div></details>
+<h4>LM-02-MP-16</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué importancia tiene el orden de los atributos en los ejemplos del temario?</p>
+<ul>
+<li>A) Es indiferente</li>
+<li>B) Siempre debe ser alfabético</li>
+<li>C) <code>content</code> debe aparecer primero</li>
+<li>D) <code>lang</code> debe ir al final</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>A.</strong> El orden es indiferente.</p>
+</div></details>
+<h4>LM-02-MP-17</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué indica <code>lang=&quot;es&quot;</code>?</p>
+<ul>
+<li>A) La codificación UTF-8</li>
+<li>B) La lengua española</li>
+<li>C) El autor de la página</li>
+<li>D) El nombre del archivo</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>B.</strong> <code>lang</code> indica la lengua, <code>es</code> corresponde al español.</p>
+</div></details>
+<h4>LM-02-MP-18</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué indica <code>charset=&quot;utf-8&quot;</code>?</p>
+<ul>
+<li>A) El idioma del autor</li>
+<li>B) Los derechos de autor</li>
+<li>C) La codificación de caracteres</li>
+<li>D) El título de la página</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>C.</strong> La codificación de caracteres UTF-8.</p>
+</div></details>
+<h4>LM-02-MP-19</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué son los metadatos?</p>
+<ul>
+<li>A) Etiquetas de cierre obligatorias</li>
+<li>B) Datos que sustituyen al contenido</li>
+<li>C) Únicamente el texto de los párrafos</li>
+<li>D) Información sobre los propios datos</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>D.</strong> Proporcionan información sobre los propios datos.</p>
+</div></details>
+<h4>LM-02-MP-20</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué elemento HTML está asociado a los metadatos en los apuntes?</p>
+<ul>
+<li>A) <code>meta</code></li>
+<li>B) <code>p</code></li>
+<li>C) <code>li</code></li>
+<li>D) <code>br</code></li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>A.</strong> El elemento <code>meta</code>.</p>
+</div></details>
+<h4>LM-02-MP-21</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> En <code>&lt;meta name=&quot;author&quot; content=&quot;Ana&quot; /&gt;</code>, ¿qué atributo contiene el nombre del autor?</p>
+<ul>
+<li>A) <code>name</code></li>
+<li>B) <code>content</code></li>
+<li>C) <code>charset</code></li>
+<li>D) <code>lang</code></li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>B.</strong> <code>content</code> contiene <code>Ana</code>; <code>name</code> identifica el tipo de metadato.</p>
+</div></details>
+<h4>LM-02-MP-22</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Según los apuntes, ¿para qué utilizan los buscadores los metadatos?</p>
+<ul>
+<li>A) Para cerrar las etiquetas HTML</li>
+<li>B) Para cambiar la codificación automáticamente</li>
+<li>C) Para conocer información principal de la página y favorecer su indexación</li>
+<li>D) Para eliminar el contenido</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>C.</strong> Para identificar información como la temática y descripción de la página y favorecer su indexación.</p>
+</div></details>
+<h3>Preguntas de desarrollo breve (8)</h3>
+<h4>LM-02-MP-23</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Define qué es una marca.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Código añadido al texto para establecer su formato de visualización, impresión o estructura, sin formar parte del contenido textual.</p>
+</div></details>
+<h4>LM-02-MP-24</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Enumera los tres tipos de etiquetas con un ejemplo de cada una.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Apertura: <code>&lt;p&gt;</code>; cierre: <code>&lt;/p&gt;</code>; vacía: <code>&lt;linea/&gt;</code>.</p>
+</div></details>
+<h4>LM-02-MP-25</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Explica la diferencia entre etiqueta y elemento.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Una etiqueta es una marca; un elemento representa la estructura lógica completa o un comportamiento concreto.</p>
+</div></details>
+<h4>LM-02-MP-26</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Explica cuándo puede omitirse una etiqueta en HTML según el material y cita ejemplos.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Depende del lenguaje y del contexto. El material cita cierres de <code>li</code> y <code>p</code>, y etiquetas iniciales de <code>head</code> y <code>body</code>.</p>
+</div></details>
+<h4>LM-02-MP-27</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Qué es un elemento vacío? Da tres ejemplos.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Un elemento sin contenido ni etiqueta final, como <code>br</code>, <code>img</code> y <code>meta</code>.</p>
+</div></details>
+<h4>LM-02-MP-28</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resume las reglas de escritura de los atributos.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Dentro de la etiqueta de apertura o vacía, con valores según la sintaxis del temario, separados por espacios; no en etiquetas de cierre. Su orden es indiferente.</p>
+</div></details>
+<h4>LM-02-MP-29</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Define metadatos y explica su función en una página web.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Información sobre los propios datos: tema, descripción, codificación, etc. Ayuda a describir la página y a los buscadores a conocerla e indexarla.</p>
+</div></details>
+<h4>LM-02-MP-30</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Explica la diferencia entre los atributos <code>name</code> y <code>content</code> del ejemplo de autoría.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><code>name=&quot;author&quot;</code> identifica qué información se declara; <code>content</code> contiene el nombre del autor.</p>
+</div></details>
+<h3>Verdadero o falso (6)</h3>
+<h4>LM-02-MP-31</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Las marcas añadidas forman parte del contenido textual.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Falso. Se añaden al texto, pero se distinguen de su contenido.</p>
+</div></details>
+<h4>LM-02-MP-32</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> En HTML, <code>&lt;HTML&gt;</code> y <code>&lt;html&gt;</code> se interpretan igual según el material.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Verdadero. Los apuntes recomiendan minúsculas.</p>
+</div></details>
+<h4>LM-02-MP-33</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Todas las etiquetas HTML requieren obligatoriamente un cierre explícito.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Falso. Algunas pueden omitirse en ciertos contextos y los elementos vacíos no tienen cierre.</p>
+</div></details>
+<h4>LM-02-MP-34</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Los atributos pueden aparecer en una etiqueta de cierre.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Falso. Solo en etiquetas de apertura o vacías.</p>
+</div></details>
+<h4>LM-02-MP-35</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> En los ejemplos del temario, cambiar el orden de los atributos modifica su significado.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Falso. El orden es indiferente.</p>
+</div></details>
+<h4>LM-02-MP-36</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> El elemento <code>meta</code> es un elemento vacío.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Verdadero. Está incluido en la lista de elementos vacíos.</p>
+</div></details>
+<h3>Ejercicios prácticos (6)</h3>
+<h4>LM-02-MP-37</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Identifica apertura, contenido y cierre en <code>&lt;p&gt;Lenguajes de marcas&lt;/p&gt;</code>.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Apertura: <code>&lt;p&gt;</code>; contenido: <code>Lenguajes de marcas</code>; cierre: <code>&lt;/p&gt;</code>. El conjunto constituye el elemento párrafo.</p>
+</div></details>
+<h4>LM-02-MP-38</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Corrige la posición incorrecta del atributo: <code>&lt;p&gt;Hola&lt;/p lang=&quot;es&quot;&gt;</code>.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><code>&lt;p lang=&quot;es&quot;&gt;Hola&lt;/p&gt;</code>. El atributo debe ir en la etiqueta de apertura.</p>
+</div></details>
+<h4>LM-02-MP-39</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Escribe el elemento que declara la codificación UTF-8.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><code>&lt;meta charset=&quot;utf-8&quot;&gt;</code>.</p>
+</div></details>
+<h4>LM-02-MP-40</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Escribe el metadato de autoría para una autora llamada Ana.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><code>&lt;meta name=&quot;author&quot; content=&quot;Ana&quot; /&gt;</code>.</p>
+</div></details>
+<h4>LM-02-MP-41</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Identifica los atributos y valores de <code>&lt;meta content=&quot;Ana&quot; name=&quot;author&quot; /&gt;</code>. ¿Importa el orden?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><code>content</code> = <code>Ana</code>; <code>name</code> = <code>author</code>. El orden es indiferente.</p>
+</div></details>
+<h4>LM-02-MP-42</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Identifica las estructuras de <code>&lt;ul&gt;&lt;li&gt;&lt;p&gt;Uno&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Dos&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;</code>.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Una lista <code>ul</code>, dos ítems <code>li</code> y dos párrafos <code>p</code>, anidados. Total: cinco elementos.</p>
+</div></details>
+<h2>Repaso final</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distingo marca, etiqueta, elemento y atributo.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Reconozco las tres formas de etiqueta.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Identifico elementos vacíos y casos de omisión de etiquetas del ejemplo HTML.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Sé escribir <code>lang</code>, <code>charset</code>, <code>name</code> y <code>content</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Puedo explicar qué son los metadatos y para qué sirven.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Revisión</div><p>Registra las preguntas falladas en [[Registro de errores]] utilizando sus identificadores LM-02-MP.</p>
+</aside>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

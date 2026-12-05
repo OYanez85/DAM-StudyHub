@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tema 3.1 Repaso - Vectores, casting y JOptionPane | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Tema 3.1 Repaso - Vectores, casting y JOptionPane</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/programacion/Tema%203.1%20Repaso%20-%20Vectores%2C%20casting%20y%20JOptionPane.md">Archivo Markdown original exportado</a></p>
+<hr />
+<p>tags:</p>
+<ul>
+<li>programacion</li>
+<li>java</li>
+<li>examen</li>
+<li>arrays</li>
+<li>casting</li>
+<li>joptionpane
+estado: pendiente
+tipo: apuntes-y-preguntas
+fuente: Transcripción de clase de Carlos Ramírez</li>
+</ul>
+<hr />
+<h1>Repaso — Vectores, casting y JOptionPane</h1>
+<aside class="study-callout"><div class="study-callout-title">Alcance</div><p>Resumen de la transcripción facilitada. La numeración oficial del tema no se indica en este fragmento. Los ejemplos de código se han reconstruido con fines didácticos; los detalles adicionales se identifican como ampliaciones. Las preguntas no son preguntas oficiales de examen.</p>
+</aside>
+<h2>1. Vectores (arrays)</h2>
+<p>Un vector agrupa elementos de un mismo tipo bajo un nombre. Los corchetes <code>[]</code> identifican el array y las llaves delimitan los valores iniciales.</p>
+<pre><code class="language-java">String[] pizzas = {&quot;Queso&quot;, &quot;Pepperoni&quot;, &quot;Salchicha&quot;, &quot;Verano&quot;};
+</code></pre>
+<p>Java deduce el tamaño a partir de los cuatro elementos. Otra forma de declarar un array es indicar su tamaño explícitamente:</p>
+<pre><code class="language-java">String[] pizzas = new String[4];
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Examen</div><p>No es necesario indicar el tamaño si se proporcionan los valores iniciales.</p>
+</aside>
+<p><strong>Ampliación:</strong> los índices empiezan en cero; <code>pizzas.length</code> devuelve 4 en ambos ejemplos.</p>
+<h2>2. Casting o conversión explícita</h2>
+<p>Sintaxis: <code>(tipo) expresion</code>. El profesor explica la necesidad de convertir explícitamente una referencia <code>Object</code> a <code>String</code> en una variante de <code>showInputDialog</code>.</p>
+<pre><code class="language-java">Object objeto = &quot;Pepperoni&quot;;
+String pizza = (String) objeto;
+</code></pre>
+<p>Sin el casting, <code>String pizza = objeto;</code> no compila: <code>Object cannot be converted to String</code>.</p>
+<aside class="study-callout"><div class="study-callout-title">Aclaración técnica complementaria</div><p>Object es la clase raíz de la jerarquía de clases de Java. El casting de referencias no convierte arbitrariamente un objeto en texto: comprueba que la referencia sea compatible con el tipo solicitado. Si no lo es, puede producirse ClassCastException en ejecución.</p>
+</aside>
+<h2>3. JOptionPane</h2>
+<p>Clase de Swing que permite interactuar con el usuario mediante cuadros de diálogo.</p>
+<pre><code class="language-java">import javax.swing.JOptionPane;
+</code></pre>
+<h3>Entrada de texto</h3>
+<pre><code class="language-java">String nombre = JOptionPane.showInputDialog(&quot;Introduce tu nombre&quot;);
+</code></pre>
+<p>Esta variante devuelve <code>String</code>.</p>
+<h3>Entrada mediante desplegable</h3>
+<pre><code class="language-java">String[] pizzas = {&quot;Queso&quot;, &quot;Pepperoni&quot;, &quot;Salchicha&quot;, &quot;Verano&quot;};
+String seleccion = (String) JOptionPane.showInputDialog(
+    null, &quot;Selecciona una pizza&quot;, &quot;Pizzería&quot;,
+    JOptionPane.QUESTION_MESSAGE, null, pizzas, pizzas[0]
+);
+</code></pre>
+<p>Esta sobrecarga devuelve <code>Object</code>, lo que explica el casting a <code>String</code>. Los valores disponibles proceden del vector.</p>
+<p><strong>Ampliación:</strong> si el usuario cancela, devuelve <code>null</code>. Conviene comprobarlo antes de utilizar la selección.</p>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>null</code></td>
+<td>Componente padre</td>
+</tr>
+<tr>
+<td>Mensaje</td>
+<td>Texto de la pregunta</td>
+</tr>
+<tr>
+<td>Título</td>
+<td>Título de la ventana</td>
+</tr>
+<tr>
+<td><code>QUESTION_MESSAGE</code></td>
+<td>Tipo de icono</td>
+</tr>
+<tr>
+<td><code>null</code></td>
+<td>Sin icono personalizado</td>
+</tr>
+<tr>
+<td><code>pizzas</code></td>
+<td>Opciones disponibles</td>
+</tr>
+<tr>
+<td><code>pizzas[0]</code></td>
+<td>Selección inicial</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Constantes de JOptionPane</h2>
+<p>El profesor recomienda consultar la API, no memorizar todas las constantes. Los nombres exactos siguientes son una ampliación de las categorías descritas en clase.</p>
+<table>
+<thead>
+<tr>
+<th>Tipo de mensaje</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ERROR_MESSAGE</code></td>
+<td>Error</td>
+</tr>
+<tr>
+<td><code>INFORMATION_MESSAGE</code></td>
+<td>Información</td>
+</tr>
+<tr>
+<td><code>WARNING_MESSAGE</code></td>
+<td>Advertencia</td>
+</tr>
+<tr>
+<td><code>QUESTION_MESSAGE</code></td>
+<td>Pregunta</td>
+</tr>
+<tr>
+<td><code>PLAIN_MESSAGE</code></td>
+<td>Sin icono predeterminado</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Tipo de opción</th>
+<th>Botones habituales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DEFAULT_OPTION</code></td>
+<td>Aceptar</td>
+</tr>
+<tr>
+<td><code>YES_NO_OPTION</code></td>
+<td>Sí / No</td>
+</tr>
+<tr>
+<td><code>YES_NO_CANCEL_OPTION</code></td>
+<td>Sí / No / Cancelar</td>
+</tr>
+<tr>
+<td><code>OK_CANCEL_OPTION</code></td>
+<td>Aceptar / Cancelar</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ejemplo complementario:</strong></p>
+<pre><code class="language-java">int respuesta = JOptionPane.showConfirmDialog(
+    null, &quot;¿Continuar?&quot;, &quot;Confirmación&quot;, JOptionPane.YES_NO_OPTION
+);
+if (respuesta == JOptionPane.YES_OPTION) {
+    System.out.println(&quot;Continuar&quot;);
+}
+</code></pre>
+<h2>5. Preguntas de autoevaluación</h2>
+<details class="study-question"><summary>¿Qué significan los corchetes en String[]?</summary><div class="study-answer"><p>Indican que se trata de un array de referencias de tipo String.</p>
+</div></details>
+<details class="study-question"><summary>¿Por qué no se especifica el tamaño al inicializar un vector con cuatro valores?</summary><div class="study-answer"><p>Java deduce el tamaño de los valores iniciales.</p>
+</div></details>
+<details class="study-question"><summary>¿Qué es el casting?</summary><div class="study-answer"><p>Una conversión explícita de tipo mediante la sintaxis <code>(tipo) expresion</code>.</p>
+</div></details>
+<details class="study-question"><summary>¿Por qué se necesita (String) en el desplegable?</summary><div class="study-answer"><p>Porque la sobrecarga utilizada devuelve Object, no String.</p>
+</div></details>
+<details class="study-question"><summary>¿Todas las variantes de showInputDialog devuelven Object?</summary><div class="study-answer"><p>No. Las variantes sencillas de entrada de texto devuelven String; la variante con opciones de selección devuelve Object.</p>
+</div></details>
+<details class="study-question"><summary>¿Qué diferencia hay entre el tipo de mensaje y el tipo de opción?</summary><div class="study-answer"><p>El primero determina el icono; el segundo, los botones disponibles.</p>
+</div></details>
+<details class="study-question"><summary>¿Es necesario memorizar todas las constantes?</summary><div class="study-answer"><p>No, según el profesor. Hay que saber consultar la documentación de la API.</p>
+</div></details>
+<h2>6. Próximas clases</h2>
+<p>Se anuncia el repaso de clases, definición de clases propias, String y Random, así como simulaciones de dados, ruletas y bingo. No se desarrollan en esta transcripción.</p>
+<h2>7. Lista de repaso</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Declarar e inicializar arrays.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Explicar cómo se determina su tamaño.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distinguir Object de String.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizar un casting de referencias compatible.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distinguir las variantes de showInputDialog.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Crear un desplegable con un array de opciones.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Diferenciar iconos y tipos de botones.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Consultar la documentación de JOptionPane.</li>
+</ul>
+<p><strong>Relacionado:</strong> [[Tema 01 - Introducción a la programación]] · [[Tema 02 - Introducción a la orientación a objetos]]</p>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

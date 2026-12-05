@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>09 Linux virtualizacion y red | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>09 Linux virtualizacion y red</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/ccst_networking/09_Linux_virtualizacion_y_red.md">Archivo Markdown original exportado</a></p>
+<h1>Linux, virtualización y administración de red</h1>
+<blockquote>
+<p>Sistemas Informáticos · CCST Networking · DAM StudyHub</p>
+</blockquote>
+<h2>Apuntes de estudio complementarios</h2>
+<p>Una máquina virtual permite practicar sin modificar directamente el sistema anfitrión. NAT suele facilitar salida a Internet; puente conecta la VM a la LAN; host-only crea una red privada con el anfitrión (según hipervisor). Realiza snapshots antes de cambios importantes.</p>
+<pre><code class="language-bash">ip -br addr
+ip link
+ip route
+resolvectl status
+nmcli connection show
+ping -c 4 192.168.1.1
+ss -tuln
+</code></pre>
+<p>En Ubuntu, Netplan puede delegar la configuración en NetworkManager o systemd-networkd. Consulta <code>ls /etc/netplan/</code> antes de modificar archivos; utiliza <code>sudo netplan try</code> cuando proceda y conserva acceso local.</p>
+<p><strong>Práctica:</strong> instala una VM, registra IP, MAC, gateway y DNS y compara el modo NAT con puente.</p>
+<h2>Prácticas del material Cisco Networking Essentials 3.0</h2>
+<p>Los objetivos y preguntas siguientes proceden de las guías del ZIP del proyecto. Los apuntes anteriores son explicaciones complementarias, no transcripciones oficiales.</p>
+<h3>19.2.3 — Práctica de laboratorio - instalación de Linux en una máquina virtual y exploración de la GUI</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Parte 1: Preparar una computadora para la virtualización</li>
+<li>Parte 2: Instalar un sistema operativo Linux en la máquina virtual</li>
+<li>Parte 3: Explorar la interfaz gráfica de usuario</li>
+</ul>
+<p><strong>Secuencia de trabajo indicada:</strong></p>
+<ul>
+<li>Parte 1: Preparar una computadora para la virtualización</li>
+<li>Parte 2: Instalar un sistema operativo Linux en la máquina virtual</li>
+<li>Parte 3: Explorar la interfaz gráfica de usuario</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Cuáles son las ventajas y desventajas de usar una máquina virtual?</li>
+</ul>
+<p>Fuente: <code>19.2.3 Lab - Install Linux in a Virtual Machine and Explore the GUI.docx</code>.</p>
+<h2>Registro de aprendizaje</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Leer y comprender los conceptos.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizar las prácticas disponibles.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Registrar comandos, resultados y errores.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Responder las preguntas sin consultar los apuntes.</li>
+</ul>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

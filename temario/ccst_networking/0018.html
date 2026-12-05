@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>17 Laboratorio domestico 10GbE FTTR | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>17 Laboratorio domestico 10GbE FTTR</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/ccst_networking/17_Laboratorio_domestico_10GbE_FTTR.md">Archivo Markdown original exportado</a></p>
+<h1>Aplicación práctica: laboratorio doméstico FTTR y 10 GbE</h1>
+<blockquote>
+<p>Sistemas Informáticos · CCST Networking · DAM StudyHub</p>
+</blockquote>
+<h2>Apuntes de estudio complementarios</h2>
+<p>Este capítulo es una aplicación complementaria al proyecto doméstico, no una práctica oficial Cisco. Topología conceptual: ONT/router del operador → infraestructura FTTR → equipos de habitación → clientes; un switch 10 GbE puede conectar equipos locales compatibles. No presupone que los nodos FTTR tengan puertos de 10 GbE.</p>
+<p>Verifica la velocidad de cada puerto, NIC, adaptador y enlace; el elemento más lento limita el rendimiento extremo a extremo. Distingue velocidad WAN, enlace físico y transferencia útil. 10 Gb/s equivalen teóricamente a 1,25 GB/s antes de sobrecargas.</p>
+<p>Prueba local con dos equipos propios:</p>
+<pre><code class="language-bash"># Equipo servidor
+iperf3 -s
+# Equipo cliente
+iperf3 -c 192.168.1.20 -P 4
+</code></pre>
+<p>Ajusta IP, permite el puerto de prueba únicamente en red confiable y detén el servidor al acabar. Registra velocidad negociada, rendimiento y errores. La red local puede ser rápida aunque la WAN sea más lenta. No modifiques la configuración del operador sin conocer sus consecuencias.</p>
+<h2>Registro de aprendizaje</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Leer y comprender los conceptos.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizar las prácticas disponibles.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Registrar comandos, resultados y errores.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Responder las preguntas sin consultar los apuntes.</li>
+</ul>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

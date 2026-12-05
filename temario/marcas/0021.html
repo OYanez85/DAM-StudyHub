@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Preguntas - XPath y XSLT | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Preguntas - XPath y XSLT</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/marcas/06%20-%20XPath%20y%20XSLT/Preguntas%20-%20XPath%20y%20XSLT.md">Archivo Markdown original exportado</a></p>
+<hr />
+<h2>tags: [examen, tema-06]
+estado: pendiente</h2>
+<h1>Preguntas - XPath y XSLT</h1>
+<p>[[Inicio]] · [[Registro de errores]]</p>
+<p>Responde sin desplegar la solución. Marca la casilla cuando puedas contestar correctamente sin ayuda.</p>
+<h2>LM-06-01</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Qué selecciona <code>/catalogo/libro</code>?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Los elementos libro hijos del elemento raíz catalogo.</p>
+</div></details>
+<h2>LM-06-02</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Qué selecciona <code>//libro</code>?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Los elementos libro descendientes del documento, a cualquier profundidad.</p>
+</div></details>
+<h2>LM-06-03</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Cómo se seleccionan atributos id de libros?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><code>//libro/@id</code>.</p>
+</div></details>
+<h2>LM-06-04</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Selecciona libros con precio mayor que 20.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><code>//libro[precio &gt; 20]</code>, suponiendo un hijo precio con valor numérico.</p>
+</div></details>
+<h2>LM-06-05</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Qué resultado da <code>count(/catalogo/libro)</code> si existen tres hijos libro?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><ol start="3">
+<li></li>
+</ol>
+</div></details>
+<h2>LM-06-06</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Qué selecciona <code>/catalogo/libro[1]</code>?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>El primer hijo libro de catalogo, si existe. XPath utiliza índices desde 1.</p>
+</div></details>
+<h2>LM-06-07</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Para qué sirve XSLT?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Transforma documentos XML en otros documentos como XML, HTML o texto.</p>
+</div></details>
+<h2>LM-06-08</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Diferencia entre <code>xsl:value-of</code> y <code>xsl:for-each</code>.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>El primero genera texto a partir de una expresión; el segundo procesa una secuencia de nodos o elementos según la versión de XSLT.</p>
+</div></details>
+<h2>LM-06-09</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Qué hace <code>xsl:template match=&quot;/&quot;</code>?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Define una plantilla que coincide con el nodo documento (raíz del árbol).</p>
+</div></details>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

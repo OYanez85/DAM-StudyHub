@@ -1,0 +1,12 @@
+.lectura{overflow-wrap:anywhere}.lectura pre{overflow:auto;background:#17213a;color:#fff;padding:1rem;border-radius:6px;line-height:1.5}.lectura table{display:block;overflow:auto;border-collapse:collapse}.lectura td,.lectura th{border:1px solid #dce3e0;padding:.5rem}.lectura code{font-family:Consolas,monospace}.lectura blockquote{border-left:3px solid #12a76a;margin-left:0;padding-left:1rem}.lectura a{color:#087948}
+
+/* DAM StudyHub: autoevaluaciones y bloques de Obsidian */
+.lectura .study-question,.lectura .study-callout{margin:12px 0;border:1px solid #d5e6de;border-left:4px solid #15996a;border-radius:8px;background:#f5fbf8;overflow:hidden}
+.lectura details>summary{cursor:pointer;padding:12px 14px;font-weight:600;color:#164b38;line-height:1.55}
+.lectura details>summary:hover{background:#e5f4ed}
+.lectura details[open]>summary{border-bottom:1px solid #d5e6de}
+.lectura .study-answer{padding:10px 15px;background:#fff}
+.lectura .study-answer>:first-child{margin-top:0}.lectura .study-answer>:last-child{margin-bottom:0}
+.lectura aside.study-callout,.lectura aside.study-question{padding:12px 15px}
+.lectura .study-callout-title{font-weight:700;color:#164b38}
+.lectura li.study-task{list-style:none;margin:.3rem 0}.lectura li.study-task input{accent-color:#128657;width:1.05rem;height:1.05rem;vertical-align:middle;cursor:pointer;margin-right:.45rem}

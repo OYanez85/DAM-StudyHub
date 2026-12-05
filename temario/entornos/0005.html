@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tema 1.4 - Ciclo de vida del software y metodologias de desarrollo | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Tema 1.4 - Ciclo de vida del software y metodologias de desarrollo</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/entornos/Tema%201.4%20-%20Ciclo%20de%20vida%20del%20software%20y%20metodologias%20de%20desarrollo.md">Archivo Markdown original exportado</a></p>
+<hr />
+<p>title: &quot;Ciclo de vida del software y metodologías de desarrollo&quot;
+asignatura: Entornos de Desarrollo
+curso: 1.º DAM
+tema: 1
+unidad: Desarrollo de software
+tags:</p>
+<ul>
+<li>DAM</li>
+<li>entornos-de-desarrollo</li>
+<li>ciclo-de-vida</li>
+<li>scrum</li>
+<li>examen</li>
+</ul>
+<hr />
+<h1>Tema 1 — Ciclo de vida del software y metodologías de desarrollo</h1>
+<aside class="study-callout"><div class="study-callout-title">Resumen</div><p>El desarrollo de software no termina cuando el código funciona. Es necesario comprobar su comportamiento bajo carga, implantarlo, formar a los usuarios y mantenerlo. Los modelos de desarrollo organizan estas actividades de manera lineal o iterativa.</p>
+</aside>
+<h2>1. Pruebas de software</h2>
+<p>El profesor propone simular situaciones de elevada demanda para observar cómo reacciona el código:</p>
+<ul>
+<li>Generar 4.000 eventos simultáneos.</li>
+<li>Simular 5.000 usuarios inscritos en un mismo evento.</li>
+<li>Crear 20 eventos simultáneos, incluso solapados.</li>
+</ul>
+<p>Estas cifras son ejemplos didácticos, no resultados de pruebas reales.</p>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pruebas de carga</td>
+<td>Evaluar el comportamiento ante una determinada demanda.</td>
+</tr>
+<tr>
+<td>Pruebas de concurrencia</td>
+<td>Comprobar operaciones que se ejecutan simultáneamente.</td>
+</tr>
+<tr>
+<td>Pruebas de estrés</td>
+<td>Evaluar el comportamiento al superar los límites previstos.</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Ampliación didáctica</div><p>Las denominaciones anteriores precisan los ejemplos de la clase. Se pueden medir tiempos de respuesta, tasa de errores y consumo de recursos. La concurrencia también puede revelar inconsistencias en los datos.</p>
+</aside>
+<h2>2. Implantación del software</h2>
+<p>La <strong>implantación</strong> consiste en introducir el software en su entorno real de funcionamiento.</p>
+<p>El profesor relata una migración bancaria como ejemplo de la necesidad de coordinar equipos y mantener la continuidad del servicio. Los detalles históricos de la anécdota no se han verificado.</p>
+<p>Aspectos relevantes:</p>
+<ul>
+<li>Migración y sustitución de sistemas anteriores.</li>
+<li>Coordinación del personal técnico.</li>
+<li>Continuidad del servicio durante el cambio.</li>
+<li>Adaptación de los usuarios al nuevo sistema.</li>
+<li>Verificación de que el sistema funciona correctamente tras el cambio.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Para el examen</div><p>Una aplicación puede superar las pruebas y, aun así, requerir una implantación cuidadosamente planificada para funcionar en producción.</p>
+</aside>
+<h2>3. Documentación y formación de usuarios</h2>
+<p>Los usuarios finales no tienen por qué poseer conocimientos de programación. Por ello, deben disponer de instrucciones claras, adaptadas a sus tareas.</p>
+<p>Los manuales deben explicar:</p>
+<ul>
+<li>Cómo realizar las operaciones habituales.</li>
+<li>Qué hacer ante errores.</li>
+<li>Cómo anular una operación o volver atrás, cuando el sistema lo permita.</li>
+<li>Cómo utilizar las nuevas funcionalidades.</li>
+</ul>
+<p>La formación puede incluir cursos y prácticas en entornos de simulación antes de utilizar el sistema real.</p>
+<h2>4. Mantenimiento del software</h2>
+<p>El ciclo de vida de una aplicación puede durar meses o años, o limitarse a una necesidad puntual. El mantenimiento permite que siga siendo útil durante su vida operativa.</p>
+<h3>4.1. Tipos de mantenimiento</h3>
+<aside class="study-callout"><div class="study-callout-title">Ampliación didáctica</div><p>Esta clasificación complementa la explicación del profesor; no se enumera explícitamente en la transcripción.</p>
+</aside>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Objetivo</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correctivo</td>
+<td>Corregir errores</td>
+<td>Reparar un fallo de inscripción.</td>
+</tr>
+<tr>
+<td>Adaptativo</td>
+<td>Adaptarse a cambios externos</td>
+<td>Compatibilidad con un nuevo sistema operativo.</td>
+</tr>
+<tr>
+<td>Perfectivo</td>
+<td>Mejorar funcionalidades o rendimiento</td>
+<td>Optimizar una consulta.</td>
+</tr>
+<tr>
+<td>Preventivo</td>
+<td>Reducir problemas futuros</td>
+<td>Refactorizar código difícil de mantener.</td>
+</tr>
+</tbody>
+</table>
+<h3>4.2. Mantenimiento como modelo de negocio</h3>
+<p>El profesor destaca que desarrollar una aplicación no es necesariamente la única fuente de ingresos. También puede establecerse un contrato de mantenimiento periódico.</p>
+<p>Ejemplo ilustrativo de la clase: cuota mensual de 150 €, hasta 10 servicios incluidos y 50 € por servicio adicional. Son cantidades hipotéticas, no tarifas recomendadas ni precios de mercado.</p>
+<p>La reutilización y adaptación de una solución a otros clientes puede reducir el esfuerzo de desarrollo posterior.</p>
+<h2>5. Ciclo de vida clásico</h2>
+<p>El profesor señala que el modelo clásico presenta una estructura lineal que no siempre refleja la realidad de los proyectos.</p>
+<aside class="study-callout"><div class="study-callout-title">Esquema complementario</div><p>La transcripción empieza en la fase de pruebas y no enumera todas las fases anteriores. El siguiente esquema es una representación simplificada para situar las fases explicadas.</p>
+</aside>
+<pre><code class="language-mermaid">flowchart TD
+    A[Análisis de requisitos] --&gt; B[Diseño]
+    B --&gt; C[Implementación o codificación]
+    C --&gt; D[Pruebas]
+    D --&gt; E[Implantación]
+    E --&gt; F[Mantenimiento]
+</code></pre>
+<p>La limitación principal de una secuencia estrictamente lineal es que durante el desarrollo pueden aparecer errores, cambios de requisitos o necesidades que obliguen a revisar fases anteriores.</p>
+<h2>6. Modelo en espiral y desarrollo iterativo</h2>
+<p>El profesor describe un modelo cíclico, al que llama «modelo del caracol», en el que se vuelve a revisar el análisis tras completar un ciclo de trabajo.</p>
+<pre><code class="language-mermaid">flowchart LR
+    A[Análisis] --&gt; B[Diseño]
+    B --&gt; C[Desarrollo]
+    C --&gt; D[Evaluación]
+    D --&gt; A
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Precisión terminológica</div><p>El diagrama representa la idea iterativa expuesta en clase, no todas las características formales del modelo en espiral. En su formulación clásica, este modelo concede especial importancia a la evaluación y gestión de riesgos en cada ciclo.</p>
+</aside>
+<p>El número de iteraciones depende de las necesidades del proyecto. No se trata necesariamente de repetir indefinidamente todas las tareas con idéntico esfuerzo.</p>
+<table>
+<thead>
+<tr>
+<th>Modelo clásico lineal</th>
+<th>Desarrollo iterativo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fases predominantemente secuenciales</td>
+<td>Ciclos sucesivos de revisión y mejora</td>
+</tr>
+<tr>
+<td>Menor flexibilidad ante cambios en una aplicación estricta</td>
+<td>Permite incorporar cambios entre ciclos</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Scrum y Trello</h2>
+<p>El profesor recomienda estudiar Scrum, consultar el vídeo final del capítulo y utilizar Trello para comprender la organización del trabajo. Advierte que puede aparecer una pregunta tipo test y que Scrum no tiene por qué ser adecuado para todos los proyectos.</p>
+<aside class="study-callout"><div class="study-callout-title">Ampliación didáctica para el examen</div><p>Scrum es un marco de trabajo ágil. Los conceptos siguientes complementan la transcripción, que remite su estudio al material del módulo.</p>
+</aside>
+<table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sprint</td>
+<td>Ciclo de trabajo de duración fija, de un mes o menos.</td>
+</tr>
+<tr>
+<td>Product Backlog</td>
+<td>Lista ordenada de trabajo necesario para el producto.</td>
+</tr>
+<tr>
+<td>Sprint Backlog</td>
+<td>Objetivo del Sprint, elementos seleccionados y plan de trabajo.</td>
+</tr>
+<tr>
+<td>Incremento</td>
+<td>Resultado utilizable que cumple la definición de terminado.</td>
+</tr>
+<tr>
+<td>Product Owner</td>
+<td>Responsable de maximizar el valor del producto.</td>
+</tr>
+<tr>
+<td>Scrum Master</td>
+<td>Responsable de establecer Scrum y favorecer la eficacia del equipo.</td>
+</tr>
+<tr>
+<td>Developers</td>
+<td>Profesionales que crean el incremento.</td>
+</tr>
+</tbody>
+</table>
+<p>Trello es una herramienta de gestión visual que puede apoyar el trabajo del equipo. Utilizar Trello no equivale por sí solo a aplicar Scrum.</p>
+<h3>Ejemplo aplicado a una práctica de DAM</h3>
+<p>Un tablero sencillo para un simulador de dados puede tener las columnas Pendiente, En curso, Revisión y Terminado. Cada tarjeta representa una tarea, por ejemplo implementar <code>Math.random()</code>, probar la clase <code>Random</code> o documentar los resultados.</p>
+<h2>8. Conceptos clave para el examen</h2>
+<ul>
+<li><strong>Pruebas:</strong> verificar el comportamiento del software antes de su uso real.</li>
+<li><strong>Implantación:</strong> introducir el sistema en producción.</li>
+<li><strong>Mantenimiento:</strong> conservar y mejorar el software durante su vida operativa.</li>
+<li><strong>Ciclo de vida:</strong> conjunto de actividades que abarcan el desarrollo y la evolución del software.</li>
+<li><strong>Iteración:</strong> repetición de un ciclo de trabajo para revisar o mejorar el producto.</li>
+<li><strong>Scrum:</strong> marco de trabajo ágil basado en Sprints.</li>
+<li><strong>Trello:</strong> herramienta de organización visual de tareas.</li>
+</ul>
+<h2>9. Autoevaluación</h2>
+<details class="study-question"><summary>1. ¿Qué prueba realizarías para evaluar 5.000 inscripciones simultáneas?</summary><div class="study-answer"><p>Una prueba de carga con usuarios concurrentes.</p>
+</div></details>
+<details class="study-question"><summary>2. ¿Qué es la implantación?</summary><div class="study-answer"><p>La puesta en funcionamiento del software en su entorno real.</p>
+</div></details>
+<details class="study-question"><summary>3. ¿Por qué es necesaria la formación de usuarios?</summary><div class="study-answer"><p>Para que puedan utilizar correctamente el sistema y resolver situaciones habituales sin conocimientos técnicos especializados.</p>
+</div></details>
+<details class="study-question"><summary>4. ¿Qué tipo de mantenimiento corrige errores?</summary><div class="study-answer"><p>El mantenimiento correctivo.</p>
+</div></details>
+<details class="study-question"><summary>5. ¿Qué tipo de mantenimiento permite adaptar una aplicación a un nuevo sistema operativo?</summary><div class="study-answer"><p>El mantenimiento adaptativo.</p>
+</div></details>
+<details class="study-question"><summary>6. ¿Cuál es la principal limitación de un modelo estrictamente lineal?</summary><div class="study-answer"><p>La dificultad para gestionar cambios que requieren volver a fases anteriores.</p>
+</div></details>
+<details class="study-question"><summary>7. ¿Qué diferencia al desarrollo iterativo del lineal?</summary><div class="study-answer"><p>El desarrollo iterativo revisa y mejora el producto mediante ciclos sucesivos.</p>
+</div></details>
+<details class="study-question"><summary>8. ¿Qué es un Sprint?</summary><div class="study-answer"><p>Un ciclo de trabajo de duración fija, de un mes o menos, dentro de Scrum.</p>
+</div></details>
+<details class="study-question"><summary>9. ¿Es Trello una metodología de desarrollo?</summary><div class="study-answer"><p>No. Es una herramienta de gestión de tareas que puede apoyar distintas metodologías y marcos de trabajo.</p>
+</div></details>
+<details class="study-question"><summary>10. ¿Termina el ciclo de vida cuando la aplicación se implanta?</summary><div class="study-answer"><p>No. Habitualmente continúa con el mantenimiento y la evolución hasta su retirada.</p>
+</div></details>
+<h2>10. Indicaciones del profesor</h2>
+<ul>
+<li>Revisar el apartado 4.2 del material del Tema 1 (su título exacto no se identifica en la transcripción).</li>
+<li>Estudiar los modelos alternativos del ciclo de vida.</li>
+<li>Repasar Scrum y el vídeo de Trello, especialmente de cara al examen tipo test.</li>
+<li>Tema 1 finalizado.</li>
+<li>Próximo tema: instalación y uso de entornos de desarrollo, creación de una máquina virtual con Ubuntu y pruebas de herramientas como NetBeans, Eclipse, IntelliJ IDEA y Visual Studio Code.</li>
+</ul>
+<h2>11. Apuntes relacionados</h2>
+<ul>
+<li>[[ED - T1 - Lenguajes informaticos, YAML y Netplan]]</li>
+<li>[[ED - T1 - Paradigmas de programacion y arquitectura cliente-servidor]]</li>
+<li>[[ED - T1 - Bytecode, JVM y portabilidad]]</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Conclusión</div><p>El éxito de una aplicación depende tanto de su desarrollo como de sus pruebas, implantación, documentación y mantenimiento. Los modelos iterativos permiten revisar el trabajo cuando surgen nuevas necesidades.</p>
+</aside>
+<hr />
+<p>Fuente: transcripción de la tutoría facilitada por el estudiante. Se han eliminado digresiones y se han identificado expresamente las ampliaciones técnicas. No se han verificado las anécdotas históricas ni las cifras comerciales del profesor.</p>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

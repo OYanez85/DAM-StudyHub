@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tema 1 - Entornos de Desarrollo - U5 y U6 - UML, optimizacion y documentacion | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Tema 1 - Entornos de Desarrollo - U5 y U6 - UML, optimizacion y documentacion</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/entornos/Tema%201%20-%20Entornos%20de%20Desarrollo%20-%20U5%20y%20U6%20-%20UML%2C%20optimizacion%20y%20documentacion.md">Archivo Markdown original exportado</a></p>
+<hr />
+<p>title: &quot;UML, optimización y documentación del software&quot;
+asignatura: &quot;Entornos de Desarrollo&quot;
+curso: &quot;1.º DAM&quot;
+unidades: [5, 6]
+tags:</p>
+<ul>
+<li>DAM</li>
+<li>entornos-de-desarrollo</li>
+<li>UML</li>
+<li>optimizacion</li>
+<li>documentacion</li>
+</ul>
+<hr />
+<h1>U5 y U6 — UML, optimización y documentación del software</h1>
+<h2>Índice</h2>
+<ul>
+<li>[[#1. Unidad 5 — UML]]</li>
+<li>[[#2. Unidad 6 — Optimización del código]]</li>
+<li>[[#3. Documentación del software]]</li>
+<li>[[#4. Conceptos clave para el examen]]</li>
+<li>[[#5. Preguntas de autoevaluación]]</li>
+<li>[[#6. Próxima tutoría]]</li>
+</ul>
+<h2>1. Unidad 5 — UML</h2>
+<p><strong>UML (Unified Modeling Language)</strong> significa Lenguaje Unificado de Modelado. Es un lenguaje visual estandarizado por el OMG (Object Management Group) que permite especificar, visualizar y documentar sistemas de software.</p>
+<p>No es un lenguaje de programación ni una metodología de desarrollo por sí mismo. Se utiliza especialmente en el análisis y diseño de sistemas orientados a objetos, como los desarrollados en Java, C# o C++.</p>
+<h3>1.1. Finalidad</h3>
+<ul>
+<li>Representar gráficamente la estructura y el comportamiento de una aplicación.</li>
+<li>Facilitar el análisis y diseño antes de implementar el código.</li>
+<li>Mejorar la comunicación entre desarrolladores.</li>
+<li>Documentar la arquitectura del software.</li>
+<li>Facilitar la generación de código mediante herramientas compatibles.</li>
+</ul>
+<h3>1.2. Diagramas UML</h3>
+<p>Como ampliación introductoria, estos son algunos diagramas habituales:</p>
+<table>
+<thead>
+<tr>
+<th>Diagrama</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clases</td>
+<td>Representa clases, atributos, métodos y relaciones.</td>
+</tr>
+<tr>
+<td>Casos de uso</td>
+<td>Representa las interacciones entre actores y el sistema.</td>
+</tr>
+<tr>
+<td>Secuencia</td>
+<td>Representa los mensajes entre participantes ordenados temporalmente.</td>
+</tr>
+<tr>
+<td>Actividades</td>
+<td>Representa flujos de trabajo y decisiones.</td>
+</tr>
+<tr>
+<td>Estados</td>
+<td>Representa los estados de un objeto y sus transiciones.</td>
+</tr>
+</tbody>
+</table>
+<h3>1.3. Relación con Java</h3>
+<p>Ejemplo complementario de un diagrama de clases, visualizable en Obsidian mediante Mermaid:</p>
+<pre><code class="language-mermaid">classDiagram
+    class Persona {
+        -String nombre
+        +getNombre() String
+        +setNombre(String nombre) void
+    }
+</code></pre>
+<p>Su posible implementación en Java sería:</p>
+<pre><code class="language-java">public class Persona {
+    private String nombre;
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+}
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Idea fundamental</div><p>Un diagrama correctamente diseñado puede facilitar la implementación y la generación automática de código. Sin embargo, el código generado debe revisarse y no sustituye al trabajo de diseño y programación.</p>
+</aside>
+<h2>2. Unidad 6 — Optimización del código</h2>
+<p>La <strong>optimización del código</strong> consiste en mejorar la eficiencia de una solución informática conservando su comportamiento requerido.</p>
+<p>Que un programa funcione no significa necesariamente que esté bien desarrollado.</p>
+<h3>2.1. Criterios de calidad</h3>
+<ul>
+<li>Tiempo de ejecución.</li>
+<li>Consumo de CPU y memoria.</li>
+<li>Uso de recursos de almacenamiento.</li>
+<li>Legibilidad y mantenibilidad.</li>
+<li>Corrección de los resultados.</li>
+</ul>
+<h3>2.2. Ejemplo del profesor: cálculo de la letra del NIF</h3>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th style="text-align:right">Solución A</th>
+<th style="text-align:right">Solución B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Líneas de código</td>
+<td style="text-align:right">8.000</td>
+<td style="text-align:right">6–8</td>
+</tr>
+<tr>
+<td>Tiempo de ejecución</td>
+<td style="text-align:right">3 minutos</td>
+<td style="text-align:right">0,01 segundos</td>
+</tr>
+<tr>
+<td>Resultado correcto</td>
+<td style="text-align:right">Sí</td>
+<td style="text-align:right">Sí</td>
+</tr>
+<tr>
+<td>Eficiencia ilustrativa</td>
+<td style="text-align:right">Baja</td>
+<td style="text-align:right">Alta</td>
+</tr>
+</tbody>
+</table>
+<p>Son cifras hipotéticas utilizadas para explicar el concepto, no resultados de una prueba de rendimiento real.</p>
+<p>Como ejemplo complementario, la letra de un DNI numérico puede calcularse en Java mediante el resto de la división entre 23:</p>
+<pre><code class="language-java">String letras = &quot;TRWAGMYFPDXBNJZSQVHLCKE&quot;;
+int dni = 12345678;
+char letra = letras.charAt(dni % 23);
+System.out.println(letra); // Z
+</code></pre>
+<p>Este fragmento ilustra el algoritmo; no incluye validación completa de entradas ni contempla otros tipos de NIF.</p>
+<h3>2.3. Funcionamiento frente a eficiencia</h3>
+<p>El profesor utiliza el ejemplo de diferentes medios de transporte para llegar a un mismo destino. Todos pueden conseguir el objetivo, pero sus costes en tiempo y recursos son distintos.</p>
+<aside class="study-callout"><div class="study-callout-title">No confundir brevedad con eficiencia</div><p>Un código más corto no es necesariamente más rápido ni consume menos recursos. La eficiencia debe evaluarse mediante mediciones y teniendo en cuenta la complejidad del algoritmo, sin sacrificar innecesariamente la legibilidad.</p>
+</aside>
+<h2>3. Documentación del software</h2>
+<p>La documentación comprende los recursos que explican cómo funciona, se utiliza, mantiene o modifica una aplicación.</p>
+<h3>3.1. Importancia</h3>
+<ul>
+<li>Facilita que otros programadores comprendan el proyecto.</li>
+<li>Permite recuperar y modificar código antiguo.</li>
+<li>Reduce el coste del mantenimiento.</li>
+<li>Facilita la detección y corrección de errores.</li>
+<li>Ayuda a los usuarios a utilizar la aplicación.</li>
+</ul>
+<h3>3.2. Ofuscación del código</h3>
+<p>La <strong>ofuscación</strong> es la transformación deliberada del código para dificultar su comprensión. No debe confundirse con la optimización ni con un código simplemente mal escrito.</p>
+<p>El uso de nombres poco descriptivos y expresiones innecesariamente complejas dificulta la comprensión del programa, aunque no constituye necesariamente una ofuscación deliberada.</p>
+<pre><code class="language-java">// Poco descriptivo
+int a = 100;
+int b = 21;
+double c = a * (1 + b / 100.0);
+
+// Más legible
+double precioBase = 100;
+double porcentajeIVA = 21;
+double precioFinal = precioBase * (1 + porcentajeIVA / 100);
+</code></pre>
+<h3>3.3. Técnicas de documentación</h3>
+<table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comentarios</td>
+<td>Explicar decisiones o fragmentos no evidentes del código.</td>
+</tr>
+<tr>
+<td>Documentación técnica</td>
+<td>Describir arquitectura, componentes y funcionamiento interno.</td>
+</tr>
+<tr>
+<td>Manual de usuario</td>
+<td>Enseñar a utilizar la aplicación.</td>
+</tr>
+<tr>
+<td>Guía didáctica</td>
+<td>Facilitar el aprendizaje mediante ejemplos.</td>
+</tr>
+<tr>
+<td>Videotutorial</td>
+<td>Mostrar visualmente procedimientos concretos.</td>
+</tr>
+<tr>
+<td>Preguntas frecuentes (FAQ)</td>
+<td>Resolver dudas habituales.</td>
+</tr>
+</tbody>
+</table>
+<p>En Java también se puede utilizar <strong>Javadoc</strong> para documentar clases y métodos.</p>
+<h3>3.4. Ejemplo práctico: Clickedu</h3>
+<p>El profesor destaca Clickedu como ejemplo de aplicación que dispone de recursos explicativos para tareas concretas, como pasar lista o introducir calificaciones de recuperación.</p>
+<aside class="study-callout"><div class="study-callout-title">Buena práctica</div><p>Escribir código pensando tanto en quien lo utiliza actualmente como en quien tendrá que mantenerlo en el futuro. Los comentarios deben aportar información útil, no repetir instrucciones evidentes.</p>
+</aside>
+<h2>4. Conceptos clave para el examen</h2>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Definición esencial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UML</td>
+<td>Lenguaje visual estandarizado de modelado de sistemas.</td>
+</tr>
+<tr>
+<td>Diagrama UML</td>
+<td>Representación gráfica de un aspecto del sistema.</td>
+</tr>
+<tr>
+<td>Generación de código</td>
+<td>Obtención de código a partir de modelos mediante herramientas compatibles.</td>
+</tr>
+<tr>
+<td>Optimización</td>
+<td>Mejora de la eficiencia conservando el comportamiento requerido.</td>
+</tr>
+<tr>
+<td>Legibilidad</td>
+<td>Facilidad con la que se comprende el código.</td>
+</tr>
+<tr>
+<td>Mantenibilidad</td>
+<td>Facilidad con la que se corrige, adapta o amplía el software.</td>
+</tr>
+<tr>
+<td>Ofuscación</td>
+<td>Transformación deliberada para dificultar la comprensión del código.</td>
+</tr>
+<tr>
+<td>Documentación</td>
+<td>Información que facilita el uso, comprensión y mantenimiento del software.</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Resumen</div><p>UML permite modelar el software; la optimización mejora su eficiencia; y la documentación facilita su comprensión, utilización y mantenimiento. Las tres actividades contribuyen a la calidad del producto final.</p>
+</aside>
+<h2>5. Preguntas de autoevaluación</h2>
+<details class="study-question"><summary>¿Qué significan las siglas UML?</summary><div class="study-answer"><p>Unified Modeling Language (Lenguaje Unificado de Modelado).</p>
+</div></details>
+<details class="study-question"><summary>¿Es UML un lenguaje de programación?</summary><div class="study-answer"><p>No. Es un lenguaje de modelado visual.</p>
+</div></details>
+<details class="study-question"><summary>¿Qué organismo estandariza UML?</summary><div class="study-answer"><p>Object Management Group (OMG).</p>
+</div></details>
+<details class="study-question"><summary>¿Por qué no basta con que un programa funcione?</summary><div class="study-answer"><p>Porque también debe ser eficiente, legible y mantenible, entre otros requisitos de calidad.</p>
+</div></details>
+<details class="study-question"><summary>¿Un código más corto es siempre más eficiente?</summary><div class="study-answer"><p>No. La eficiencia depende del algoritmo, la implementación y los recursos empleados.</p>
+</div></details>
+<details class="study-question"><summary>¿Qué diferencia existe entre optimización y ofuscación?</summary><div class="study-answer"><p>La optimización busca mejorar la eficiencia; la ofuscación busca dificultar la comprensión del código.</p>
+</div></details>
+<details class="study-question"><summary>¿Por qué es importante documentar una aplicación?</summary><div class="study-answer"><p>Porque facilita su utilización, mantenimiento, ampliación y transferencia a otros desarrolladores.</p>
+</div></details>
+<details class="study-question"><summary>¿Qué técnicas de documentación existen?</summary><div class="study-answer"><p>Comentarios, documentación técnica, manuales de usuario, guías didácticas, vídeos y FAQ, entre otras.</p>
+</div></details>
+<h2>6. Próxima tutoría</h2>
+<ul>
+<li>El profesor anuncia que en la tutoría del día 5 comenzará la Unidad 1.</li>
+<li>Recomienda revisar previamente el material introductorio.</li>
+<li>Advierte que posiblemente no se alcance a desarrollar toda la Unidad 6.</li>
+</ul>
+<p>No se especifica el mes ni el nombre de la herramienta UML que se utilizará.</p>
+<hr />
+<p><em>Fuente: transcripción de la tutoría. Los diagramas, ejemplos Java, definiciones precisadas y preguntas de autoevaluación se han añadido como apoyo didáctico. No constituyen una reproducción literal del temario oficial.</em></p>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

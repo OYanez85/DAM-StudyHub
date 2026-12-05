@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tema 1.1 - Lenguajes informaticos, YAML y Netplan | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Tema 1.1 - Lenguajes informaticos, YAML y Netplan</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/entornos/Tema%201.1%20-%20Lenguajes%20informaticos%2C%20YAML%20y%20Netplan.md">Archivo Markdown original exportado</a></p>
+<hr />
+<p>title: &quot;Lenguajes informáticos, YAML y Netplan&quot;
+asignatura: Entornos de Desarrollo
+curso: 1.º DAM
+tema: 1
+unidad: Desarrollo de software
+tipo: Apuntes de tutoría
+tags:</p>
+<ul>
+<li>DAM</li>
+<li>entornos-de-desarrollo</li>
+<li>linux</li>
+<li>yaml</li>
+<li>netplan</li>
+<li>redes</li>
+</ul>
+<hr />
+<h1>Tema 1 — Lenguajes informáticos, YAML y Netplan</h1>
+<p>[[Tema 1 - Desarrollo de software]]</p>
+<aside class="study-callout"><div class="study-callout-title">Resumen</div><p>No todos los lenguajes informáticos son lenguajes de programación. YAML permite representar datos estructurados y configurar sistemas como Ubuntu mediante Netplan. La evolución del software exige actualizar conocimientos y adaptarse a nuevas herramientas.</p>
+</aside>
+<h2>1. Lenguajes informáticos y lenguajes de programación</h2>
+<p>Un <strong>lenguaje informático</strong> permite expresar información o instrucciones mediante una sintaxis definida que un sistema informático puede interpretar.</p>
+<p>Un <strong>lenguaje de programación</strong> permite expresar algoritmos y desarrollar programas.</p>
+<table>
+<thead>
+<tr>
+<th>Lenguaje</th>
+<th>Tipo</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Java</td>
+<td>Programación</td>
+<td>Desarrollo de aplicaciones</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>Programación</td>
+<td>Desarrollo de programas y automatización</td>
+</tr>
+<tr>
+<td>YAML</td>
+<td>Serialización de datos</td>
+<td>Representación de datos y configuración</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Concepto de examen</div><p>Todos los lenguajes de programación son lenguajes informáticos, pero no todos los lenguajes informáticos son lenguajes de programación. YAML no es, por sí mismo, un lenguaje de programación.</p>
+</aside>
+<h2>2. Linux y evolución tecnológica</h2>
+<p>Linux se utiliza como base de numerosos sistemas operativos. Ubuntu es una de sus distribuciones y dispone de versiones de escritorio y servidor.</p>
+<p>El profesor explica cómo la configuración de red cambió al pasar de versiones antiguas de Ubuntu a Ubuntu 18.04. El método tradicional basado en archivos de configuración de interfaces fue sustituido como método predeterminado por Netplan en las instalaciones habituales correspondientes.</p>
+<ul>
+<li>Método tradicional: configuración mediante <code>/etc/network/interfaces</code> e ifupdown.</li>
+<li>Método moderno: Netplan, mediante archivos YAML.</li>
+<li><strong>Deprecated:</strong> elemento desaconsejado u obsoleto cuyo uso se recomienda abandonar; no implica necesariamente que haya dejado de funcionar.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Aprendizaje fundamental</div><p>Una tecnología que funciona en una versión puede cambiar en otra. El desarrollador debe consultar la documentación y adaptar sus conocimientos.</p>
+</aside>
+<h2>3. YAML</h2>
+<p><strong>YAML</strong> significa <em>YAML Ain't Markup Language</em>. Es un lenguaje de serialización de datos, legible por humanos y utilizado habitualmente en archivos de configuración.</p>
+<h3>3.1. Sintaxis básica</h3>
+<ul>
+<li>Las claves y los valores se separan mediante <code>:</code>.</li>
+<li>La indentación representa la jerarquía de los datos.</li>
+<li>Se utilizan espacios para indentar, no tabuladores.</li>
+<li>Los elementos de una lista pueden comenzar con <code>-</code>.</li>
+<li>Los comentarios comienzan con <code>#</code>.</li>
+</ul>
+<pre><code class="language-yaml">aplicacion:
+  nombre: MiAplicacion
+  version: 1
+  lenguajes:
+    - Java
+    - Python
+</code></pre>
+<p>En este ejemplo, <code>nombre</code>, <code>version</code> y <code>lenguajes</code> pertenecen a <code>aplicacion</code>. Java y Python son elementos de una lista.</p>
+<h3>3.2. Comparación de la indentación</h3>
+<table>
+<thead>
+<tr>
+<th>Lenguaje</th>
+<th>Delimitación de estructuras</th>
+<th>Importancia de la indentación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Java</td>
+<td>Llaves <code>{}</code> en los bloques</td>
+<td>Principalmente legibilidad</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>Indentación de bloques</td>
+<td>Obligatoria para definir bloques</td>
+</tr>
+<tr>
+<td>YAML</td>
+<td>Indentación de datos</td>
+<td>Obligatoria para expresar jerarquía</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-java">if (activo) {
+    System.out.println(&quot;Activo&quot;);
+}
+</code></pre>
+<pre><code class="language-python">if activo:
+    print(&quot;Activo&quot;)
+</code></pre>
+<pre><code class="language-yaml">aplicacion:
+  activo: true
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Error frecuente</div><p>Una indentación incorrecta en YAML puede modificar la estructura de los datos o producir un error de sintaxis. En Python puede modificar los bloques de ejecución o producir un error.</p>
+</aside>
+<h2>4. Netplan</h2>
+<p>Netplan es una herramienta de configuración de red utilizada en Ubuntu. Permite describir interfaces y parámetros de red mediante archivos YAML, habitualmente situados en <code>/etc/netplan/</code>.</p>
+<h3>4.1. Ejemplo de configuración estática</h3>
+<p>El siguiente ejemplo didáctico reconstruye los parámetros explicados en clase. No es una copia literal del archivo mostrado por el profesor. La ruta predeterminada se expresa mediante <code>routes</code> para evitar la antigua opción <code>gateway4</code>, actualmente desaconsejada.</p>
+<pre><code class="language-yaml">network:
+  version: 2
+  ethernets:
+    ens33:
+      dhcp4: false
+      addresses:
+        - 192.168.1.50/24
+      routes:
+        - to: default
+          via: 192.168.1.1
+      nameservers:
+        addresses:
+          - 8.8.8.8
+          - 8.8.4.4
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>network</code></td>
+<td>Raíz de la configuración de red</td>
+</tr>
+<tr>
+<td><code>version: 2</code></td>
+<td>Versión del esquema de Netplan</td>
+</tr>
+<tr>
+<td><code>ethernets</code></td>
+<td>Interfaces Ethernet</td>
+</tr>
+<tr>
+<td><code>ens33</code></td>
+<td>Nombre de una interfaz de ejemplo</td>
+</tr>
+<tr>
+<td><code>dhcp4: false</code></td>
+<td>Desactiva DHCP para IPv4</td>
+</tr>
+<tr>
+<td><code>addresses</code></td>
+<td>Direcciones IP asignadas</td>
+</tr>
+<tr>
+<td><code>192.168.1.50/24</code></td>
+<td>Dirección IPv4 y prefijo de red</td>
+</tr>
+<tr>
+<td><code>routes</code></td>
+<td>Rutas de red</td>
+</tr>
+<tr>
+<td><code>via: 192.168.1.1</code></td>
+<td>Puerta de enlace de ejemplo</td>
+</tr>
+<tr>
+<td><code>nameservers</code></td>
+<td>Servidores DNS</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Configuración de ejemplo</div><p>Los nombres de interfaces, direcciones IP y puertas de enlace dependen del equipo y de la red. No copies esta configuración directamente en un sistema real sin comprobar sus parámetros.</p>
+</aside>
+<h3>4.2. Nombres de interfaces</h3>
+<p>El profesor compara el nombre tradicional <code>eth0</code> con nombres modernos como <code>ens33</code>. Estos identifican interfaces de red; no son direcciones IP.</p>
+<h2>5. Conceptos básicos de redes</h2>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Definición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IP</td>
+<td>Dirección lógica de una interfaz de red</td>
+</tr>
+<tr>
+<td>IPv4</td>
+<td>Versión del protocolo IP con direcciones de 32 bits</td>
+</tr>
+<tr>
+<td>DHCP</td>
+<td>Protocolo que permite obtener automáticamente parámetros de red</td>
+</tr>
+<tr>
+<td>Gateway</td>
+<td>Puerta de enlace que permite alcanzar otras redes</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>Sistema que resuelve nombres de dominio en registros, entre ellos direcciones IP</td>
+</tr>
+<tr>
+<td>URL</td>
+<td>Localizador de un recurso; puede incluir un nombre de dominio</td>
+</tr>
+<tr>
+<td><code>/24</code></td>
+<td>Prefijo de red de 24 bits, equivalente a la máscara 255.255.255.0 en IPv4</td>
+</tr>
+</tbody>
+</table>
+<h3>5.1. DNS</h3>
+<p>Los servidores DNS permiten utilizar nombres de dominio en lugar de memorizar direcciones IP. El profesor utiliza como ejemplo los servidores públicos de Google, <code>8.8.8.8</code> y <code>8.8.4.4</code>.</p>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant U as Equipo del usuario
+    participant D as Servidor DNS
+    participant S as Servidor web
+    U-&gt;&gt;D: Consultar nombre de dominio
+    D--&gt;&gt;U: Devolver dirección IP
+    U-&gt;&gt;S: Solicitar recurso web
+    S--&gt;&gt;U: Responder a la solicitud
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Precisión técnica</div><p>DNS resuelve el nombre de dominio, no la URL completa. La rapidez y disponibilidad de un servidor DNS dependen de su infraestructura y de la red; no existe un proveedor universalmente mejor.</p>
+</aside>
+<h2>6. Relación entre conceptos</h2>
+<pre><code class="language-mermaid">flowchart TD
+    A[Lenguajes informáticos] --&gt; B[Lenguajes de programación]
+    A --&gt; C[Serialización de datos]
+    B --&gt; D[Java]
+    B --&gt; E[Python]
+    C --&gt; F[YAML]
+    F --&gt; G[Netplan]
+    G --&gt; H[Configuración de red en Ubuntu]
+    H --&gt; I[IP y DHCP]
+    H --&gt; J[Gateway y DNS]
+</code></pre>
+<h2>7. Conceptos clave para el examen</h2>
+<ul>
+<li>Diferenciar lenguaje informático y lenguaje de programación.</li>
+<li>Identificar la función de YAML y Netplan.</li>
+<li>Comprender la importancia de la indentación.</li>
+<li>Diferenciar una dirección IP, una interfaz y una puerta de enlace.</li>
+<li>Explicar la finalidad de DHCP y DNS.</li>
+<li>Comprender el significado de <em>deprecated</em> y la necesidad de actualizar conocimientos.</li>
+</ul>
+<h2>8. Autoevaluación</h2>
+<details class="study-question"><summary>1. ¿Es YAML un lenguaje de programación?</summary><div class="study-answer"><p>No. Es un lenguaje de serialización de datos utilizado, entre otras aplicaciones, para configurar sistemas.</p>
+</div></details>
+<details class="study-question"><summary>2. ¿Qué función tiene Netplan?</summary><div class="study-answer"><p>Describe y gestiona la configuración de red mediante archivos YAML.</p>
+</div></details>
+<details class="study-question"><summary>3. ¿Por qué es importante la indentación en YAML?</summary><div class="study-answer"><p>Porque determina la estructura jerárquica de los datos.</p>
+</div></details>
+<details class="study-question"><summary>4. ¿Qué diferencia existe entre la indentación de Java y Python?</summary><div class="study-answer"><p>Java utiliza llaves para delimitar bloques; Python utiliza la indentación.</p>
+</div></details>
+<details class="study-question"><summary>5. ¿Qué significa DHCP?</summary><div class="study-answer"><p>Dynamic Host Configuration Protocol. Permite obtener automáticamente parámetros de red.</p>
+</div></details>
+<details class="study-question"><summary>6. ¿Qué función tiene el gateway?</summary><div class="study-answer"><p>Permite enviar tráfico hacia otras redes.</p>
+</div></details>
+<details class="study-question"><summary>7. ¿Qué función tiene DNS?</summary><div class="study-answer"><p>Resuelve nombres de dominio en registros como las direcciones IP.</p>
+</div></details>
+<details class="study-question"><summary>8. ¿Qué significa /24 en una dirección IPv4?</summary><div class="study-answer"><p>Que los primeros 24 bits corresponden al prefijo de red.</p>
+</div></details>
+<details class="study-question"><summary>9. ¿Qué significa deprecated?</summary><div class="study-answer"><p>Que el uso de una característica está desaconsejado, generalmente porque existe una alternativa.</p>
+</div></details>
+<h2>9. Organización de la tutoría</h2>
+<p>En la grabación, el profesor indica que el 12 de octubre no habrá tutoría por ser festivo, aunque habrá material grabado. Recomienda revisar las tutorías porque contienen preguntas y aclaraciones complementarias. Se trata de información relativa a la fecha original de la clase, no de un aviso actual.</p>
+<h2>10. Conclusión</h2>
+<p>YAML y Netplan ilustran que el desarrollo de software requiere conocer distintos tipos de lenguajes informáticos, además de los lenguajes de programación. La sintaxis, la documentación y la capacidad de adaptarse a cambios tecnológicos son fundamentales.</p>
+<hr />
+<p><strong>Fuente:</strong> transcripción de la tutoría facilitada por el estudiante. Los ejemplos de código, definiciones ampliadas y diagramas son complementos didácticos. La asignación al Tema 1 es una clasificación por afinidad temática basada en el índice facilitado; la transcripción no identifica expresamente el número del apartado.</p>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

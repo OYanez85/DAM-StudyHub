@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unidad 02 - Tema 02 - Estructura de un documento HTML5 | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Unidad 02 - Tema 02 - Estructura de un documento HTML5</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/marcas/02%20-%20HTML5/Unidad%2002%20-%20Tema%2002%20-%20Estructura%20de%20un%20documento%20HTML5.md">Archivo Markdown original exportado</a></p>
+<hr />
+<p>tags:</p>
+<ul>
+<li>examen</li>
+<li>unidad-02</li>
+<li>tema-02</li>
+<li>html5</li>
+<li>material-profesor
+estado: pendiente
+fuente: Capturas del material de clase y ejercicios Caso práctico 2 / Ponte a prueba 2 (23-11-2026)
+tipo: apuntes-y-preguntas</li>
+</ul>
+<hr />
+<h1>Unidad 02 · Tema 02 — Estructura de un documento HTML5</h1>
+<aside class="study-callout"><div class="study-callout-title">Fuente y alcance</div><p>Nota elaborada a partir de las capturas de <strong>Unidad 2, apartado 2: Estructura de un documento HTML5</strong>, incluidos <strong>2.1 Prólogo</strong> y <strong>2.2 Ejemplar (cabecera y cuerpo)</strong>. Las preguntas son <strong>orientativas</strong>, no preguntas reales de examen confirmadas. Incorpora el <strong>Caso práctico 2: Mi página de prueba — las etiquetas</strong> y <strong>Ponte a prueba 2: Creación de una cabecera HTML</strong>. La última captura presenta el inicio del <strong>apartado 3</strong>, que se estudiará en otra nota.</p>
+</aside>
+<p><strong>Navegación:</strong> [[Inicio]] · [[Unidad 02 - Tema 01 - Introduccion, estandares web y versiones]]</p>
+<h2>Índice</h2>
+<ul>
+<li>[[#1. Las tres tecnologías de una página web|HTML5, CSS y JavaScript]]</li>
+<li>[[#2. Prólogo y ejemplar|Prólogo y ejemplar]]</li>
+<li>[[#3. Cabecera (<code>head</code>)|Cabecera]]</li>
+<li>[[#4. Cuerpo (<code>body</code>)|Cuerpo]]</li>
+<li>[[#4.1. Enlaces internos: <code>id</code> y <code>href</code>|Enlaces dentro de la página]]</li>
+<li>[[#5. Plantilla de documento completo|Plantilla completa]]</li>
+<li>[[#6. Esquema para memorizar|Esquema]]</li>
+<li>[[#7. Preguntas tipo test|Preguntas tipo test]]</li>
+<li>[[#8. Verdadero o falso|Verdadero o falso]]</li>
+<li>[[#9. Preguntas de desarrollo|Preguntas de desarrollo]]</li>
+<li>[[#10. Ejercicios prácticos|Ejercicios prácticos]]
+<ul>
+<li>[[#P09 · Caso práctico 2 — Mi página de prueba: las etiquetas|Caso práctico 2: enlaces internos]]</li>
+<li>[[#P10 · Ponte a prueba 2 — Creación de una cabecera HTML|Ponte a prueba 2: cabecera HTML]]</li>
+</ul>
+</li>
+<li>[[#11. Repaso final|Repaso final]]</li>
+</ul>
+<hr />
+<h2>1. Las tres tecnologías de una página web</h2>
+<p>Según el material de clase, una página web básica utiliza tres tipos de código:</p>
+<table>
+<thead>
+<tr>
+<th>Tecnología</th>
+<th>Función</th>
+<th>Palabra clave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HTML5</strong></td>
+<td>Aporta los <strong>elementos estructurales</strong>.</td>
+<td>Estructura</td>
+</tr>
+<tr>
+<td><strong>CSS</strong></td>
+<td>Aplica <strong>estilos</strong> a los elementos.</td>
+<td>Presentación</td>
+</tr>
+<tr>
+<td><strong>JavaScript</strong></td>
+<td>Posibilita la <strong>interacción dinámica</strong> de los elementos.</td>
+<td>Interacción</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Fórmula que conviene memorizar</div><p><strong>Página web = Estructura HTML5 + Estilo CSS + Interacción JavaScript</strong></p>
+</aside>
+<p>En esta unidad se estudian HTML5 y CSS3. JavaScript y su integración con HTML se desarrollarán en una unidad posterior.</p>
+<h2>2. Prólogo y ejemplar</h2>
+<p>Los apuntes dividen una página HTML5 en <strong>prólogo</strong> y <strong>ejemplar</strong> (el propio documento).</p>
+<h3>2.1. Prólogo: declaración del tipo de documento</h3>
+<p>El prólogo presenta la declaración:</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+</code></pre>
+<ul>
+<li>Declara que el documento es de tipo <strong>HTML</strong>.</li>
+<li><strong>Activa el modo estándar</strong> del navegador web.</li>
+<li>El navegador interpreta las características de HTML5 que soporta y puede ignorar las que no reconoce.</li>
+<li><strong>No es una etiqueta HTML ni aparece visualmente</strong> como contenido de la página.</li>
+</ul>
+<h3>2.2. Ejemplar: elemento raíz y secciones</h3>
+<p>El <strong>ejemplar</strong> es el documento HTML5 propiamente dicho. Está delimitado por las marcas de apertura y cierre:</p>
+<pre><code class="language-html">&lt;html lang=&quot;es&quot;&gt;
+  &lt;!-- Contenido del documento --&gt;
+&lt;/html&gt;
+</code></pre>
+<ul>
+<li><code>&lt;html&gt;</code> es el <strong>elemento raíz</strong> (o <strong>nodo raíz</strong>).</li>
+<li>El atributo <code>lang=&quot;es&quot;</code> indica que el contenido está en <strong>español</strong>.</li>
+<li>En los apuntes se indica que <code>lang</code> <strong>no es obligatorio</strong> en HTML5, aunque resulta recomendable declararlo.</li>
+<li>El ejemplar contiene <strong>dos grandes secciones</strong>: <strong>cabecera</strong> (<code>head</code>) y <strong>cuerpo</strong> (<code>body</code>).</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Precisión técnica útil</div><p>Los apuntes afirman que el prólogo y el ejemplar hacen que el documento HTML5 sea compatible con cualquier documento XML. <strong>No debe confundirse HTML5 con XML:</strong> un documento HTML5 no es necesariamente XML bien formado. Para el examen, recuerda la división «prólogo + ejemplar» tal como aparece en clase.</p>
+</aside>
+<h2>3. Cabecera (<code>head</code>)</h2>
+<p>La <strong>cabecera</strong> contiene información sobre el documento: título, descripción, autor, codificación y referencias a recursos externos (hojas de estilo o scripts). <strong>No es el contenido principal visible de la página</strong>, aunque el título suele mostrarse en la pestaña del navegador.</p>
+<p>Ejemplo adaptado del material:</p>
+<pre><code class="language-html">&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot; /&gt;
+  &lt;title&gt;TEXTO&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; type=&quot;text/css&quot; href=&quot;style-original.css&quot; /&gt;
+&lt;/head&gt;
+</code></pre>
+<h3>Elementos que pueden aparecer en la cabecera</h3>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Función</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;meta&gt;</code></td>
+<td>Indica <strong>metadatos</strong>; por ejemplo, el conjunto de caracteres.</td>
+<td><code>&lt;meta charset=&quot;utf-8&quot;&gt;</code></td>
+</tr>
+<tr>
+<td><code>&lt;style&gt;</code></td>
+<td>Define <strong>CSS dentro del documento</strong>.</td>
+<td><code>&lt;style&gt;p { color: blue; }&lt;/style&gt;</code></td>
+</tr>
+<tr>
+<td><code>&lt;title&gt;</code></td>
+<td>Establece el <strong>título</strong> que aparece en la pestaña del navegador.</td>
+<td><code>&lt;title&gt;Mi página de prueba&lt;/title&gt;</code></td>
+</tr>
+<tr>
+<td><code>&lt;link&gt;</code></td>
+<td>Vincula <strong>recursos externos</strong>, en especial una hoja CSS.</td>
+<td><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;</code></td>
+</tr>
+<tr>
+<td><code>&lt;script&gt;</code></td>
+<td>Incorpora <strong>JavaScript</strong>, desde un archivo o escrito directamente.</td>
+<td><code>&lt;script src=&quot;archivo.js&quot;&gt;&lt;/script&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<h4>A. <code>&lt;meta&gt;</code>: codificación y metadatos</h4>
+<pre><code class="language-html">&lt;meta charset=&quot;utf-8&quot; /&gt;
+</code></pre>
+<p>El atributo <code>charset</code> especifica la codificación. Con <strong>UTF-8</strong> se representan correctamente caracteres como <strong>á, ñ, é</strong>. Los metadatos también pueden describir una página y aportar información usada por buscadores; <strong>no garantizan el posicionamiento</strong> de una web.</p>
+<h4>Descripción para los buscadores (<code>name</code> y <code>content</code>)</h4>
+<p>El ejercicio <strong>Ponte a prueba 2</strong> pide escribir el texto que podría aparecer debajo del título en los resultados de búsqueda. En HTML se puede proponer con:</p>
+<pre><code class="language-html">&lt;meta name=&quot;description&quot; content=&quot;Esta es mi página de prueba para aprender HTML5.&quot;&gt;
+</code></pre>
+<ul>
+<li><code>name=&quot;description&quot;</code> identifica la clase de metadato.</li>
+<li><code>content=&quot;...&quot;</code> contiene el texto descriptivo.</li>
+<li>El buscador <strong>puede utilizar o sustituir</strong> ese texto; no se garantiza que lo muestre literalmente.</li>
+</ul>
+<h4>B. <code>&lt;style&gt;</code>: CSS interno</h4>
+<pre><code class="language-html">&lt;style type=&quot;text/css&quot;&gt;
+  p { color: blue; }
+&lt;/style&gt;
+</code></pre>
+<p>Los apuntes muestran <code>type=&quot;text/css&quot;</code>, aunque en HTML5 <strong>no es necesario</strong> para este uso.</p>
+<h4>C. <code>&lt;title&gt;</code>: título del documento</h4>
+<pre><code class="language-html">&lt;title&gt;Mi página de prueba&lt;/title&gt;
+</code></pre>
+<p>Identifica el documento; su texto suele aparecer en la <strong>pestaña o título de la ventana</strong>, no como un encabezado visible dentro del cuerpo.</p>
+<h4>D. <code>&lt;link&gt;</code>: hoja de estilos externa</h4>
+<pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot; /&gt;
+</code></pre>
+<ul>
+<li><code>rel=&quot;stylesheet&quot;</code>: indica que el recurso enlazado es una <strong>hoja de estilos</strong>.</li>
+<li><code>href=&quot;estilos.css&quot;</code>: indica <strong>dónde está</strong> ese archivo CSS.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">No confundir</div><p>Para enlazar una hoja <strong>CSS</strong>, se utiliza <code>&lt;link&gt;</code>; para cargar un archivo <strong>JavaScript</strong>, se utiliza normalmente <code>&lt;script src=&quot;...&quot;&gt;</code>. La captura menciona recursos externos diversos al hablar de <code>&lt;link&gt;</code>, pero no conviene tratarlo como la forma habitual de ejecutar archivos JS.</p>
+</aside>
+<h4>E. <code>&lt;script&gt;</code>: JavaScript externo o integrado</h4>
+<p><strong>Opción 1 — Script de archivo externo (según los apuntes):</strong></p>
+<pre><code class="language-html">&lt;script src=&quot;archivo.js&quot; type=&quot;text/javascript&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p><strong>Opción 2 — Script escrito en el documento:</strong></p>
+<pre><code class="language-html">&lt;script type=&quot;text/javascript&quot;&gt;
+  console.log(&quot;Hola&quot;);
+&lt;/script&gt;
+</code></pre>
+<ul>
+<li><code>src</code> indica la <strong>ruta</strong> al archivo JavaScript externo.</li>
+<li><code>type</code> indica el <strong>tipo MIME</strong>; en HTML5, para JavaScript clásico, <code>type=&quot;text/javascript&quot;</code> <strong>es opcional</strong>.</li>
+<li>Según el material, el atributo <code>type</code> tampoco es necesario en <code>&lt;style&gt;</code> en HTML5.</li>
+</ul>
+<h2>4. Cuerpo (<code>body</code>)</h2>
+<p>Contiene la <strong>información visible de la página</strong> en el navegador. Está delimitado por:</p>
+<pre><code class="language-html">&lt;body&gt;
+  &lt;h1&gt;Bienvenido&lt;/h1&gt;
+  &lt;p&gt;Contenido visible de mi página.&lt;/p&gt;
+&lt;/body&gt;
+</code></pre>
+<p>Los apuntes indican que los elementos concretos del cuerpo se estudiarán en el apartado siguiente.</p>
+<h3>4.1. Enlaces internos: <code>id</code> y <code>href</code></h3>
+<p>Según el <strong>Caso práctico 2 — Mi página de prueba: las etiquetas</strong>, un enlace puede llevar a un punto concreto <strong>del mismo documento</strong>. Para lograrlo se utilizan:</p>
+<ol>
+<li>Un <strong>identificador</strong> <code>id=&quot;punto1&quot;</code> en el destino.</li>
+<li>Un enlace con <code>href=&quot;#punto1&quot;</code> que apunte a ese identificador.</li>
+</ol>
+<p>Ejemplo reproducido del ejercicio:</p>
+<pre><code class="language-html">&lt;a id=&quot;punto1&quot;&gt;Punto1&lt;/a&gt;
+&lt;a href=&quot;#punto1&quot;&gt;Ir a punto1&lt;/a&gt;
+</code></pre>
+<p>El símbolo <code>#</code> indica que el enlace busca el identificador <code>punto1</code> <strong>dentro de la página actual</strong>. El valor del <code>id</code> y el indicado en <code>href</code> deben coincidir. En un ejemplo real, coloca el destino más abajo para observar el desplazamiento.</p>
+<aside class="study-callout"><div class="study-callout-title">Etiquetas simples o vacías y barra final</div><p>En los apuntes se señala que en HTML5 <strong>no es necesario escribir <code>/</code> antes de <code>&gt;</code> en las etiquetas vacías</strong>, aunque se muestra como convención de compatibilidad. Por ejemplo, <code>&lt;meta charset=&quot;UTF-8&quot;&gt;</code> y <code>&lt;meta charset=&quot;UTF-8&quot; /&gt;</code> son aceptables en HTML5. <strong>No implica</strong> que puedas autocerrar elementos normales como <code>&lt;a&gt;</code> o <code>&lt;script&gt;</code>.</p>
+</aside>
+<h2>5. Plantilla de documento completo</h2>
+<p>Este ejemplo reúne los componentes tratados en las capturas:</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;Mi página de prueba&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;
+  &lt;script src=&quot;archivo.js&quot;&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hola, mundo&lt;/h1&gt;
+  &lt;p&gt;Este texto se muestra en el navegador.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Fragmento</th>
+<th>¿Qué hace?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;!DOCTYPE html&gt;</code></td>
+<td>Declara HTML y activa el modo estándar.</td>
+</tr>
+<tr>
+<td><code>&lt;html lang=&quot;es&quot;&gt;</code></td>
+<td>Inicia el documento e indica el idioma.</td>
+</tr>
+<tr>
+<td><code>&lt;head&gt;</code></td>
+<td>Abre la cabecera de metadatos y recursos.</td>
+</tr>
+<tr>
+<td><code>&lt;meta charset=&quot;utf-8&quot;&gt;</code></td>
+<td>Selecciona la codificación de caracteres.</td>
+</tr>
+<tr>
+<td><code>&lt;title&gt;…&lt;/title&gt;</code></td>
+<td>Define el título de la pestaña.</td>
+</tr>
+<tr>
+<td><code>&lt;link …&gt;</code></td>
+<td>Relaciona una hoja CSS externa.</td>
+</tr>
+<tr>
+<td><code>&lt;script src=&quot;…&quot;&gt;&lt;/script&gt;</code></td>
+<td>Incluye un archivo JavaScript.</td>
+</tr>
+<tr>
+<td><code>&lt;body&gt;</code></td>
+<td>Inicia el contenido visible.</td>
+</tr>
+<tr>
+<td><code>&lt;/html&gt;</code></td>
+<td>Cierra el elemento raíz.</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Esquema para memorizar</h2>
+<pre><code class="language-text">PÁGINA WEB
+├── HTML5 (estructura)
+├── CSS (estilo)
+└── JavaScript (interacción dinámica)
+
+DOCUMENTO HTML5
+├── PRÓLOGO: &lt;!DOCTYPE html&gt;
+└── EJEMPLAR: &lt;html lang=&quot;es&quot;&gt; ... &lt;/html&gt;
+    ├── CABECERA: &lt;head&gt; ... &lt;/head&gt;
+    │   ├── &lt;meta&gt;     → metadatos / codificación
+    │   ├── &lt;style&gt;    → CSS interno
+    │   ├── &lt;title&gt;    → título de pestaña
+    │   ├── &lt;link&gt;     → CSS externo
+    │   └── &lt;script&gt;   → JavaScript
+    └── CUERPO: &lt;body&gt; ... &lt;/body&gt;
+        └── Contenido de la página
+</code></pre>
+<p><strong>Trampas de examen:</strong> <code>head</code> ≠ <code>body</code>; <code>title</code> ≠ encabezado del cuerpo; <code>href</code> ≠ <code>src</code>; <code>link</code> ≠ <code>script</code>; DOCTYPE ≠ etiqueta visible; <code>lang</code> ≠ <code>charset</code>.</p>
+<hr />
+<h2>7. Preguntas tipo test</h2>
+<p><strong>Instrucciones:</strong> selecciona A, B, C o D; abre la solución solo después de responder.</p>
+<h3>T01 · ¿Qué tecnología aporta los elementos estructurales de una página web?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> CSS<br />
+<strong>B)</strong> HTML5<br />
+<strong>C)</strong> JavaScript<br />
+<strong>D)</strong> SQL</p>
+<details class="study-callout"><summary>Ver respuesta T01</summary><div class="study-answer"><p><strong>B) HTML5</strong>. HTML5 define la estructura del documento.</p>
+</div></details>
+<h3>T02 · ¿Cuál es la función principal de CSS?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> Validar XML<br />
+<strong>B)</strong> Almacenar bases de datos<br />
+<strong>C)</strong> Aplicar estilo<br />
+<strong>D)</strong> Ejecutar scripts</p>
+<details class="study-callout"><summary>Ver respuesta T02</summary><div class="study-answer"><p><strong>C) Aplicar estilo</strong>. CSS determina la presentación de los elementos.</p>
+</div></details>
+<h3>T03 · ¿Qué tecnología permite la interacción dinámica?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> JavaScript<br />
+<strong>B)</strong> HTML5<br />
+<strong>C)</strong> XML<br />
+<strong>D)</strong> DTD</p>
+<details class="study-callout"><summary>Ver respuesta T03</summary><div class="study-answer"><p><strong>A) JavaScript</strong>. JavaScript permite añadir comportamiento e interacción.</p>
+</div></details>
+<h3>T04 · ¿Qué combinación resume una página web básica según los apuntes?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> XML + DTD + SGML<br />
+<strong>B)</strong> PHP + Java + SQL<br />
+<strong>C)</strong> HTML5 + CSS + JavaScript<br />
+<strong>D)</strong> HTML5 + XML + JSON</p>
+<details class="study-callout"><summary>Ver respuesta T04</summary><div class="study-answer"><p><strong>C) HTML5 + CSS + JavaScript</strong>. Estructura HTML5, estilo CSS e interacción JavaScript.</p>
+</div></details>
+<h3>T05 · ¿Cuál es la declaración de tipo de documento que aparece en el prólogo de HTML5?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> <code>&lt;doctype html&gt;</code><br />
+<strong>B)</strong> <code>&lt;!DOCTYPE html&gt;</code><br />
+<strong>C)</strong> <code>&lt;html5&gt;</code><br />
+<strong>D)</strong> <code>&lt;DOCTYPE&gt;</code></p>
+<details class="study-callout"><summary>Ver respuesta T05</summary><div class="study-answer"><p><strong>B) &lt;!DOCTYPE html&gt;</strong>. En los apuntes aparece &lt;!DOCTYPE html&gt;.</p>
+</div></details>
+<h3>T06 · ¿Qué activa la declaración de tipo de documento de HTML5?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> El modo estándar del navegador<br />
+<strong>B)</strong> El modo de depuración de JavaScript<br />
+<strong>C)</strong> El archivo CSS<br />
+<strong>D)</strong> El servidor web</p>
+<details class="study-callout"><summary>Ver respuesta T06</summary><div class="study-answer"><p><strong>A) El modo estándar del navegador</strong>. El DOCTYPE indica el tipo de documento y permite activar el modo estándar.</p>
+</div></details>
+<h3>T07 · ¿Qué representa el ejemplar de un documento HTML5?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> Una hoja CSS externa<br />
+<strong>B)</strong> La declaración de codificación<br />
+<strong>C)</strong> El propio documento HTML5<br />
+<strong>D)</strong> Un script de JavaScript</p>
+<details class="study-callout"><summary>Ver respuesta T07</summary><div class="study-answer"><p><strong>C) El propio documento HTML5</strong>. Los apuntes denominan ejemplar al documento delimitado por html.</p>
+</div></details>
+<h3>T08 · ¿Cuál es el elemento raíz de un documento HTML5?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> <code>&lt;head&gt;</code><br />
+<strong>B)</strong> <code>&lt;body&gt;</code><br />
+<strong>C)</strong> <code>&lt;title&gt;</code><br />
+<strong>D)</strong> <code>&lt;html&gt;</code></p>
+<details class="study-callout"><summary>Ver respuesta T08</summary><div class="study-answer"><p><strong>D) &lt;html&gt;</strong>. &lt;html&gt; es el elemento raíz o nodo raíz.</p>
+</div></details>
+<h3>T09 · ¿Qué significa lang=&quot;es&quot; en &lt;html lang=&quot;es&quot;&gt;?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> Que se usa codificación española<br />
+<strong>B)</strong> Que el idioma es español<br />
+<strong>C)</strong> Que los estilos son externos<br />
+<strong>D)</strong> Que se usa JavaScript</p>
+<details class="study-callout"><summary>Ver respuesta T09</summary><div class="study-answer"><p><strong>B) Que el idioma es español</strong>. lang identifica el idioma del contenido.</p>
+</div></details>
+<h3>T10 · ¿Cuáles son las dos secciones principales del ejemplar?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> head y body<br />
+<strong>B)</strong> title y meta<br />
+<strong>C)</strong> css y script<br />
+<strong>D)</strong> html y doctype</p>
+<details class="study-callout"><summary>Ver respuesta T10</summary><div class="study-answer"><p><strong>A) head y body</strong>. El documento se organiza en cabecera y cuerpo.</p>
+</div></details>
+<h3>T11 · ¿Qué elemento agrupa los metadatos de la página?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> <code>&lt;body&gt;</code><br />
+<strong>B)</strong> <code>&lt;head&gt;</code><br />
+<strong>C)</strong> <code>&lt;footer&gt;</code><br />
+<strong>D)</strong> <code>&lt;p&gt;</code></p>
+<details class="study-callout"><summary>Ver respuesta T11</summary><div class="study-answer"><p><strong>B) &lt;head&gt;</strong>. La cabecera es head.</p>
+</div></details>
+<h3>T12 · ¿Qué etiqueta establece el título que suele aparecer en la pestaña del navegador?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> <code>&lt;h1&gt;</code><br />
+<strong>B)</strong> <code>&lt;header&gt;</code><br />
+<strong>C)</strong> <code>&lt;meta&gt;</code><br />
+<strong>D)</strong> <code>&lt;title&gt;</code></p>
+<details class="study-callout"><summary>Ver respuesta T12</summary><div class="study-answer"><p><strong>D) &lt;title&gt;</strong>. title establece el título del documento.</p>
+</div></details>
+<h3>T13 · ¿Qué atributo de &lt;meta&gt; indica la codificación?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> lang<br />
+<strong>B)</strong> rel<br />
+<strong>C)</strong> charset<br />
+<strong>D)</strong> src</p>
+<details class="study-callout"><summary>Ver respuesta T13</summary><div class="study-answer"><p><strong>C) charset</strong>. charset especifica el conjunto de caracteres.</p>
+</div></details>
+<h3>T14 · ¿Qué valor se utiliza en el ejemplo para la codificación?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> ISO-8879<br />
+<strong>B)</strong> utf-8<br />
+<strong>C)</strong> UTF-16LE<br />
+<strong>D)</strong> ASCII-7</p>
+<details class="study-callout"><summary>Ver respuesta T14</summary><div class="study-answer"><p><strong>B) utf-8</strong>. El ejemplo usa utf-8.</p>
+</div></details>
+<h3>T15 · ¿Qué etiqueta permite definir reglas CSS dentro del documento?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> <code>&lt;style&gt;</code><br />
+<strong>B)</strong> <code>&lt;link&gt;</code><br />
+<strong>C)</strong> <code>&lt;script&gt;</code><br />
+<strong>D)</strong> <code>&lt;title&gt;</code></p>
+<details class="study-callout"><summary>Ver respuesta T15</summary><div class="study-answer"><p><strong>A) &lt;style&gt;</strong>. style contiene CSS interno.</p>
+</div></details>
+<h3>T16 · ¿Qué elemento se usa para enlazar un archivo CSS externo?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> <code>&lt;script&gt;</code><br />
+<strong>B)</strong> <code>&lt;meta&gt;</code><br />
+<strong>C)</strong> <code>&lt;link&gt;</code><br />
+<strong>D)</strong> <code>&lt;body&gt;</code></p>
+<details class="study-callout"><summary>Ver respuesta T16</summary><div class="study-answer"><p><strong>C) &lt;link&gt;</strong>. link con rel=stylesheet y href enlaza la hoja de estilos.</p>
+</div></details>
+<h3>T17 · En &lt;link rel=&quot;stylesheet&quot; ...&gt;, ¿qué indica rel?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> El idioma<br />
+<strong>B)</strong> La relación: hoja de estilo<br />
+<strong>C)</strong> El autor<br />
+<strong>D)</strong> La ruta</p>
+<details class="study-callout"><summary>Ver respuesta T17</summary><div class="study-answer"><p><strong>B) La relación: hoja de estilo</strong>. rel=stylesheet identifica el tipo de recurso enlazado.</p>
+</div></details>
+<h3>T18 · ¿Qué atributo indica la ubicación de una hoja CSS enlazada mediante &lt;link&gt;?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> href<br />
+<strong>B)</strong> lang<br />
+<strong>C)</strong> type<br />
+<strong>D)</strong> charset</p>
+<details class="study-callout"><summary>Ver respuesta T18</summary><div class="study-answer"><p><strong>A) href</strong>. href contiene la ruta del recurso CSS.</p>
+</div></details>
+<h3>T19 · ¿Qué etiqueta permite insertar JavaScript en el documento?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> <code>&lt;meta&gt;</code><br />
+<strong>B)</strong> <code>&lt;style&gt;</code><br />
+<strong>C)</strong> <code>&lt;script&gt;</code><br />
+<strong>D)</strong> <code>&lt;title&gt;</code></p>
+<details class="study-callout"><summary>Ver respuesta T19</summary><div class="study-answer"><p><strong>C) &lt;script&gt;</strong>. script permite código integrado o recurso externo.</p>
+</div></details>
+<h3>T20 · ¿Qué atributo se utiliza en &lt;script&gt; para señalar un archivo JS externo?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> href<br />
+<strong>B)</strong> src<br />
+<strong>C)</strong> rel<br />
+<strong>D)</strong> charset</p>
+<details class="study-callout"><summary>Ver respuesta T20</summary><div class="study-answer"><p><strong>B) src</strong>. src indica la ubicación del archivo JS.</p>
+</div></details>
+<h3>T21 · En el ejemplo de &lt;script&gt;, ¿qué expresa type=&quot;text/javascript&quot;?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> El tipo MIME del script<br />
+<strong>B)</strong> El idioma español<br />
+<strong>C)</strong> La codificación UTF-8<br />
+<strong>D)</strong> Una hoja de estilos</p>
+<details class="study-callout"><summary>Ver respuesta T21</summary><div class="study-answer"><p><strong>A) El tipo MIME del script</strong>. El atributo type indica un tipo MIME.</p>
+</div></details>
+<h3>T22 · ¿Es obligatorio escribir type=&quot;text/javascript&quot; para un script clásico en HTML5?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> Sí, siempre<br />
+<strong>B)</strong> Solo si hay CSS<br />
+<strong>C)</strong> No<br />
+<strong>D)</strong> Solo para UTF-8</p>
+<details class="study-callout"><summary>Ver respuesta T22</summary><div class="study-answer"><p><strong>C) No</strong>. El material señala que este atributo no es necesario en HTML5.</p>
+</div></details>
+<h3>T23 · ¿En qué sección se coloca el contenido principal visible de la página?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> head<br />
+<strong>B)</strong> title<br />
+<strong>C)</strong> meta<br />
+<strong>D)</strong> body</p>
+<details class="study-callout"><summary>Ver respuesta T23</summary><div class="study-answer"><p><strong>D) body</strong>. El cuerpo contiene el contenido visible del documento.</p>
+</div></details>
+<h3>T24 · ¿Cuál de estos fragmentos enlaza correctamente una hoja CSS llamada estilos.css?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> <code>&lt;script href=&quot;estilos.css&quot;&gt;&lt;/script&gt;</code><br />
+<strong>B)</strong> <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;</code><br />
+<strong>C)</strong> <code>&lt;style src=&quot;estilos.css&quot;&gt;&lt;/style&gt;</code><br />
+<strong>D)</strong> <code>&lt;meta src=&quot;estilos.css&quot;&gt;</code></p>
+<details class="study-callout"><summary>Ver respuesta T24</summary><div class="study-answer"><p><strong>B) &lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;</strong>. link rel=stylesheet con href apunta a la hoja externa.</p>
+</div></details>
+<h3>T25 · ¿Qué atributo identifica el punto de destino de un enlace interno?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> <code>src</code><br />
+<strong>B)</strong> <code>id</code><br />
+<strong>C)</strong> <code>rel</code><br />
+<strong>D)</strong> <code>charset</code></p>
+<details class="study-callout"><summary>Ver respuesta T25</summary><div class="study-answer"><p><strong>B) <code>id</code></strong>. El ejemplo del profesor utiliza <code>id=&quot;punto1&quot;</code> para identificar el destino.</p>
+</div></details>
+<h3>T26 · ¿Qué valor de <code>href</code> apunta al elemento con <code>id=&quot;punto1&quot;</code> en la misma página?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> <code>href=&quot;punto1&quot;</code><br />
+<strong>B)</strong> <code>href=&quot;@punto1&quot;</code><br />
+<strong>C)</strong> <code>href=&quot;#punto1&quot;</code><br />
+<strong>D)</strong> <code>href=&quot;/punto1&quot;</code></p>
+<details class="study-callout"><summary>Ver respuesta T26</summary><div class="study-answer"><p><strong>C) <code>href=&quot;#punto1&quot;</code></strong>. La almohadilla <code>#</code> precede al identificador del destino.</p>
+</div></details>
+<h3>T27 · ¿Qué elemento se utiliza para proponer una descripción de la página a los buscadores?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> <code>&lt;meta name=&quot;description&quot; content=&quot;...&quot;&gt;</code><br />
+<strong>B)</strong> <code>&lt;h1&gt;</code><br />
+<strong>C)</strong> <code>&lt;link rel=&quot;stylesheet&quot;&gt;</code><br />
+<strong>D)</strong> <code>&lt;script&gt;</code></p>
+<details class="study-callout"><summary>Ver respuesta T27</summary><div class="study-answer"><p><strong>A)</strong>. El atributo <code>name</code> identifica el metadato y <code>content</code> contiene la descripción.</p>
+</div></details>
+<h3>T28 · En HTML5, ¿cuál de estas afirmaciones sobre las etiquetas vacías es correcta?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<p><strong>A)</strong> Todas las etiquetas deben terminar siempre en <code>/&gt;</code>.<br />
+<strong>B)</strong> Ninguna etiqueta HTML puede contener <code>/</code>.<br />
+<strong>C)</strong> La barra antes de <code>&gt;</code> es opcional para elementos vacíos.<br />
+<strong>D)</strong> <code>&lt;script /&gt;</code> sirve para cerrar cualquier script.</p>
+<details class="study-callout"><summary>Ver respuesta T28</summary><div class="study-answer"><p><strong>C)</strong>. En HTML5 las etiquetas vacías pueden escribirse sin barra final.</p>
+</div></details>
+<hr />
+<h2>8. Verdadero o falso</h2>
+<p>Marca V o F antes de desplegar la respuesta.</p>
+<h3>VF01 · HTML5 define la estructura, CSS la presentación y JavaScript la interacción dinámica.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta VF01</summary><div class="study-answer"><p><strong>Verdadero.</strong> Es la fórmula central de los apuntes.</p>
+</div></details>
+<h3>VF02 · &lt;!DOCTYPE html&gt; forma parte del contenido que se visualiza dentro de la página.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta VF02</summary><div class="study-answer"><p><strong>Falso.</strong> Es una declaración del tipo de documento, no texto visible.</p>
+</div></details>
+<h3>VF03 · El elemento raíz de un documento HTML5 es &lt;html&gt;.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta VF03</summary><div class="study-answer"><p><strong>Verdadero.</strong> html delimita el ejemplar.</p>
+</div></details>
+<h3>VF04 · lang=&quot;es&quot; especifica la codificación UTF-8.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta VF04</summary><div class="study-answer"><p><strong>Falso.</strong> lang especifica idioma; charset indica codificación.</p>
+</div></details>
+<h3>VF05 · La cabecera head contiene información del documento y referencias a recursos externos.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta VF05</summary><div class="study-answer"><p><strong>Verdadero.</strong> Incluye metadatos, título, estilos y scripts.</p>
+</div></details>
+<h3>VF06 · El texto de &lt;title&gt; es normalmente un párrafo visible en el cuerpo.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta VF06</summary><div class="study-answer"><p><strong>Falso.</strong> Suele aparecer en la pestaña del navegador.</p>
+</div></details>
+<h3>VF07 · &lt;style&gt; permite escribir CSS dentro del documento.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta VF07</summary><div class="study-answer"><p><strong>Verdadero.</strong> Para CSS interno se usa style.</p>
+</div></details>
+<h3>VF08 · Para cargar un archivo JS externo en &lt;script&gt; se usa el atributo href.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta VF08</summary><div class="study-answer"><p><strong>Falso.</strong> Se usa src, no href.</p>
+</div></details>
+<h3>VF09 · En HTML5 es imprescindible declarar type=&quot;text/javascript&quot; para scripts clásicos.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta VF09</summary><div class="study-answer"><p><strong>Falso.</strong> Para JavaScript clásico no es necesario.</p>
+</div></details>
+<h3>VF10 · El contenido principal de la página se incluye entre &lt;body&gt; y &lt;/body&gt;.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta VF10</summary><div class="study-answer"><p><strong>Verdadero.</strong> El body contiene el contenido visible.</p>
+</div></details>
+<h3>VF11 · Un enlace <code>href=&quot;#punto1&quot;</code> permite navegar al elemento de la página cuyo <code>id</code> sea <code>punto1</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta VF11</summary><div class="study-answer"><p><strong>Verdadero.</strong> Se emplea una referencia a un fragmento del documento.</p>
+</div></details>
+<h3>VF12 · Los buscadores están obligados a mostrar literalmente el texto de <code>&lt;meta name=&quot;description&quot;&gt;</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta VF12</summary><div class="study-answer"><p><strong>Falso.</strong> La descripción puede utilizarse en el resultado de búsqueda, pero el buscador puede elegir otro fragmento.</p>
+</div></details>
+<hr />
+<h2>9. Preguntas de desarrollo</h2>
+<p>Intenta contestar sin consultar los apuntes.</p>
+<h3>D01 · Explica las funciones de HTML5, CSS y JavaScript en una página web.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta D01</summary><div class="study-answer"><p>HTML5 proporciona la estructura; CSS aplica los estilos; JavaScript posibilita la interacción dinámica. Fórmula: estructura + estilo + interacción.</p>
+</div></details>
+<h3>D02 · Define qué es el prólogo de un documento HTML5 y para qué sirve.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta D02</summary><div class="study-answer"><p>Es la declaración &lt;!DOCTYPE html&gt;. Indica que el documento es HTML y activa el modo estándar del navegador.</p>
+</div></details>
+<h3>D03 · ¿Qué es el ejemplar y cuál es el elemento raíz?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta D03</summary><div class="study-answer"><p>El ejemplar es el documento HTML5 propiamente dicho, delimitado por &lt;html&gt; y &lt;/html&gt;. Su elemento raíz es html, al que se puede añadir lang=&quot;es&quot;.</p>
+</div></details>
+<h3>D04 · Diferencia las secciones head y body.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta D04</summary><div class="study-answer"><p>head recoge metadatos, título y referencias a recursos, mientras que body contiene el contenido principal que se ve en la página.</p>
+</div></details>
+<h3>D05 · Explica qué información aportan meta y title.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta D05</summary><div class="study-answer"><p>meta incorpora metadatos, como charset=&quot;utf-8&quot;; title asigna el título del documento que suele aparecer en la pestaña del navegador.</p>
+</div></details>
+<h3>D06 · Diferencia las hojas de estilo internas y externas y escribe las etiquetas correspondientes.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta D06</summary><div class="study-answer"><p>Interna: &lt;style&gt; p { color: blue; } &lt;/style&gt;. Externa: &lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;.</p>
+</div></details>
+<h3>D07 · Explica las dos formas de introducir JavaScript presentadas en los apuntes.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta D07</summary><div class="study-answer"><p>Con archivo externo mediante &lt;script src=&quot;archivo.js&quot;&gt;&lt;/script&gt;, o insertándolo entre &lt;script&gt; y &lt;/script&gt;. En HTML5, type=&quot;text/javascript&quot; no es obligatorio para JS clásico.</p>
+</div></details>
+<h3>D08 · Explica para qué sirven rel, href, src, charset y lang, aportando un ejemplo.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta D08</summary><div class="study-answer"><p>rel: relación del recurso (stylesheet); href: ruta del CSS (estilos.css); src: ruta de JS (archivo.js); charset: codificación (utf-8); lang: idioma (es).</p>
+</div></details>
+<h3>D09 · Explica cómo crear un enlace a un punto específico del mismo documento HTML.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta D09</summary><div class="study-answer"><p>Se define un destino con un identificador, por ejemplo <code>&lt;a id=&quot;punto1&quot;&gt;Punto1&lt;/a&gt;</code>, y un enlace con <code>href=&quot;#punto1&quot;</code>, por ejemplo <code>&lt;a href=&quot;#punto1&quot;&gt;Ir a punto1&lt;/a&gt;</code>. El valor tras <code>#</code> debe coincidir con el <code>id</code>.</p>
+</div></details>
+<h3>D10 · ¿Qué elementos y atributos debe contener una cabecera HTML para cumplir «Ponte a prueba 2»?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y revisada</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta D10</summary><div class="study-answer"><p>La sección <code>&lt;head&gt;</code> debe contener una codificación (<code>&lt;meta charset=&quot;UTF-8&quot;&gt;</code>), un título (<code>&lt;title&gt;...&lt;/title&gt;</code>), una descripción (<code>&lt;meta name=&quot;description&quot; content=&quot;...&quot;&gt;</code>) y la referencia a una hoja CSS (<code>&lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;</code>).</p>
+</div></details>
+<hr />
+<h2>10. Ejercicios prácticos</h2>
+<p>Escribe el código en un editor antes de mirar las soluciones.</p>
+<h3>P01 · Escribe un documento HTML5 mínimo con DOCTYPE, idioma español, cabecera y cuerpo.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelto y revisado</li>
+</ul>
+<details class="study-callout"><summary>Ver solución P01</summary><div class="study-answer"><pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;Mi primera web&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;Hola&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</div></details>
+<h3>P02 · Añade una hoja de estilos externa denominada estilos.css a la cabecera.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelto y revisado</li>
+</ul>
+<details class="study-callout"><summary>Ver solución P02</summary><div class="study-answer"><pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;
+</code></pre>
+<p>Se inserta dentro de <code>&lt;head&gt;</code>.</p>
+</div></details>
+<h3>P03 · Inserta un script externo llamado app.js.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelto y revisado</li>
+</ul>
+<details class="study-callout"><summary>Ver solución P03</summary><div class="study-answer"><pre><code class="language-html">&lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>En HTML5 clásico no hace falta <code>type=&quot;text/javascript&quot;</code>.</p>
+</div></details>
+<h3>P04 · Escribe un bloque CSS interno para que todos los párrafos se vean en azul.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelto y revisado</li>
+</ul>
+<details class="study-callout"><summary>Ver solución P04</summary><div class="study-answer"><pre><code class="language-html">&lt;style&gt;
+  p { color: blue; }
+&lt;/style&gt;
+</code></pre>
+<p>Se puede colocar dentro de <code>&lt;head&gt;</code>.</p>
+</div></details>
+<h3>P05 · Corrige este código: &lt;link rel=&quot;stylesheet&quot; src=&quot;estilos.css&quot;&gt;.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelto y revisado</li>
+</ul>
+<details class="study-callout"><summary>Ver solución P05</summary><div class="study-answer"><pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;
+</code></pre>
+<p>En <code>&lt;link&gt;</code> la ruta se especifica con <strong>href</strong>, no con <code>src</code>.</p>
+</div></details>
+<h3>P06 · Corrige este código: &lt;script href=&quot;archivo.js&quot;&gt;&lt;/script&gt;.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelto y revisado</li>
+</ul>
+<details class="study-callout"><summary>Ver solución P06</summary><div class="study-answer"><pre><code class="language-html">&lt;script src=&quot;archivo.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>Para recursos externos en <code>&lt;script&gt;</code> se usa <strong>src</strong>.</p>
+</div></details>
+<h3>P07 · En el siguiente fragmento, identifica el título, la codificación y la hoja CSS: &lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Tienda&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tienda.css&quot;&gt;&lt;/head&gt;.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelto y revisado</li>
+</ul>
+<details class="study-callout"><summary>Ver solución P07</summary><div class="study-answer"><p>Título: <strong>Tienda</strong>. Codificación: <strong>UTF-8</strong>. Hoja externa: <strong>tienda.css</strong>.</p>
+</div></details>
+<h3>P08 · Compara estos dos fragmentos: &lt;title&gt;Mi web&lt;/title&gt; y &lt;h1&gt;Mi web&lt;/h1&gt;. ¿Dónde se muestra cada uno?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelto y revisado</li>
+</ul>
+<details class="study-callout"><summary>Ver solución P08</summary><div class="study-answer"><p><code>title</code> define el nombre de la pestaña o ventana; <code>h1</code> es un encabezado que forma parte del contenido visible del <code>body</code>.</p>
+</div></details>
+<h3>P09 · Caso práctico 2 — Mi página de prueba: las etiquetas</h3>
+<p><strong>Enunciado de clase:</strong> «En HTML5, en las etiquetas simples no es necesario cerrarlas con una <code>/</code> al final, pero es una recomendación seguir utilizándola por compatibilidad con versiones anteriores. Crea un enlace para acceder a un punto concreto del documento actual».</p>
+<p>El material propone el destino <code>&lt;a id=&quot;punto1&quot;&gt;Punto1&lt;/a&gt;</code> y el enlace <code>&lt;a href=&quot;#punto1&quot;&gt;Ir a punto1&lt;/a&gt;</code>.</p>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelto en WebStorm y revisado</li>
+</ul>
+<p><strong>Pasos sugeridos:</strong></p>
+<ol>
+<li>Abre tu <code>index.html</code> del caso práctico anterior.</li>
+<li>Añade un enlace al principio del <code>&lt;body&gt;</code> y el destino <code>punto1</code> más abajo.</li>
+<li>Guarda, abre en el navegador y pulsa «Ir a punto1».</li>
+</ol>
+<details class="study-callout"><summary>Ver solución P09</summary><div class="study-answer"><pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Mi página de prueba&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;Esta es mi página&lt;/p&gt;
+  &lt;a href=&quot;#punto1&quot;&gt;Ir a punto1&lt;/a&gt;
+  &lt;div style=&quot;height: 100vh;&quot;&gt;&lt;/div&gt;
+  &lt;a id=&quot;punto1&quot;&gt;Punto1&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>La separación con <code>height: 100vh</code> sirve <strong>solo para apreciar el salto</strong> al pulsar el enlace. La clave del ejercicio es la coincidencia entre <code>href=&quot;#punto1&quot;</code> e <code>id=&quot;punto1&quot;</code>.</p>
+</div></details>
+<h3>P10 · Ponte a prueba 2 — Creación de una cabecera HTML</h3>
+<p><strong>Enunciado de clase:</strong> crea una cabecera <code>&lt;head&gt;</code> con <strong>título</strong>, <strong>codificación de caracteres</strong>, <strong>título que se mostrará en buscadores</strong>, <strong>texto que se mostrará debajo de ese título</strong> y <strong>enlace a una hoja de estilos externa</strong>. El material recuerda el uso de <code>meta</code>, <code>name</code> y <code>content</code>.</p>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelto en WebStorm y revisado</li>
+</ul>
+<p><strong>Antes de desplegar la solución:</strong> escribe solo la sección <code>&lt;head&gt;</code>, reutilizando el proyecto del caso práctico anterior.</p>
+<details class="study-callout"><summary>Ver solución P10</summary><div class="study-answer"><pre><code class="language-html">&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Mi página de prueba&lt;/title&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;Aprende la estructura básica de una página HTML5.&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;
+&lt;/head&gt;
+</code></pre>
+<ul>
+<li><code>&lt;title&gt;</code> identifica el documento y suele ser un candidato al título de los resultados de búsqueda.</li>
+<li><code>&lt;meta name=&quot;description&quot; content=&quot;...&quot;&gt;</code> propone una descripción que puede aparecer debajo del título en buscadores.</li>
+<li><code>&lt;meta charset=&quot;UTF-8&quot;&gt;</code> define el juego de caracteres.</li>
+<li><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;</code> vincula la hoja de estilos externa.</li>
+<li>El buscador decide si muestra estos textos literalmente o los sustituye.</li>
+</ul>
+</div></details>
+<hr />
+<h2>11. Repaso final</h2>
+<h3>Lista de control</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distingo la función de HTML5, CSS y JavaScript.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Sé escribir <code>&lt;!DOCTYPE html&gt;</code> y explicar el modo estándar.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Identifico <code>&lt;html&gt;</code> como elemento raíz y entiendo <code>lang=&quot;es&quot;</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distingo claramente <code>&lt;head&gt;</code> y <code>&lt;body&gt;</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Sé la finalidad de <code>meta</code>, <code>style</code>, <code>title</code>, <code>link</code> y <code>script</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distingo los atributos <code>charset</code>, <code>rel</code>, <code>href</code>, <code>src</code> y <code>type</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Sé enlazar un CSS externo y un archivo JavaScript.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Puedo construir de memoria una página HTML5 completa.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Recuerdo que <code>type=&quot;text/javascript&quot;</code> no es obligatorio para JS clásico en HTML5.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Creo un enlace interno usando <code>id</code> y <code>href=&quot;#id&quot;</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Construyo una cabecera con <code>title</code>, <code>charset</code>, <code>meta name=&quot;description&quot;</code> y <code>link</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distingo las etiquetas vacías de los elementos que requieren cierre.</li>
+</ul>
+<h3>Resultado del autoexamen</h3>
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th style="text-align:right">Total</th>
+<th style="text-align:right">Aciertos</th>
+<th style="text-align:right">Errores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tipo test</td>
+<td style="text-align:right">28</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>Verdadero/falso</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>Desarrollo</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>Prácticos</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align:right"><strong>60</strong></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Observaciones / errores a revisar:</strong></p>
+<ul>
+<li></li>
+<li></li>
+<li></li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Alcance</div><p>Esta nota contiene <strong>2. Estructura de un documento HTML5</strong> y sus dos ejercicios complementarios (<strong>Caso práctico 2</strong> y <strong>Ponte a prueba 2</strong>). La tercera captura empieza <strong>3. Identificación de etiquetas y atributos de HTML5</strong>, que corresponde a <strong>Unidad 2 · Tema 3</strong>, no a esta nota.</p>
+</aside>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

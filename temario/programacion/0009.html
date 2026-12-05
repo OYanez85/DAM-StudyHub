@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tema 07 - Comparación de cadenas y validación de correo electrónico | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Tema 07 - Comparación de cadenas y validación de correo electrónico</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/programacion/Tema%2007%20-%20Comparaci%C3%B3n%20de%20cadenas%20y%20validaci%C3%B3n%20de%20correo%20electr%C3%B3nico.md">Archivo Markdown original exportado</a></p>
+<hr />
+<h2>title: Comparación de cadenas y validación de correo electrónico
+asignatura: Programación
+curso: 1.º DAM
+tema: 4
+tipo: repaso
+estado: parcial
+tags: [DAM, Java, String, examen]</h2>
+<h1>Comparación de cadenas y validación de correo electrónico</h1>
+<p>[[Inicio - Programación]] · [[Repaso - String, substring y limites exclusivos]]</p>
+<aside class="study-callout"><div class="study-callout-title">Alcance</div><p>La transcripción desarrolla <code>equalsIgnoreCase()</code>, menciona <code>indexOf()</code> y <code>split()</code> como alternativas para el ejercicio de correo y anuncia las condicionales. La clasificación en el Tema 04 es provisional. Los ejemplos, detalles técnicos y preguntas siguientes son ampliaciones didácticas; las reglas completas del correo proceden de la práctica trabajada anteriormente, no de esta transcripción.</p>
+</aside>
+<h2>1. Comparación de cadenas</h2>
+<p><code>equalsIgnoreCase()</code> compara el contenido sin distinguir mayúsculas de minúsculas y devuelve un <code>boolean</code>.</p>
+<pre><code class="language-java">String a = &quot;Java&quot;;
+String b = &quot;JAVA&quot;;
+System.out.println(a.equals(b)); // false
+System.out.println(a.equalsIgnoreCase(b)); // true
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>equals()</code></td>
+<td>Compara contenido distinguiendo mayúsculas</td>
+</tr>
+<tr>
+<td><code>equalsIgnoreCase()</code></td>
+<td>Compara contenido ignorando diferencias de caja</td>
+</tr>
+<tr>
+<td><code>==</code></td>
+<td>Compara identidad de referencias en objetos String</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Examen</div><p>No utilizar <code>==</code> para comprobar el contenido de dos cadenas. Java distingue mayúsculas y minúsculas en los identificadores. Los métodos y variables suelen utilizar lowerCamelCase; las clases, UpperCamelCase.</p>
+</aside>
+<h2>2. Localización de caracteres</h2>
+<pre><code class="language-java">String correo = &quot;ana.lopez@gmail.com&quot;;
+int primera = correo.indexOf('@'); // 9
+int ultima = correo.lastIndexOf('@'); // 9
+</code></pre>
+<p>Si no se encuentra el carácter, ambos métodos devuelven <code>-1</code>.</p>
+<pre><code class="language-java">boolean unicaArroba = primera != -1 &amp;&amp; primera == ultima;
+</code></pre>
+<p>Después de validar la arroba, podemos separar las partes:</p>
+<pre><code class="language-java">String usuario = correo.substring(0, primera);
+String dominio = correo.substring(primera + 1);
+</code></pre>
+<p>Recordar que el segundo índice de <code>substring()</code> es exclusivo.</p>
+<h2>3. Método split()</h2>
+<p>El profesor menciona que un alumno propuso esta alternativa, que anticipa el estudio de los vectores.</p>
+<pre><code class="language-java">String[] partes = correo.split(&quot;@&quot;, -1);
+// partes[0] = &quot;ana.lopez&quot;
+// partes[1] = &quot;gmail.com&quot;
+</code></pre>
+<p><code>split()</code> recibe una expresión regular y devuelve un <code>String[]</code>. El límite <code>-1</code> conserva las cadenas vacías finales, útil para detectar entradas incorrectas. Para separar por un punto literal se utiliza <code>split(&quot;\\.&quot;, -1)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Tipo devuelto</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>indexOf()</code></td>
+<td>int</td>
+<td>Primera posición</td>
+</tr>
+<tr>
+<td><code>lastIndexOf()</code></td>
+<td>int</td>
+<td>Última posición</td>
+</tr>
+<tr>
+<td><code>substring()</code></td>
+<td>String</td>
+<td>Extraer una parte</td>
+</tr>
+<tr>
+<td><code>split()</code></td>
+<td>String[]</td>
+<td>Dividir en partes</td>
+</tr>
+<tr>
+<td><code>equalsIgnoreCase()</code></td>
+<td>boolean</td>
+<td>Comparar contenido sin distinguir caja</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Aplicación: ComprobarEmail</h2>
+<p>Según las reglas de la práctica anterior: una única arroba, dos palabras de letras separadas por un punto en la parte local, y dominio perteneciente a la lista autorizada. La transcripción actual no enumera dicha lista; consultar el enunciado oficial.</p>
+<pre><code class="language-mermaid">flowchart TD
+ A([Inicio]) --&gt; B[Leer correo]
+ B --&gt; C{Una única arroba}
+ C --&gt;|No| X[Incorrecto]
+ C --&gt;|Sí| D[Separar parte local y dominio]
+ D --&gt; E{Parte local válida}
+ E --&gt;|No| X
+ E --&gt;|Sí| F{Dominio autorizado}
+ F --&gt;|No| X
+ F --&gt;|Sí| G[Correcto]
+ X --&gt; H([Fin])
+ G --&gt; H
+</code></pre>
+<p>Ejemplo parcial, no solución completa:</p>
+<pre><code class="language-java">boolean dominioValido = dominio.equalsIgnoreCase(&quot;gmail.com&quot;);
+</code></pre>
+<p>Comprobar todos los dominios del enunciado, respetando sus reglas de mayúsculas y minúsculas.</p>
+<h2>5. API y próximos contenidos</h2>
+<p>Consultar firma, parámetros, retorno y comportamiento de cada método. El profesor anuncia las condicionales, los bucles y posteriormente los vectores. No tomar las fechas de entrega de una grabación reutilizada como fechas vigentes: consultar el campus.</p>
+<h2>6. Preguntas de examen</h2>
+<details class="study-question"><summary>1. ¿Qué devuelve <code>&quot;Java&quot;.equalsIgnoreCase(&quot;JAVA&quot;)</code>?</summary><div class="study-answer"><p><code>true</code>.</p>
+</div></details>
+<details class="study-question"><summary>2. ¿Qué devuelve <code>&quot;Java&quot;.equals(&quot;JAVA&quot;)</code>?</summary><div class="study-answer"><p><code>false</code>.</p>
+</div></details>
+<details class="study-question"><summary>3. ¿Qué tipo devuelve equalsIgnoreCase()?</summary><div class="study-answer"><p><code>boolean</code>.</p>
+</div></details>
+<details class="study-question"><summary>4. ¿Qué devuelve indexOf() si no encuentra el carácter?</summary><div class="study-answer"><p><code>-1</code>.</p>
+</div></details>
+<details class="study-question"><summary>5. ¿Qué devuelve <code>&quot;ana.lopez@gmail.com&quot;.indexOf('@')</code>?</summary><div class="study-answer"><p><code>9</code>.</p>
+</div></details>
+<details class="study-question"><summary>6. ¿Qué tipo devuelve split()?</summary><div class="study-answer"><p><code>String[]</code>.</p>
+</div></details>
+<details class="study-question"><summary>7. ¿Cómo comprobar una única arroba?</summary><div class="study-answer"><p><code>primera != -1 &amp;&amp; primera == ultima</code>, usando indexOf y lastIndexOf.</p>
+</div></details>
+<details class="study-question"><summary>8. ¿Cómo extraer el dominio después de la arroba?</summary><div class="study-answer"><p><code>correo.substring(primera + 1)</code> después de validar la posición.</p>
+</div></details>
+<details class="study-question"><summary>9. ¿Para qué sirve el límite -1 de split()?</summary><div class="study-answer"><p>Conserva las cadenas vacías finales.</p>
+</div></details>
+<details class="study-question"><summary>10. ¿Por qué no utilizar == para comparar el contenido de String?</summary><div class="study-answer"><p>Porque compara identidad de referencias, no contenido.</p>
+</div></details>
+<h2>7. Checklist de examen</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Diferenciar equals, equalsIgnoreCase y ==.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Recordar la nomenclatura camelCase.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Interpretar indexOf, lastIndexOf y substring.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Comprender el retorno String[] de split.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Validar la presencia de una única arroba.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Separar usuario y dominio.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Consultar las reglas exactas del ejercicio.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Consultar la API y practicar con entradas válidas e inválidas.</li>
+</ul>
+<h2>Fuentes</h2>
+<p>Transcripción facilitada por el estudiante y reglas de la práctica anterior. Ejemplos y autoevaluación elaborados para el estudio; no son preguntas oficiales.</p>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

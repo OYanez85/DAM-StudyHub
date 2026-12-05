@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tema 10 - Bucles, pseudoplural y almacenamiento de información | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Tema 10 - Bucles, pseudoplural y almacenamiento de información</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/programacion/Tema%2010%20-%20Bucles%2C%20pseudoplural%20y%20almacenamiento%20de%20informaci%C3%B3n.md">Archivo Markdown original exportado</a></p>
+<hr />
+<p>modulo: Programación
+curso: 1.º DAM
+tema: 5
+estado: repaso
+tags:</p>
+<ul>
+<li>DAM/programacion</li>
+<li>java</li>
+<li>bucles</li>
+<li>examen</li>
+</ul>
+<hr />
+<h1>Bucles, pseudoplural y almacenamiento de información</h1>
+<p>[[Inicio - Programación]] · [[Tema 05 - Uso de estructuras de control]]</p>
+<h2>1. Resumen de la sesión</h2>
+<p>El profesor propone ejercicios de autoevaluación, no entregas obligatorias, para consolidar bucles y condicionales. El ejercicio central consiste en recorrer una frase carácter a carácter y aplicar reglas simplificadas de pluralización. Anuncia después vectores, matrices, ficheros y acceso a datos.</p>
+<table>
+<thead>
+<tr>
+<th>Tema oficial</th>
+<th>Relación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>04. Utilización de objetos</td>
+<td>String</td>
+</tr>
+<tr>
+<td>05. Uso de estructuras de control</td>
+<td>Bucles y condicionales</td>
+</tr>
+<tr>
+<td>07. Aplicación de las estructuras de almacenamiento</td>
+<td>Arrays y matrices</td>
+</tr>
+<tr>
+<td>11. Lectura y escritura de información</td>
+<td>Ficheros</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Recorrer cadenas</h2>
+<p>Ejemplo complementario:</p>
+<pre><code class="language-java">String frase = &quot;Hola Java&quot;;
+for (int i = 0; i &lt; frase.length(); i++) {
+    System.out.println(frase.charAt(i));
+}
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Importante</div><p>El último índice válido es <code>length() - 1</code>. Los bucles y las condiciones permiten tratar la información almacenada.</p>
+</aside>
+<h2>3. Ejercicio de pseudoplural</h2>
+<p>Reglas propuestas por el profesor:</p>
+<table>
+<thead>
+<tr>
+<th>Terminación</th>
+<th>Acción</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a, e, i, o, u (sin tilde)</td>
+<td>Añadir s</td>
+<td>casa → casas</td>
+</tr>
+<tr>
+<td>n</td>
+<td>Añadir es</td>
+<td>tren → trenes</td>
+</tr>
+<tr>
+<td>Otra</td>
+<td>Mantener</td>
+<td>reloj → reloj</td>
+</tr>
+</tbody>
+</table>
+<p>No es un algoritmo de pluralización gramatical completa. El reto es identificar el final de cada palabra. Para el ejemplo siguiente se asumen minúsculas, ausencia de tildes y puntuación, y separación por espacios.</p>
+<pre><code class="language-mermaid">flowchart TD
+ A([Inicio]) --&gt; B[Recorrer caracteres]
+ B --&gt; C[Copiar carácter]
+ C --&gt; D{¿Final de palabra?}
+ D --&gt;|Sí| E{¿Vocal?}
+ D --&gt;|No| H{¿Quedan caracteres?}
+ E --&gt;|Sí| F[Añadir s]
+ E --&gt;|No| G{¿Es n?}
+ G --&gt;|Sí| I[Añadir es]
+ G --&gt;|No| H
+ F --&gt; H
+ I --&gt; H
+ H --&gt;|Sí| B
+ H --&gt;|No| J([Mostrar resultado])
+</code></pre>
+<h3>Solución complementaria reconstruida</h3>
+<pre><code class="language-java">public class Pseudoplural {
+    public static void main(String[] args) {
+        String frase = &quot;casa tren perro reloj&quot;;
+        String frasePlural = &quot;&quot;;
+        for (int i = 0; i &lt; frase.length(); i++) {
+            char letra = frase.charAt(i);
+            frasePlural += letra;
+            boolean finPalabra = letra != ' ' &amp;&amp;
+                (i == frase.length() - 1 || frase.charAt(i + 1) == ' ');
+            if (finPalabra) {
+                if (&quot;aeiou&quot;.indexOf(letra) != -1) {
+                    frasePlural += &quot;s&quot;;
+                } else if (letra == 'n') {
+                    frasePlural += &quot;es&quot;;
+                }
+            }
+        }
+        System.out.println(frasePlural);
+    }
+}
+</code></pre>
+<p>Resultado: <code>casas trenes perros reloj</code>.</p>
+<h3>Cortocircuito (ampliación)</h3>
+<p><code>||</code> no evalúa su segundo operando si el primero es verdadero. Comprobar primero <code>i == frase.length() - 1</code> evita acceder a una posición inexistente con <code>charAt(i + 1)</code>. <code>&amp;&amp;</code> no evalúa su segundo operando si el primero es falso.</p>
+<h2>4. Adelanto: vectores y matrices</h2>
+<pre><code class="language-java">int[] vector = {10, 20, 30, 40};
+int[][] matriz = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+System.out.println(vector[0]); // 10
+System.out.println(matriz[1][2]); // 6
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Dimensiones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>int[]</td>
+<td>Una</td>
+</tr>
+<tr>
+<td>int[][]</td>
+<td>Dos</td>
+</tr>
+<tr>
+<td>int[][][]</td>
+<td>Tres</td>
+</tr>
+</tbody>
+</table>
+<p>En Java los arrays multidimensionales son arrays de arrays; sus filas pueden tener distintas longitudes. Los ejemplos son ampliaciones, no código mostrado en la grabación.</p>
+<h2>5. Adelanto: ficheros</h2>
+<table>
+<thead>
+<tr>
+<th>Texto</th>
+<th>Binarios</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TXT, XML, JAVA</td>
+<td>PDF, GIF, BMP, JPG, MP3, MP4, MKV</td>
+</tr>
+<tr>
+<td>Caracteres y líneas</td>
+<td>Bytes y estructura del formato</td>
+</tr>
+<tr>
+<td>BufferedReader (ampliación)</td>
+<td>FileInputStream (ampliación)</td>
+</tr>
+</tbody>
+</table>
+<p>Los ficheros pueden leerse, analizarse y modificarse. Para interpretar formatos binarios hay que conocer sus especificaciones.</p>
+<aside class="study-callout"><div class="study-callout-title">Aclaración técnica</div><p>Un PDF no es necesariamente una imagen y puede contener texto, gráficos, fuentes y otros objetos. No existe una cabecera universal para todos los formatos binarios.</p>
+</aside>
+<h2>6. Adelanto: acceso a datos</h2>
+<p>JDBC (Java Database Connectivity) es una API Java de acceso a bases de datos mediante controladores. ODBC significa Open Database Connectivity. JDBC permite realizar consultas y operaciones sobre bases de datos como MySQL, PostgreSQL y Oracle. Es un adelanto de formación posterior, no un tema independiente del índice de Programación facilitado.</p>
+<pre><code class="language-mermaid">flowchart TD
+ A[Aplicación Java] --&gt; B[API JDBC] --&gt; C[Controlador JDBC] --&gt; D[Base de datos]
+</code></pre>
+<h2>7. Preguntas de autoevaluación</h2>
+<details class="study-question"><summary>1. ¿Cuál es el último índice válido de una cadena no vacía?</summary><div class="study-answer"><p><code>length() - 1</code>.</p>
+</div></details>
+<details class="study-question"><summary>2. ¿Qué método obtiene el carácter de una posición?</summary><div class="study-answer"><p><code>charAt(i)</code>.</p>
+</div></details>
+<details class="study-question"><summary>3. ¿Qué resultado produce el pseudoplural de casa?</summary><div class="study-answer"><p>casas.</p>
+</div></details>
+<details class="study-question"><summary>4. ¿Qué resultado produce el pseudoplural de tren?</summary><div class="study-answer"><p>trenes.</p>
+</div></details>
+<details class="study-question"><summary>5. ¿Qué sucede con reloj?</summary><div class="study-answer"><p>Permanece igual según las reglas propuestas.</p>
+</div></details>
+<details class="study-question"><summary>6. ¿Por qué se comprueba el último índice antes de consultar el siguiente carácter?</summary><div class="study-answer"><p>Para evitar un acceso fuera de los límites gracias al cortocircuito de <code>||</code>.</p>
+</div></details>
+<details class="study-question"><summary>7. ¿Qué diferencia hay entre un vector y una matriz bidimensional?</summary><div class="study-answer"><p>El vector utiliza un índice; la matriz utiliza dos.</p>
+</div></details>
+<details class="study-question"><summary>8. ¿Qué devuelve matriz[1][2] en el ejemplo?</summary><div class="study-answer"><ol start="6">
+<li></li>
+</ol>
+</div></details>
+<details class="study-question"><summary>9. ¿Qué diferencia hay entre leer texto y leer un fichero binario?</summary><div class="study-answer"><p>El texto se interpreta mediante una codificación de caracteres; el binario requiere interpretar bytes según su formato.</p>
+</div></details>
+<details class="study-question"><summary>10. ¿Qué significa JDBC?</summary><div class="study-answer"><p>Java Database Connectivity.</p>
+</div></details>
+<h2>8. Checklist de examen</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Recorrer una cadena con for.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Identificar el final de una palabra.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Combinar if, else if y bucles.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Comprender length(), charAt() e indexOf().</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Evitar errores de límites y comprender el cortocircuito.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resolver el pseudoplural sin consultar la solución.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distinguir vectores y matrices (adelanto).</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distinguir ficheros de texto y binarios (adelanto).</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Reconocer JDBC y ODBC (formación posterior).</li>
+</ul>
+<h2>9. Alcance y fuentes</h2>
+<p>Fuente principal: transcripción facilitada por el estudiante. Se han omitido anécdotas y despedidas. El código, los diagramas, las precisiones técnicas y las preguntas son ampliaciones didácticas; no son preguntas oficiales. La clasificación temática es provisional hasta revisar los PDF oficiales. Los contenidos de almacenamiento, ficheros y JDBC se anuncian, pero no se desarrollan en detalle en esta sesión.</p>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

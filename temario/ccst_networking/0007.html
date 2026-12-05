@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>06 LAN switching ARP | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>06 LAN switching ARP</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/ccst_networking/06_LAN_switching_ARP.md">Archivo Markdown original exportado</a></p>
+<h1>Switching, LAN y ARP</h1>
+<blockquote>
+<p>Sistemas Informáticos · CCST Networking · DAM StudyHub</p>
+</blockquote>
+<h2>Apuntes de estudio complementarios</h2>
+<p>El switch aprende la MAC de origen y el puerto de entrada. Si desconoce la MAC destino, inunda la trama dentro de la VLAN correspondiente (excepto el puerto de entrada). ARP resuelve una IPv4 local a una MAC; una petición suele ser broadcast y la respuesta habitualmente unicast. Para un destino remoto, el host resuelve la MAC del siguiente salto, no la del destino final.</p>
+<pre><code class="language-bash">ip neigh
+</code></pre>
+<p>Cisco IOS: <code>show mac address-table</code>, <code>show ip arp</code>. No confundas tabla MAC (MAC a puerto) con caché ARP (IPv4 a MAC).</p>
+<p><strong>Autoevaluación:</strong> ¿Qué MAC utiliza un PC para enviar un paquete a una red remota?</p>
+<h2>Prácticas del material Cisco Networking Essentials 3.0</h2>
+<p>Los objetivos y preguntas siguientes proceden de las guías del ZIP del proyecto. Los apuntes anteriores son explicaciones complementarias, no transcripciones oficiales.</p>
+<h3>14.3.4 — Packet Tracer: Crear una LAN</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Conectar dispositivos de red y hosts</li>
+<li>Configurar dispositivos con direccionamiento IPv4</li>
+<li>Verificar la configuración y la conectividad del dispositivo final</li>
+<li>Utilizar los comandos de red para ver la información del host</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Por qué cree que las direcciones IPv4 son diferentes, pero las máscaras de subred y los gateways predeterminados son los mismos?</li>
+<li>¿Cuántos enrutadores se pasan en el camino hacia el destino? ¿Cómo se identifican esos routers?</li>
+<li>¿Dónde se encuentra el segundo router?</li>
+</ul>
+<p>Fuente: <code>14.3.4 Packet Tracer - Create a LAN.docx</code>.</p>
+<h3>24.1.9 — Packet Tracer: Revisión de la tabla ARP</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Parte 1: Examinar una solicitud de ARP</li>
+<li>Parte 2: Examinar una tabla de direcciones MAC del switch</li>
+<li>Parte 3: Examinar el proceso ARP en comunicaciones remotas</li>
+</ul>
+<p><strong>Secuencia de trabajo indicada:</strong></p>
+<ul>
+<li>Parte 1: Examinar una solicitud de ARP</li>
+<li>Parte 2: Examinar una tabla de direcciones MAC del switch</li>
+<li>Parte 3: Examinar el proceso ARP en comunicaciones remotas</li>
+<li>Paso 2: Examinar la tabla ARP en el Router1.</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Esta dirección se indica en la tabla anterior?</li>
+<li>¿Cuántas copias de la PDU realizó el Switch1?</li>
+<li>¿Cuál es la dirección IP del dispositivo que aceptó la PDU?</li>
+<li>¿Qué sucedió con las direcciones MAC de origen y destino?</li>
+<li>¿Cuántas copias de la PDU realizó el switch durante la respuesta de ARP?</li>
+</ul>
+<p>Fuente: <code>24.1.9 Packet Tracer - Examine the ARP Table.docx</code>.</p>
+<h3>24.1.10 — Práctica de Laboratorio - Ver Tráfico ARP en Wireshark</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Parte 1 : Capturar y analizar datos de ARP en Wireshark</li>
+<li>Inicie y detenga la captura de datos del tráfico de ping a los hosts remotos.</li>
+<li>Localice la información de las direcciones IPv4 y MAC en las PDU capturadas.</li>
+<li>Analice el contenido de los mensajes ARP intercambiados entre los dispositivos en la LAN.</li>
+<li>Parte 2: Ver las entradas de caché ARP en la PC</li>
+<li>Acceder a la línea de comandos de Windows.</li>
+<li>Use el comando arp de Windows para ver la caché de la tabla ARP local en la PC.</li>
+</ul>
+<p><strong>Secuencia de trabajo indicada:</strong></p>
+<ul>
+<li>Parte 1 : Capturar y analizar datos de ARP en Wireshark</li>
+<li>Parte 2: Ver las entradas de caché ARP en la PC</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿La dirección MAC de origen coincide con la interfaz de su PC?</li>
+<li>¿Cuál es la dirección IPv4 del dispositivo de destino de su solicitud ARP?</li>
+<li>¿La trama de respuesta ARP es una trama de difusión?</li>
+<li>¿Cuál es la dirección MAC de destino de la trama?</li>
+<li>¿Es la dirección MAC de su PC?</li>
+</ul>
+<p>Fuente: <code>24.1.10 Lab - View ARP Traffic in Wireshark.docx</code>.</p>
+<h2>Registro de aprendizaje</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Leer y comprender los conceptos.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizar las prácticas disponibles.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Registrar comandos, resultados y errores.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Responder las preguntas sin consultar los apuntes.</li>
+</ul>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tema 3 - Compresion, copias de seguridad y archivos ISO | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Tema 3 - Compresion, copias de seguridad y archivos ISO</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/entornos/Tema%203%20-%20Compresion%2C%20copias%20de%20seguridad%20y%20archivos%20ISO.md">Archivo Markdown original exportado</a></p>
+<hr />
+<p>title: &quot;Compresión, copias de seguridad y archivos ISO&quot;
+asignatura: Entornos de Desarrollo
+curso: &quot;1.º DAM&quot;
+tema: 3
+tipo: apuntes
+fuente: Transcripción de clase
+tags:</p>
+<ul>
+<li>DAM</li>
+<li>entornos-de-desarrollo</li>
+<li>tema-3</li>
+<li>linux</li>
+<li>backups</li>
+<li>control-de-versiones
+aliases:</li>
+<li>Compresión y backups</li>
+</ul>
+<hr />
+<h1>T3 — Compresión, copias de seguridad y archivos ISO</h1>
+<aside class="study-callout"><div class="study-callout-title">Resumen</div><p>La clase introduce la compresión y el archivado de ficheros, las copias de seguridad en cintas magnéticas y las imágenes ISO. Finalmente, anticipa el estudio de los sistemas de control de versiones RCS, Git y GitHub.</p>
+</aside>
+<h2>1. Compresión de archivos</h2>
+<p>La compresión permite representar información utilizando menos espacio de almacenamiento. El profesor destaca que los archivos de texto suelen comprimirse bien y que los archivos multimedia pueden requerir herramientas específicas.</p>
+<h3>Aclaración técnica complementaria</h3>
+<table>
+<thead>
+<tr>
+<th>Tipo de archivo</th>
+<th>Comportamiento habitual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Texto (.txt, .java, .xml)</td>
+<td>Suele comprimirse bien por sus patrones repetitivos</td>
+</tr>
+<tr>
+<td>Binario (.class, .exe)</td>
+<td>También puede comprimirse; depende de su contenido</td>
+</tr>
+<tr>
+<td>Imagen JPEG o PNG</td>
+<td>Suele estar ya comprimida; el ahorro adicional puede ser pequeño</td>
+</tr>
+<tr>
+<td>Vídeo MP4 o MKV</td>
+<td>Depende del códec y de los parámetros de codificación</td>
+</tr>
+<tr>
+<td>ZIP, GZ, RAR</td>
+<td>Volver a comprimirlos suele aportar poco ahorro</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Importante</div><p>No es cierto que los archivos binarios no puedan comprimirse. La eficacia depende de la redundancia de los datos y de si ya están comprimidos.</p>
+</aside>
+<h3>Compresión frente a conversión multimedia</h3>
+<ul>
+<li><strong>Sin pérdida:</strong> permite recuperar exactamente los datos originales.</li>
+<li><strong>Con pérdida:</strong> descarta información para reducir el tamaño, como al recodificar un vídeo con menor resolución o bitrate.</li>
+<li><strong>Conversión de formato:</strong> cambia la representación o el contenedor; no garantiza una reducción del tamaño.</li>
+</ul>
+<p>MKV (Matroska) y MP4 son contenedores multimedia. MKV no implica necesariamente resolución Ultra HD. Cambiar de MKV a MP4 no reduce por sí solo el tamaño.</p>
+<h2>2. Herramientas de compresión en Linux</h2>
+<p>El profesor presenta <strong>gzip</strong> y <strong>tar</strong> y comenta la disponibilidad de RAR mediante herramientas de línea de comandos en Linux.</p>
+<table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Función</th>
+<th>Extensión habitual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gzip</td>
+<td>Comprimir un flujo de datos o fichero</td>
+<td><code>.gz</code></td>
+</tr>
+<tr>
+<td>tar</td>
+<td>Agrupar archivos y directorios</td>
+<td><code>.tar</code></td>
+</tr>
+<tr>
+<td>tar + gzip</td>
+<td>Archivar y comprimir</td>
+<td><code>.tar.gz</code>, <code>.tgz</code></td>
+</tr>
+<tr>
+<td>ZIP</td>
+<td>Archivar y comprimir</td>
+<td><code>.zip</code></td>
+</tr>
+<tr>
+<td>RAR</td>
+<td>Archivar y comprimir</td>
+<td><code>.rar</code></td>
+</tr>
+<tr>
+<td>7-Zip</td>
+<td>Archivar y comprimir</td>
+<td><code>.7z</code></td>
+</tr>
+</tbody>
+</table>
+<h3>TAR: Tape Archive</h3>
+<p>El nombre procede del uso histórico de cintas magnéticas para archivar información. TAR agrupa archivos y conserva metadatos; por sí solo no comprime.</p>
+<h3>Ejemplos prácticos complementarios (Bash)</h3>
+<pre><code class="language-bash"># Comprimir conservando el original
+gzip -k Prueba.java
+
+# Descomprimir conservando el archivo comprimido
+gzip -dk Prueba.java.gz
+
+# Crear un archivo TAR comprimido con gzip
+tar -czf proyecto.tar.gz proyecto/
+
+# Listar su contenido sin extraerlo
+tar -tzf proyecto.tar.gz
+
+# Extraer en una carpeta de destino existente
+mkdir -p restauracion
+tar -xzf proyecto.tar.gz -C restauracion/
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Opción TAR</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-c</code></td>
+<td>Crear archivo</td>
+</tr>
+<tr>
+<td><code>-x</code></td>
+<td>Extraer</td>
+</tr>
+<tr>
+<td><code>-t</code></td>
+<td>Listar contenido</td>
+</tr>
+<tr>
+<td><code>-z</code></td>
+<td>Utilizar gzip</td>
+</tr>
+<tr>
+<td><code>-f</code></td>
+<td>Especificar el archivo</td>
+</tr>
+<tr>
+<td><code>-C</code></td>
+<td>Cambiar al directorio indicado</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-mermaid">flowchart TD
+    A[Archivos del proyecto] --&gt; B[tar: agrupación]
+    B --&gt; C[proyecto.tar]
+    C --&gt; D[gzip: compresión]
+    D --&gt; E[proyecto.tar.gz]
+</code></pre>
+<h2>3. Copias de seguridad en cintas magnéticas</h2>
+<p>Las cintas magnéticas se han utilizado tradicionalmente para almacenar grandes volúmenes de copias de seguridad. Su característica principal es el <strong>acceso secuencial</strong>: para llegar a una posición puede ser necesario recorrer la cinta.</p>
+<table>
+<thead>
+<tr>
+<th>Acceso secuencial</th>
+<th>Acceso directo o aleatorio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cintas magnéticas</td>
+<td>SSD y discos duros</td>
+</tr>
+<tr>
+<td>Se recorre el soporte hasta la posición deseada</td>
+<td>Se accede a bloques sin recorrer todos los anteriores</td>
+</tr>
+<tr>
+<td>Adecuado para archivado masivo</td>
+<td>Adecuado para consultas frecuentes</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Tipos de copias de seguridad</h2>
+<p>El profesor menciona tres modalidades y deja pendiente precisar la diferencia entre incremental y diferencial. La siguiente tabla constituye una aclaración complementaria.</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Qué copia</th>
+<th>Qué se necesita para restaurar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Completa</td>
+<td>Todos los datos seleccionados</td>
+<td>La copia completa</td>
+</tr>
+<tr>
+<td>Incremental</td>
+<td>Cambios desde la última copia de la cadena, completa o incremental</td>
+<td>Completa y todos los incrementales posteriores necesarios</td>
+</tr>
+<tr>
+<td>Diferencial</td>
+<td>Cambios desde la última copia completa</td>
+<td>Completa y último diferencial necesario</td>
+</tr>
+</tbody>
+</table>
+<h3>Ejemplo semanal</h3>
+<p>Supongamos una copia completa el domingo y cambios A, B y C en los tres días siguientes, sin cambios adicionales.</p>
+<table>
+<thead>
+<tr>
+<th>Día</th>
+<th>Incremental</th>
+<th>Diferencial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Domingo</td>
+<td>Completa</td>
+<td>Completa</td>
+</tr>
+<tr>
+<td>Lunes</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Martes</td>
+<td>B</td>
+<td>A + B</td>
+</tr>
+<tr>
+<td>Miércoles</td>
+<td>C</td>
+<td>A + B + C</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-mermaid">flowchart TD
+    F[Copia completa] --&gt; I1[Incremental 1: A]
+    I1 --&gt; I2[Incremental 2: B]
+    I2 --&gt; I3[Incremental 3: C]
+    F --&gt; D1[Diferencial 1: A]
+    F --&gt; D2[Diferencial 2: A y B]
+    F --&gt; D3[Diferencial 3: A, B y C]
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Para el examen</div><p>Incremental = cambios desde la última copia de la cadena. Diferencial = cambios desde la última completa.</p>
+</aside>
+<h2>5. Imágenes ISO</h2>
+<p>Una imagen ISO es un archivo que representa el contenido y la estructura de un disco óptico. Puede contener un instalador de sistema operativo, software u otros datos.</p>
+<ul>
+<li>Se puede inspeccionar su contenido con herramientas compatibles, como WinRAR.</li>
+<li>Para instalar Ubuntu en una máquina virtual, se conecta la ISO como medio óptico virtual.</li>
+<li>No es necesario extraer sus archivos para arrancar desde ella.</li>
+<li>VMware, VirtualBox y Hyper-V permiten utilizar imágenes ISO como medios virtuales.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Advertencia</div><p>Una ISO no es necesariamente un archivo comprimido ni contiene necesariamente un sistema operativo. Extraer sus archivos no equivale a conservar un medio de arranque.</p>
+</aside>
+<pre><code class="language-mermaid">flowchart LR
+    A[Imagen ISO de Ubuntu] --&gt; B[Unidad óptica virtual]
+    B --&gt; C[Arranque de la máquina virtual]
+    C --&gt; D[Instalación en disco virtual]
+</code></pre>
+<h2>6. Introducción al control de versiones</h2>
+<p>La siguiente sesión comenzará con RCS y continuará con los sistemas de versiones. El profesor menciona que algunos alumnos ya han avanzado hasta Git y GitHub.</p>
+<h3>Ampliación conceptual</h3>
+<table>
+<thead>
+<tr>
+<th>Tecnología</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RCS</td>
+<td>Sistema de control de versiones habitualmente local y centrado en archivos</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>Sistema distribuido de control de versiones</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>Plataforma de alojamiento y colaboración sobre repositorios Git</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Nota</div><p>Una copia de seguridad protege frente a la pérdida de datos. El control de versiones registra cambios y facilita la recuperación de revisiones del proyecto. Son herramientas complementarias, no equivalentes.</p>
+</aside>
+<h2>7. Conceptos clave para el examen</h2>
+<ul>
+<li><strong>Compresión:</strong> reducción de la representación de datos.</li>
+<li><strong>Archivado:</strong> agrupación de archivos en un único fichero.</li>
+<li><strong>gzip:</strong> herramienta de compresión.</li>
+<li><strong>TAR:</strong> Tape Archive.</li>
+<li><strong>Backup:</strong> copia de seguridad.</li>
+<li><strong>ISO:</strong> imagen de disco.</li>
+<li><strong>RCS:</strong> Revision Control System.</li>
+<li><strong>Git:</strong> control de versiones distribuido.</li>
+</ul>
+<h2>8. Autoevaluación</h2>
+<blockquote>
+<p>Las preguntas son material de estudio complementario, no preguntas confirmadas del examen.</p>
+</blockquote>
+<details class="study-question"><summary>1. ¿TAR comprime por sí solo?</summary><div class="study-answer"><p>No. Agrupa archivos; puede combinarse con gzip para comprimirlos.</p>
+</div></details>
+<details class="study-question"><summary>2. ¿Se pueden comprimir archivos binarios?</summary><div class="study-answer"><p>Sí. La reducción depende del contenido y de la compresión previa.</p>
+</div></details>
+<details class="study-question"><summary>3. ¿Qué extensión suele tener un TAR comprimido con gzip?</summary><div class="study-answer"><p>.tar.gz o .tgz.</p>
+</div></details>
+<details class="study-question"><summary>4. ¿Qué caracteriza el acceso a una cinta magnética?</summary><div class="study-answer"><p>Es fundamentalmente secuencial.</p>
+</div></details>
+<details class="study-question"><summary>5. ¿Qué contiene una copia completa?</summary><div class="study-answer"><p>Todos los datos seleccionados para la copia.</p>
+</div></details>
+<details class="study-question"><summary>6. ¿Qué diferencia una copia incremental de una diferencial?</summary><div class="study-answer"><p>La incremental registra cambios desde la última copia de la cadena; la diferencial, desde la última completa.</p>
+</div></details>
+<details class="study-question"><summary>7. ¿Qué se necesita para restaurar una cadena incremental?</summary><div class="study-answer"><p>La copia completa de referencia y los incrementales posteriores necesarios.</p>
+</div></details>
+<details class="study-question"><summary>8. ¿Debe extraerse una ISO antes de instalar Ubuntu en una VM?</summary><div class="study-answer"><p>No. Se conecta directamente como medio óptico virtual.</p>
+</div></details>
+<details class="study-question"><summary>9. ¿Git y GitHub son lo mismo?</summary><div class="study-answer"><p>No. Git controla versiones; GitHub aloja repositorios y facilita la colaboración.</p>
+</div></details>
+<details class="study-question"><summary>10. ¿Convertir MKV a MP4 garantiza un archivo más pequeño?</summary><div class="study-answer"><p>No. El tamaño depende principalmente de la codificación, bitrate y duración.</p>
+</div></details>
+<h2>9. Lista de comprobación práctica</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Diferenciar archivado y compresión.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Crear un archivo <code>.tar.gz</code> de un proyecto Java.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Listar su contenido sin extraerlo.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Extraerlo en un directorio de pruebas.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Diferenciar copias completas, incrementales y diferenciales.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Identificar cómo conectar una ISO a una máquina virtual.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisar RCS, Git y GitHub antes de la siguiente sesión.</li>
+</ul>
+<h2>10. Apuntes relacionados</h2>
+<ul>
+<li>[[ED - T2 - Ubuntu Desktop y maquinas virtuales]]</li>
+<li>[[ED - T2 - Java en Linux, IDE, Docker y Kubernetes]]</li>
+<li>[[ED - T2 - Cortocircuito, simulacion de dados y exportacion de proyectos]]</li>
+<li>[[ED - T1 - Ciclo de vida del software y metodologias de desarrollo]]</li>
+</ul>
+<h2>11. Conclusiones e indicaciones del profesor</h2>
+<p>La clase prepara el estudio del control de versiones mediante conceptos de gestión de archivos. El profesor anima a avanzar de forma autónoma y a utilizar las tutorías para resolver dudas. RCS, Git y GitHub se mencionan, pero no se desarrollan en detalle en este fragmento.</p>
+<aside class="study-callout"><div class="study-callout-title">Criterio de elaboración</div><p>La ubicación en el Tema 3 se infiere de la secuencia de clases y de la transición a los sistemas de versiones; no se indica el número exacto del apartado. Los comandos Bash, las tablas detalladas, los diagramas y la autoevaluación son ampliaciones didácticas. Se han señalado las precisiones sobre compresión binaria, contenedores multimedia, ISO y backups para evitar reproducir imprecisiones de la exposición oral.</p>
+</aside>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

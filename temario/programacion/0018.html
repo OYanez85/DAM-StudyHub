@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tema 4.1 Repaso - Casting y entrada de datos en Java | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Tema 4.1 Repaso - Casting y entrada de datos en Java</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/programacion/Tema%204.1%20Repaso%20-%20Casting%20y%20entrada%20de%20datos%20en%20Java.md">Archivo Markdown original exportado</a></p>
+<hr />
+<p>tags:</p>
+<ul>
+<li>programacion</li>
+<li>java</li>
+<li>examen</li>
+<li>casting</li>
+<li>scanner</li>
+<li>swing
+estado: parcial
+tipo: apuntes-y-preguntas
+fuente: Transcripción de clase facilitada por el estudiante</li>
+</ul>
+<hr />
+<h1>Repaso — Casting y entrada de datos en Java</h1>
+<p><strong>Navegación:</strong> [[Inicio - Programación]] · [[Repaso - Vectores, casting y JOptionPane]]</p>
+<aside class="study-callout"><div class="study-callout-title">Alcance</div><p>La grabación concluye la explicación del casting e introduce Scanner, Swing y JOptionPane. Los ejemplos de código y las preguntas siguientes son ampliaciones didácticas, no ejercicios literales de la grabación. Clasificación provisional: Tema 03 (casting) y Tema 04 (utilización de objetos).</p>
+</aside>
+<h2>1. Conversión de tipos</h2>
+<p>El profesor explica que un entero puede asignarse a un <code>double</code> sin conversión explícita. La conversión inversa requiere un casting explícito.</p>
+<pre><code class="language-java">int numero = 25;
+double decimal = numero; // 25.0
+double valor = 25.75;
+int entero = (int) valor; // 25
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Conversión</th>
+<th>Tipo</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>int a double</td>
+<td>Implícita (widening)</td>
+<td><code>double d = 25;</code></td>
+</tr>
+<tr>
+<td>double a int</td>
+<td>Explícita (narrowing)</td>
+<td><code>int n = (int) 25.75;</code></td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Examen</div><p>El casting de double a int trunca hacia cero en los ejemplos ordinarios: no redondea. Por ejemplo, <code>(int) -5.8</code> produce -5.</p>
+</aside>
+<h2>2. Entrada de datos</h2>
+<p>Hasta ahora se asignaban valores directamente en el código para realizar pruebas (por ejemplo, un DNI). La entrada de datos permite probar valores diferentes durante la ejecución sin editar ni recompilar el programa. Debe validarse la información proporcionada por el usuario.</p>
+<pre><code class="language-mermaid">flowchart TD
+    A([Inicio]) --&gt; B[/Solicitar dato/]
+    B --&gt; C{Dato válido}
+    C --&gt;|No| B
+    C --&gt;|Sí| D[Procesar dato]
+    D --&gt; E[/Mostrar resultado/]
+    E --&gt; F([Fin])
+</code></pre>
+<h2>3. Scanner: entrada por consola</h2>
+<p><code>Scanner</code> pertenece a <code>java.util</code>. El profesor destaca que es necesario crear una instancia, a diferencia del uso habitual de los métodos estáticos de Math.</p>
+<pre><code class="language-java">import java.util.Scanner;
+
+public class EntradaDatos {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        System.out.print(&quot;Introduce tu edad: &quot;);
+        int edad = teclado.nextInt();
+        System.out.println(&quot;Edad: &quot; + edad);
+        teclado.close();
+    }
+}
+</code></pre>
+<ul>
+<li><code>Scanner</code>: clase.</li>
+<li><code>teclado</code>: variable de referencia.</li>
+<li><code>new</code>: creación de una instancia.</li>
+<li><code>Scanner(System.in)</code>: invocación del constructor con la entrada estándar.</li>
+</ul>
+<h3>Ampliación: métodos habituales</h3>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nextInt()</code></td>
+<td>Leer entero</td>
+</tr>
+<tr>
+<td><code>nextDouble()</code></td>
+<td>Leer decimal</td>
+</tr>
+<tr>
+<td><code>nextBoolean()</code></td>
+<td>Leer booleano</td>
+</tr>
+<tr>
+<td><code>next()</code></td>
+<td>Leer un token</td>
+</tr>
+<tr>
+<td><code>nextLine()</code></td>
+<td>Leer el resto de la línea</td>
+</tr>
+<tr>
+<td><code>hasNextInt()</code></td>
+<td>Comprobar si el siguiente token es un entero</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Errores frecuentes (ampliación)</div><p><code>nextInt()</code> puede lanzar InputMismatchException si el token no es un entero válido. Después de nextInt(), nextLine() puede leer solamente el resto de la línea pendiente. Cerrar el Scanner asociado a System.in también cierra esa entrada; en este ejemplo se hace al finalizar el programa.</p>
+</aside>
+<h2>4. Interfaces gráficas: AWT y Swing</h2>
+<table>
+<thead>
+<tr>
+<th>Tecnología</th>
+<th>Paquete</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scanner</td>
+<td>java.util</td>
+<td>Entrada mediante consola</td>
+</tr>
+<tr>
+<td>AWT (Abstract Window Toolkit)</td>
+<td>java.awt</td>
+<td>Componentes gráficos y gestión de eventos</td>
+</tr>
+<tr>
+<td>Swing</td>
+<td>javax.swing</td>
+<td>Componentes gráficos, formularios y diálogos</td>
+</tr>
+</tbody>
+</table>
+<p>El profesor menciona también el diseñador gráfico de NetBeans y la relación con Desarrollo de Interfaces.</p>
+<aside class="study-callout"><div class="study-callout-title">Aclaración técnica</div><p>Swing es una biblioteca, no una clase única. Se construye sobre AWT; AWT en su conjunto no está deprecated. Swing incorpora componentes como JFrame, JButton y JOptionPane.</p>
+</aside>
+<h2>5. Deprecated</h2>
+<p>Un elemento de la API marcado como deprecated tiene su uso desaconsejado. Puede seguir funcionando y generar advertencias; no implica necesariamente que sea más lento ni que haya sido eliminado. Debe consultarse la documentación para conocer alternativas.</p>
+<pre><code class="language-java">@Deprecated
+public void metodoAntiguo() {
+    // Implementación antigua
+}
+</code></pre>
+<h2>6. JOptionPane: entrada gráfica</h2>
+<p>Clase de <code>javax.swing</code> que proporciona métodos estáticos para crear cuadros de diálogo. El profesor corrige el nombre durante la grabación: JOptionPane, no JInputPane.</p>
+<pre><code class="language-java">import javax.swing.JOptionPane;
+
+public class EntradaGrafica {
+    public static void main(String[] args) {
+        String nombre = JOptionPane.showInputDialog(&quot;Introduce tu nombre&quot;);
+        if (nombre != null) {
+            JOptionPane.showMessageDialog(null, &quot;Hola, &quot; + nombre);
+        }
+    }
+}
+</code></pre>
+<p>La comprobación de null es una ampliación: cancelar el diálogo de entrada puede devolver null.</p>
+<p>Véase [[Repaso - Vectores, casting y JOptionPane]] para desplegables y casting de Object a String.</p>
+<h2>7. Comparación de clases</h2>
+<table>
+<thead>
+<tr>
+<th>Clase</th>
+<th>Paquete</th>
+<th>Uso habitual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Math</td>
+<td>java.lang</td>
+<td>Métodos estáticos</td>
+</tr>
+<tr>
+<td>String</td>
+<td>java.lang</td>
+<td>Objetos y literales</td>
+</tr>
+<tr>
+<td>Scanner</td>
+<td>java.util</td>
+<td>Crear instancia para leer datos</td>
+</tr>
+<tr>
+<td>JOptionPane</td>
+<td>javax.swing</td>
+<td>Métodos estáticos de diálogo</td>
+</tr>
+<tr>
+<td>Random</td>
+<td>java.util</td>
+<td>Crear instancia para generar valores pseudoaleatorios</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Preguntas de examen propuestas</h2>
+<details class="study-question"><summary>1. ¿Es necesario realizar casting de int a double?</summary><div class="study-answer"><p>No. Java permite esta conversión implícitamente.</p>
+</div></details>
+<details class="study-question"><summary>2. ¿Qué devuelve <code>(int) 7.9</code>?</summary><div class="study-answer"><ol start="7">
+<li>El casting trunca hacia cero.</li>
+</ol>
+</div></details>
+<details class="study-question"><summary>3. ¿Por qué utilizar entrada de datos en lugar de valores fijos?</summary><div class="study-answer"><p>Permite probar diferentes datos durante la ejecución sin modificar ni recompilar el código.</p>
+</div></details>
+<details class="study-question"><summary>4. ¿Cómo se crea un Scanner para leer desde la consola?</summary><div class="study-answer"><p><code>Scanner teclado = new Scanner(System.in);</code> tras importar <code>java.util.Scanner</code>.</p>
+</div></details>
+<details class="study-question"><summary>5. ¿Qué diferencia hay entre Scanner y JOptionPane?</summary><div class="study-answer"><p>Scanner permite leer datos de la consola; JOptionPane ofrece diálogos gráficos.</p>
+</div></details>
+<details class="study-question"><summary>6. ¿Qué significa deprecated?</summary><div class="study-answer"><p>Que el uso del elemento está desaconsejado; no necesariamente que haya dejado de funcionar.</p>
+</div></details>
+<details class="study-question"><summary>7. ¿Swing es una clase?</summary><div class="study-answer"><p>No. Es una biblioteca de componentes gráficos, cuyo paquete principal es javax.swing.</p>
+</div></details>
+<details class="study-question"><summary>8. ¿Qué diferencia existe entre Math.sqrt(25) y new Scanner(System.in)?</summary><div class="study-answer"><p>La primera expresión llama a un método estático; la segunda crea una instancia de Scanner.</p>
+</div></details>
+<h2>9. Checklist de preparación</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Diferenciar casting implícito y explícito.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Predecir el resultado de conversiones numéricas sencillas.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Explicar las ventajas de la entrada dinámica de datos.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Importar Scanner y crear una instancia.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Diferenciar consola e interfaz gráfica.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Identificar el paquete de JOptionPane.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Explicar qué significa deprecated.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Diferenciar métodos estáticos y métodos de instancia.</li>
+</ul>
+<h2>10. Pendiente de próximas clases</h2>
+<p>El profesor anuncia el estudio detallado de Scanner y los diálogos gráficos, las clases propias, String y Random. No se desarrollan en profundidad en esta transcripción.</p>
+<aside class="study-callout"><div class="study-callout-title">Fuentes y límites</div><p>Fuente principal: transcripción facilitada. Ejemplos, aclaraciones técnicas, tabla de métodos y preguntas añadidos como material complementario. La clasificación temática debe confirmarse con los PDF oficiales del campus. Las preguntas no han sido confirmadas por el profesor.</p>
+</aside>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linux 20- 20Fundamentos 20y 20administracion | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Linux 20- 20Fundamentos 20y 20administracion</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/linux/Linux_20-_20Fundamentos_20y_20administracion.md">Archivo Markdown original exportado</a></p>
+<hr />
+<p>title: &quot;Linux — Fundamentos y administración&quot;
+asignatura: &quot;Entornos de Desarrollo&quot;
+tema: 1
+tags:</p>
+<ul>
+<li>DAM</li>
+<li>Linux</li>
+<li>Ubuntu</li>
+<li>entornos-de-desarrollo
+aliases:</li>
+<li>Linux</li>
+<li>GNU/Linux</li>
+<li>Comandos Linux</li>
+</ul>
+<hr />
+<h1>Linux — Fundamentos y administración</h1>
+<aside class="study-callout"><div class="study-callout-title">Objetivos</div><p>Comprender la arquitectura de GNU/Linux, utilizar Bash, gestionar archivos, permisos, procesos, paquetes, redes y registros, y preparar un entorno de desarrollo Java. Los ejemplos se orientan a Ubuntu 24.04 LTS.</p>
+</aside>
+<h2>1. Conceptos fundamentales</h2>
+<p>Linux es un núcleo (kernel) de sistema operativo. Una distribución GNU/Linux integra el núcleo, herramientas de espacio de usuario, bibliotecas, un gestor de paquetes y, opcionalmente, un entorno gráfico.</p>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Definición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kernel</td>
+<td>Gestiona CPU, memoria, dispositivos y llamadas al sistema.</td>
+</tr>
+<tr>
+<td>Shell</td>
+<td>Intérprete de órdenes, por ejemplo Bash.</td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td>Interfaz que permite interactuar con la shell.</td>
+</tr>
+<tr>
+<td>Distribución</td>
+<td>Sistema integrado, como Ubuntu, Debian o Fedora.</td>
+</tr>
+<tr>
+<td>Root</td>
+<td>Superusuario con privilegios administrativos.</td>
+</tr>
+<tr>
+<td>Daemon</td>
+<td>Proceso de servicio que normalmente opera en segundo plano.</td>
+</tr>
+<tr>
+<td>LTS</td>
+<td>Versión con soporte prolongado.</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-mermaid">graph TD
+    A[Usuario] --&gt; B[Aplicaciones y shell]
+    B --&gt; C[Bibliotecas y llamadas al sistema]
+    C --&gt; D[Kernel Linux]
+    D --&gt; E[Hardware]
+</code></pre>
+<p>Ubuntu utiliza paquetes DEB y APT; Fedora utiliza RPM y DNF. Linux distingue mayúsculas de minúsculas en los nombres de archivos en los sistemas de archivos habituales.</p>
+<h2>2. Identificación del sistema</h2>
+<pre><code class="language-bash">cat /etc/os-release
+uname -r
+uname -m
+hostnamectl
+whoami
+id
+uptime
+</code></pre>
+<ul>
+<li><code>uname -r</code>: versión del kernel, no de la distribución.</li>
+<li><code>uname -m</code>: arquitectura de la máquina; <code>x86_64</code> indica arquitectura x86 de 64 bits.</li>
+<li><code>id</code>: UID, GID y grupos del usuario.</li>
+<li><code>man ls</code>: manual de una orden; <code>ls --help</code>: ayuda breve.</li>
+</ul>
+<h2>3. Jerarquía del sistema de archivos</h2>
+<table>
+<thead>
+<tr>
+<th>Ruta</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>Raíz de la jerarquía.</td>
+</tr>
+<tr>
+<td><code>/home</code></td>
+<td>Directorios personales.</td>
+</tr>
+<tr>
+<td><code>/root</code></td>
+<td>Directorio personal de root.</td>
+</tr>
+<tr>
+<td><code>/etc</code></td>
+<td>Configuración del sistema.</td>
+</tr>
+<tr>
+<td><code>/usr</code></td>
+<td>Programas, bibliotecas y recursos compartidos.</td>
+</tr>
+<tr>
+<td><code>/var/log</code></td>
+<td>Registros persistentes de muchos servicios.</td>
+</tr>
+<tr>
+<td><code>/tmp</code></td>
+<td>Archivos temporales.</td>
+</tr>
+<tr>
+<td><code>/dev</code></td>
+<td>Archivos de dispositivo.</td>
+</tr>
+<tr>
+<td><code>/proc</code></td>
+<td>Información virtual sobre procesos y kernel.</td>
+</tr>
+<tr>
+<td><code>/sys</code></td>
+<td>Información e interfaces del kernel y dispositivos.</td>
+</tr>
+<tr>
+<td><code>/mnt</code>, <code>/media</code></td>
+<td>Puntos de montaje.</td>
+</tr>
+<tr>
+<td><code>/opt</code></td>
+<td>Software adicional.</td>
+</tr>
+</tbody>
+</table>
+<p>En Ubuntu moderno, <code>/bin</code> y <code>/sbin</code> pueden ser enlaces a directorios bajo <code>/usr</code>.</p>
+<p>Una ruta absoluta comienza en <code>/</code>; una relativa depende del directorio actual. <code>.</code> representa el directorio actual, <code>..</code> el superior y <code>~</code> el directorio personal en Bash.</p>
+<h2>4. Navegación y gestión de archivos</h2>
+<pre><code class="language-bash">pwd
+ls -lah
+mkdir -p ~/dam/linux/practica
+cd ~/dam/linux/practica
+touch notas.txt
+cp notas.txt copia.txt
+mv copia.txt respaldo.txt
+ls -l
+rm -i respaldo.txt
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ls -a</code></td>
+<td>Incluye archivos ocultos.</td>
+</tr>
+<tr>
+<td><code>ls -l</code></td>
+<td>Listado detallado.</td>
+</tr>
+<tr>
+<td><code>cp -r origen destino</code></td>
+<td>Copia directorios recursivamente.</td>
+</tr>
+<tr>
+<td><code>mv origen destino</code></td>
+<td>Mueve o renombra.</td>
+</tr>
+<tr>
+<td><code>rmdir directorio</code></td>
+<td>Elimina un directorio vacío.</td>
+</tr>
+<tr>
+<td><code>file notas.txt</code></td>
+<td>Identifica el tipo de archivo.</td>
+</tr>
+<tr>
+<td><code>stat notas.txt</code></td>
+<td>Muestra metadatos.</td>
+</tr>
+<tr>
+<td><code>find . -name '*.txt'</code></td>
+<td>Busca archivos por nombre.</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Seguridad</div><p><code>rm</code> no envía normalmente los archivos a la papelera. Comprueba la ruta antes de borrar, especialmente con opciones recursivas. No practiques borrados sobre archivos del sistema.</p>
+</aside>
+<h3>Enlaces</h3>
+<pre><code class="language-bash">ln notas.txt enlace_duro.txt
+ln -s notas.txt enlace_simbolico.txt
+ls -li
+</code></pre>
+<p>Un enlace duro comparte el inodo del archivo original. Un enlace simbólico referencia una ruta y puede quedar roto si desaparece su destino.</p>
+<h2>5. Texto, filtros y tuberías</h2>
+<pre><code class="language-bash">printf 'Java\nLinux\nJava\nSQL\n' &gt; materias.txt
+cat materias.txt
+head -n 2 materias.txt
+tail -n 2 materias.txt
+grep -in 'java' materias.txt
+sort materias.txt | uniq -c
+wc -l materias.txt
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&gt;</code></td>
+<td>Redirige stdout y sobrescribe el destino.</td>
+</tr>
+<tr>
+<td><code>&gt;&gt;</code></td>
+<td>Añade stdout al final del archivo.</td>
+</tr>
+<tr>
+<td><code>2&gt;</code></td>
+<td>Redirige stderr.</td>
+</tr>
+<tr>
+<td><code>2&gt;&amp;1</code></td>
+<td>Hace que stderr apunte al destino actual de stdout.</td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>Redirige la entrada estándar.</td>
+</tr>
+<tr>
+<td><code>|</code></td>
+<td>Conecta stdout de una orden con stdin de la siguiente.</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">ls /etc &gt; listado.txt
+ls /ruta_inexistente 2&gt; errores.txt
+ls /etc | grep -i network
+</code></pre>
+<p>Los descriptores estándar son 0 (stdin), 1 (stdout) y 2 (stderr). El orden de las redirecciones importa: <code>orden &gt; salida.log 2&gt;&amp;1</code> guarda ambos flujos en el mismo archivo.</p>
+<h2>6. Usuarios, grupos y permisos</h2>
+<p>Cada archivo tiene propietario, grupo y permisos para propietario (u), grupo (g) y otros (o).</p>
+<pre><code class="language-text">-rwxr-xr--
+ |||--- grupo: r-x
+ |||     otros: r--
+ propietario: rwx
+</code></pre>
+<p>El primer carácter indica el tipo (<code>-</code> archivo regular, <code>d</code> directorio, <code>l</code> enlace simbólico); los nueve siguientes son tres tríadas.</p>
+<table>
+<thead>
+<tr>
+<th>Permiso</th>
+<th style="text-align:right">Valor</th>
+<th>Archivo</th>
+<th>Directorio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>r</td>
+<td style="text-align:right">4</td>
+<td>Leer contenido</td>
+<td>Listar nombres</td>
+</tr>
+<tr>
+<td>w</td>
+<td style="text-align:right">2</td>
+<td>Modificar contenido</td>
+<td>Crear o eliminar entradas, junto con x</td>
+</tr>
+<tr>
+<td>x</td>
+<td style="text-align:right">1</td>
+<td>Ejecutar</td>
+<td>Atravesar o acceder a entradas</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">chmod 640 notas.txt
+chmod u+x script.sh  # si script.sh existe
+ls -l notas.txt
+id
+getent group sudo
+</code></pre>
+<p><code>640</code> = <code>rw-r-----</code>; <code>755</code> = <code>rwxr-xr-x</code>; <code>700</code> = <code>rwx------</code>.</p>
+<p><code>sudo</code> ejecuta órdenes con privilegios autorizados. <code>chown</code> cambia propietario y grupo; <code>chgrp</code> cambia grupo. Evita usar <code>chmod 777</code> como solución genérica a problemas de permisos.</p>
+<h2>7. Procesos y servicios</h2>
+<pre><code class="language-bash">ps aux
+ps -ef
+top
+pgrep -a bash
+sleep 120 &amp;
+jobs
+kill %1  # solo si el trabajo 1 corresponde al sleep anterior
+</code></pre>
+<p>PID identifica un proceso; PPID identifica su padre. <code>kill</code> envía señales, por defecto SIGTERM (15). SIGKILL (9) no permite al proceso realizar limpieza y debe ser el último recurso.</p>
+<pre><code class="language-bash">systemctl status systemd-journald
+systemctl list-units --type=service --state=running
+systemctl --failed
+</code></pre>
+<p><code>systemctl start</code> inicia un servicio ahora; <code>enable</code> configura su inicio automático cuando proceda; <code>enable --now</code> combina ambos. No detengas servicios esenciales en un equipo de uso habitual.</p>
+<h2>8. Gestión de paquetes con APT</h2>
+<pre><code class="language-bash">sudo apt update
+apt list --upgradable
+apt search openjdk-21
+apt show openjdk-21-jdk
+sudo apt install openjdk-21-jdk
+java -version
+javac -version
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apt update</code></td>
+<td>Actualiza los índices de paquetes.</td>
+</tr>
+<tr>
+<td><code>apt upgrade</code></td>
+<td>Instala actualizaciones disponibles según dependencias.</td>
+</tr>
+<tr>
+<td><code>apt install paquete</code></td>
+<td>Instala un paquete y sus dependencias.</td>
+</tr>
+<tr>
+<td><code>apt remove paquete</code></td>
+<td>Desinstala, conservando normalmente su configuración.</td>
+</tr>
+<tr>
+<td><code>apt purge paquete</code></td>
+<td>Elimina también la configuración gestionada por el paquete.</td>
+</tr>
+<tr>
+<td><code>dpkg -l</code></td>
+<td>Consulta paquetes registrados localmente.</td>
+</tr>
+</tbody>
+</table>
+<p>Revisa los cambios propuestos antes de confirmarlos. Para scripts automatizados suele preferirse <code>apt-get</code>.</p>
+<h2>9. Compresión y archivado</h2>
+<p><code>tar</code> agrupa archivos; <code>gzip</code> comprime un flujo o archivo. Son operaciones distintas.</p>
+<pre><code class="language-bash">printf 'Apuntes de Linux\n' &gt; ejemplo.txt
+gzip -k ejemplo.txt
+gzip -l ejemplo.txt.gz
+gzip -dc ejemplo.txt.gz
+tar -czf practica.tar.gz ejemplo.txt materias.txt
+tar -tzf practica.tar.gz
+mkdir -p recuperado
+tar -xzf practica.tar.gz -C recuperado
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Opción tar</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>c</td>
+<td>Crear archivo.</td>
+</tr>
+<tr>
+<td>t</td>
+<td>Listar contenido.</td>
+</tr>
+<tr>
+<td>x</td>
+<td>Extraer.</td>
+</tr>
+<tr>
+<td>z</td>
+<td>Utilizar gzip.</td>
+</tr>
+<tr>
+<td>f</td>
+<td>Indicar nombre del archivo.</td>
+</tr>
+</tbody>
+</table>
+<p><code>gzip -k</code> conserva el original. <code>gunzip</code> descomprime y normalmente sustituye el archivo comprimido. Inspecciona archivos de procedencia desconocida antes de extraerlos.</p>
+<h2>10. Registros del sistema (logs)</h2>
+<p>Los logs permiten diagnosticar errores, eventos de autenticación, fallos de servicios y problemas de aplicaciones. Pueden almacenarse como texto plano o en formatos estructurados/binarios, como el journal de systemd.</p>
+<pre><code class="language-bash">ls -lah /var/log
+journalctl -b -n 50
+journalctl -p err -b
+journalctl -u systemd-journald --since today
+journalctl -f
+</code></pre>
+<p><code>Ctrl+C</code> termina el seguimiento interactivo. Algunos registros requieren privilegios o pertenencia a grupos autorizados.</p>
+<pre><code class="language-bash">printf 'INFO Inicio\nERROR Fallo de prueba\n' &gt; app.log
+grep -in 'ERROR' app.log
+tail -n 10 app.log
+</code></pre>
+<p><code>logrotate</code> permite rotar y comprimir archivos de registro. No todos los logs están en <code>/var/log</code> ni todas las instalaciones conservan el journal entre reinicios.</p>
+<h2>11. Redes y diagnóstico</h2>
+<pre><code class="language-mermaid">graph LR
+    A[Aplicación] --&gt; B[TCP o UDP]
+    B --&gt; C[IP]
+    C --&gt; D[Ethernet o Wi-Fi]
+    D --&gt; E[Red]
+</code></pre>
+<pre><code class="language-bash">ip -br link
+ip -br addr
+ip route
+resolvectl status
+ss -tuln
+ping -c 4 127.0.0.1
+getent hosts ubuntu.com
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IP</td>
+<td>Dirección lógica de una interfaz.</td>
+</tr>
+<tr>
+<td>MAC</td>
+<td>Dirección de enlace de una interfaz Ethernet o Wi-Fi.</td>
+</tr>
+<tr>
+<td>DHCP</td>
+<td>Asignación automática de parámetros de red.</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>Resolución de nombres y otros registros.</td>
+</tr>
+<tr>
+<td>Gateway</td>
+<td>Siguiente salto para destinos fuera de la red local.</td>
+</tr>
+<tr>
+<td>CIDR</td>
+<td>Notación del prefijo de red, por ejemplo <code>/24</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><code>ip</code> es la herramienta moderna para direcciones, interfaces y rutas; <code>ss</code> permite inspeccionar sockets. <code>ifconfig</code> y <code>netstat</code> son herramientas tradicionales que pueden no estar instaladas.</p>
+<p>Para verificar la negociación Ethernet, si tienes <code>ethtool</code> instalado:</p>
+<pre><code class="language-bash">ip -br link
+# Sustituye enp3s0 por el nombre real de la interfaz Ethernet.
+ethtool enp3s0
+</code></pre>
+<p>La velocidad negociada, por ejemplo 10000 Mb/s, no equivale al rendimiento real de una transferencia. Un fallo de ping tampoco demuestra por sí solo que un host esté caído.</p>
+<h2>12. Netplan y configuración de red en Ubuntu</h2>
+<p>Ubuntu adoptó Netplan como mecanismo de configuración de red durante la transición a Ubuntu 18.04 LTS. Netplan genera configuración para un backend, como NetworkManager o systemd-networkd. En Ubuntu Desktop es habitual NetworkManager.</p>
+<pre><code class="language-bash">ls /etc/netplan/
+nmcli device status
+ip route
+</code></pre>
+<p>Ejemplo didáctico de YAML para Ethernet mediante DHCP:</p>
+<pre><code class="language-yaml">network:
+  version: 2
+  renderer: NetworkManager
+  ethernets:
+    enp3s0:
+      dhcp4: true
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">No aplicar directamente</div><p>El nombre de interfaz y el renderer deben corresponder al equipo real. Antes de cambiar la configuración, guarda una copia de los archivos existentes y verifica que tienes acceso local. <code>sudo netplan generate</code> valida/genera la configuración; <code>sudo netplan try</code> intenta aplicarla con confirmación y reversión automática, aunque no sustituye una copia de seguridad. No modifiques tu conexión remota sin un plan de recuperación.</p>
+</aside>
+<h2>13. Discos, memoria y recursos</h2>
+<pre><code class="language-bash">lsblk -f
+df -h
+du -sh ~/dam
+free -h
+lscpu
+uptime
+</code></pre>
+<p><code>df</code> informa del espacio de sistemas de archivos montados; <code>du</code> estima el espacio ocupado por archivos y directorios. <code>free</code> muestra memoria, incluyendo la columna <code>available</code>, más útil que <code>free</code> para estimar la memoria disponible en muchos casos.</p>
+<p>Un sistema de archivos organiza los datos de una partición o volumen. Montar significa incorporarlo a la jerarquía de rutas. <code>/etc/fstab</code> contiene definiciones de montaje persistente.</p>
+<h2>14. Bash y automatización básica</h2>
+<p>Crea <code>saludo.sh</code>:</p>
+<pre><code class="language-bash">#!/usr/bin/env bash
+nombre=&quot;${1:-DAM}&quot;
+printf 'Hola, %s\n' &quot;$nombre&quot;
+if command -v java &gt;/dev/null 2&gt;&amp;1; then
+    java -version
+else
+    echo 'Java no está instalado o no está en PATH'
+fi
+</code></pre>
+<pre><code class="language-bash">chmod u+x saludo.sh
+./saludo.sh Alumno
+bash saludo.sh
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$1</code></td>
+<td>Primer argumento.</td>
+</tr>
+<tr>
+<td><code>$?</code></td>
+<td>Estado de salida de la última orden.</td>
+</tr>
+<tr>
+<td><code>$HOME</code></td>
+<td>Directorio personal.</td>
+</tr>
+<tr>
+<td><code>$PATH</code></td>
+<td>Directorios donde se buscan ejecutables.</td>
+</tr>
+<tr>
+<td><code>&amp;&amp;</code></td>
+<td>Ejecuta la segunda orden si la primera termina correctamente.</td>
+</tr>
+<tr>
+<td><code>||</code></td>
+<td>Ejecuta la segunda orden si la primera falla.</td>
+</tr>
+</tbody>
+</table>
+<p>En Unix, código de salida 0 significa éxito; un valor distinto de 0 indica normalmente error u otra condición definida por el programa. Usa comillas dobles alrededor de expansiones para preservar espacios.</p>
+<pre><code class="language-bash">for materia in Java SQL Linux; do
+    printf '%s\n' &quot;$materia&quot;
+done
+</code></pre>
+<h2>15. Desarrollo Java y packaging</h2>
+<p>JDK incluye herramientas de desarrollo como <code>javac</code>; <code>java</code> ejecuta aplicaciones sobre la JVM. El bytecode es portable entre implementaciones compatibles de la JVM, aunque las dependencias nativas y las versiones pueden limitar la portabilidad.</p>
+<pre><code class="language-bash">mkdir -p ~/dam/java-linux
+cd ~/dam/java-linux
+</code></pre>
+<p>Crea <code>Hola.java</code>:</p>
+<pre><code class="language-java">public class Hola {
+    public static void main(String[] args) {
+        System.out.println(&quot;Hola desde Linux&quot;);
+    }
+}
+</code></pre>
+<pre><code class="language-bash">javac Hola.java
+java Hola
+jar --create --file hola.jar --main-class Hola Hola.class
+java -jar hola.jar
+jar --list --file hola.jar
+</code></pre>
+<pre><code class="language-mermaid">graph LR
+    A[Hola.java] --&gt;|javac| B[Hola.class]
+    B --&gt;|jar| C[hola.jar]
+    C --&gt;|java -jar| D[JVM]
+    D --&gt; E[Salida del programa]
+</code></pre>
+<p>Para proyectos con <code>package</code>, el nombre cualificado y el classpath deben coincidir. Por ejemplo, para <code>package dam;</code> y una clase <code>Hola</code>, compila con <code>javac -d out Hola.java</code> y ejecuta con <code>java -cp out dam.Hola</code>.</p>
+<pre><code class="language-bash">command -v java
+command -v javac
+readlink -f &quot;$(command -v java)&quot;
+printenv JAVA_HOME
+</code></pre>
+<p><code>JAVA_HOME</code> puede no estar definido aunque Java funcione. Un IDE puede emplear un JDK distinto al de la terminal. Si existen varias versiones, <code>update-alternatives --display java</code> permite inspeccionar la selección del sistema.</p>
+<h2>16. Control de versiones: RCS y Git</h2>
+<p>RCS (Revision Control System) es un sistema histórico centrado en revisiones de archivos individuales. Guarda revisiones, comentarios y metadatos en archivos de control, típicamente con sufijo <code>,v</code>. Las revisiones suelen seguir una numeración como 1.1, 1.2 y 1.3.</p>
+<p>En un directorio de prueba independiente:</p>
+<pre><code class="language-bash">sudo apt install rcs
+mkdir -p ~/dam/rcs-demo
+cd ~/dam/rcs-demo
+mkdir -p RCS
+printf 'Primera versión\n' &gt; notas.txt
+ci -u -m'Versión inicial' notas.txt
+co -l notas.txt
+printf 'Segunda versión\n' &gt;&gt; notas.txt
+ci -u -m'Añadida segunda línea' notas.txt
+rlog notas.txt
+rcsdiff -r1.1 -r1.2 notas.txt
+</code></pre>
+<p><code>ci</code> registra una revisión; <code>co</code> recupera una revisión y <code>co -l</code> solicita bloqueo para editar; <code>rlog</code> muestra el historial de revisiones. RCS puede almacenar diferencias entre revisiones en vez de copias completas independientes. <code>rlog</code> no es un comando para consultar los logs generales de Linux.</p>
+<p>Git gestiona instantáneas de un proyecto completo, ramas y repositorios distribuidos.</p>
+<pre><code class="language-bash">mkdir -p ~/dam/git-demo
+cd ~/dam/git-demo
+git init
+printf 'Proyecto DAM\n' &gt; README.md
+git add README.md
+git commit -m 'Versión inicial'
+git log --oneline
+</code></pre>
+<p>Git requiere estar instalado y tener configurada la identidad del autor para hacer commits.</p>
+<h2>17. Seguridad y buenas prácticas</h2>
+<ul>
+<li>Utiliza una cuenta normal para el trabajo cotidiano y eleva privilegios solo cuando sea necesario.</li>
+<li>Instala paquetes desde repositorios confiables y revisa actualizaciones.</li>
+<li>Comprueba permisos antes de compartir archivos y evita almacenar contraseñas en scripts o repositorios.</li>
+<li>Haz copias de seguridad y verifica su restauración.</li>
+<li>Comprueba el origen de cualquier script antes de ejecutarlo.</li>
+<li>No expongas servicios de desarrollo a Internet sin autenticación y configuración adecuada.</li>
+</ul>
+<pre><code class="language-bash">sudo ufw status verbose
+ss -tuln
+</code></pre>
+<p>Estos comandos permiten inspeccionar el estado del firewall y los sockets locales. No cambian las reglas de acceso. Antes de activar o modificar un firewall, comprueba los servicios que deben seguir accesibles.</p>
+<h2>18. Ejercicios prácticos con soluciones</h2>
+<p>Realiza los ejercicios en una carpeta de laboratorio, no sobre archivos importantes.</p>
+<h3>Ejercicio 1 — Identificación</h3>
+<p>Obtén distribución, kernel, arquitectura y usuario.</p>
+<pre><code class="language-bash">cat /etc/os-release
+uname -r
+uname -m
+whoami
+</code></pre>
+<h3>Ejercicio 2 — Directorios y archivos</h3>
+<p>Crea un directorio de práctica y una copia de un archivo.</p>
+<pre><code class="language-bash">mkdir -p ~/dam/linux-ejercicios
+cd ~/dam/linux-ejercicios
+printf 'Linux DAM\n' &gt; original.txt
+cp original.txt copia.txt
+ls -l
+</code></pre>
+<h3>Ejercicio 3 — Permisos</h3>
+<p>Permite lectura y escritura al propietario, lectura al grupo y ningún permiso a otros.</p>
+<pre><code class="language-bash">chmod 640 original.txt
+ls -l original.txt
+</code></pre>
+<p>Resultado esperado: <code>-rw-r-----</code> en un archivo regular (pueden aparecer indicadores adicionales de ACL).</p>
+<h3>Ejercicio 4 — Tuberías</h3>
+<p>Cuenta las líneas que contienen ERROR sin distinguir mayúsculas.</p>
+<pre><code class="language-bash">printf 'INFO inicio\nERROR fallo\nerror prueba\n' &gt; prueba.log
+grep -ic 'error' prueba.log
+</code></pre>
+<p>Resultado esperado: <code>2</code>.</p>
+<h3>Ejercicio 5 — Compresión</h3>
+<p>Crea e inspecciona un archivo tar.gz.</p>
+<pre><code class="language-bash">tar -czf practica.tar.gz original.txt copia.txt
+tar -tzf practica.tar.gz
+</code></pre>
+<h3>Ejercicio 6 — Procesos</h3>
+<p>Inicia un proceso de prueba y finalízalo mediante SIGTERM.</p>
+<pre><code class="language-bash">sleep 300 &amp;
+pid=$!
+ps -p &quot;$pid&quot;
+kill &quot;$pid&quot;
+</code></pre>
+<h3>Ejercicio 7 — Red</h3>
+<p>Identifica las interfaces, IP y ruta por defecto.</p>
+<pre><code class="language-bash">ip -br addr
+ip route show default
+</code></pre>
+<h3>Ejercicio 8 — Logs</h3>
+<p>Consulta errores registrados por systemd durante el arranque actual.</p>
+<pre><code class="language-bash">journalctl -b -p err --no-pager
+</code></pre>
+<p>Puede no haber errores o el usuario puede carecer de acceso a algunos registros.</p>
+<h3>Ejercicio 9 — Java</h3>
+<p>Compila <code>Hola.java</code>, del apartado 15, y crea un JAR ejecutable.</p>
+<pre><code class="language-bash">javac Hola.java
+jar --create --file hola.jar --main-class Hola Hola.class
+java -jar hola.jar
+</code></pre>
+<p>Resultado esperado: <code>Hola desde Linux</code>.</p>
+<h3>Ejercicio 10 — Script</h3>
+<p>Crea <code>comprobar.sh</code> para verificar si <code>javac</code> está disponible.</p>
+<pre><code class="language-bash">#!/usr/bin/env bash
+if command -v javac &gt;/dev/null 2&gt;&amp;1; then
+    javac -version
+else
+    echo 'No se encuentra javac' &gt;&amp;2
+    exit 1
+fi
+</code></pre>
+<p>Ejecuta <code>bash comprobar.sh</code>. Si Java no está instalado, devuelve código 1.</p>
+<h2>19. Preguntas de examen</h2>
+<table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Linux es una distribución?</td>
+<td>No; es el kernel. Ubuntu es una distribución.</td>
+</tr>
+<tr>
+<td>¿Qué diferencia hay entre shell y terminal?</td>
+<td>La shell interpreta órdenes; la terminal proporciona una interfaz para interactuar.</td>
+</tr>
+<tr>
+<td>¿Qué representa <code>/</code>?</td>
+<td>La raíz de la jerarquía de archivos.</td>
+</tr>
+<tr>
+<td>¿Qué significa <code>chmod 754</code>?</td>
+<td>Propietario rwx, grupo r-x, otros r--.</td>
+</tr>
+<tr>
+<td>¿Qué diferencia hay entre <code>&gt;</code> y <code>&gt;&gt;</code>?</td>
+<td>Sobrescribir frente a añadir.</td>
+</tr>
+<tr>
+<td>¿Qué hace una tubería?</td>
+<td>Conecta stdout con stdin.</td>
+</tr>
+<tr>
+<td>¿APT update actualiza programas?</td>
+<td>No; actualiza índices.</td>
+</tr>
+<tr>
+<td>¿Qué diferencia hay entre tar y gzip?</td>
+<td>Archivado frente a compresión.</td>
+</tr>
+<tr>
+<td>¿Qué hace SIGTERM?</td>
+<td>Solicita la terminación de un proceso.</td>
+</tr>
+<tr>
+<td>¿Qué herramienta consulta el journal?</td>
+<td>journalctl.</td>
+</tr>
+<tr>
+<td>¿Qué hace Netplan?</td>
+<td>Traduce configuración YAML de red a configuración de un backend.</td>
+</tr>
+<tr>
+<td>¿Qué diferencia hay entre <code>javac</code> y <code>java</code>?</td>
+<td>Compilador frente a lanzador de aplicaciones Java.</td>
+</tr>
+<tr>
+<td>¿Qué contiene un JAR?</td>
+<td>Un archivo ZIP estructurado con clases y otros recursos; puede incluir un manifiesto.</td>
+</tr>
+<tr>
+<td>¿Para qué sirve <code>rlog</code>?</td>
+<td>Mostrar el historial de revisiones RCS.</td>
+</tr>
+<tr>
+<td>¿Qué diferencia hay entre <code>df</code> y <code>du</code>?</td>
+<td>Espacio del sistema de archivos frente a uso de archivos y directorios.</td>
+</tr>
+</tbody>
+</table>
+<h2>20. Lista de comprobación</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distingo kernel, distribución, shell y terminal.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Navego por rutas absolutas y relativas.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Gestiono archivos, permisos y enlaces.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Comprendo redirecciones y tuberías.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Gestiono procesos y consulto servicios.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distingo apt update de apt upgrade.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Creo y extraigo archivos tar.gz.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Consulto logs con journalctl y grep.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Identifico interfaces, IP, rutas y DNS.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Comprendo Netplan y su relación con NetworkManager.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Escribo scripts básicos en Bash.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Compilo Java y creo un JAR en Linux.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distingo RCS de Git y sé para qué sirve rlog.</li>
+</ul>
+<h2>21. Recursos de referencia</h2>
+<ul>
+<li><a href="https://documentation.ubuntu.com/">Documentación de Ubuntu</a></li>
+<li><a href="https://www.gnu.org/software/bash/manual/">Manual de GNU Bash</a></li>
+<li><a href="https://www.gnu.org/software/coreutils/manual/">GNU Coreutils</a></li>
+<li><a href="https://netplan.readthedocs.io/">Netplan</a></li>
+<li><a href="https://manpages.ubuntu.com/">Manuales de Ubuntu</a></li>
+<li><a href="https://www.gnu.org/software/rcs/">GNU RCS</a></li>
+<li><a href="https://git-scm.com/doc">Documentación de Git</a></li>
+</ul>
+<p><strong>Notas relacionadas:</strong> SQL, Java, packaging, JVM, compresión, registros del sistema, control de versiones y redes.</p>
+<hr />
+<p><em>Material complementario de estudio DAM. No constituye una transcripción ni una reproducción del temario oficial. Los ejemplos requieren adaptar nombres de interfaces, paquetes y rutas a cada instalación.</em></p>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

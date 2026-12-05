@@ -1,0 +1,27 @@
+# WebStorm
+.idea/
+*.iml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node.js
+node_modules/
+
+# Configuracion privada
+config_fuentes.json
+.env
+.env.*
+
+# Obsidian
+.obsidian/
+
+# Backups
+*.bak
+*.zip
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

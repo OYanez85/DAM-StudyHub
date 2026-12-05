@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Preguntas - JavaScript y DOM | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Preguntas - JavaScript y DOM</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/marcas/07%20-%20JavaScript%20y%20DOM/Preguntas%20-%20JavaScript%20y%20DOM.md">Archivo Markdown original exportado</a></p>
+<hr />
+<h2>tags: [examen, tema-07]
+estado: pendiente</h2>
+<h1>Preguntas - JavaScript y DOM</h1>
+<p>[[Inicio]] · [[Registro de errores]]</p>
+<p>Responde sin desplegar la solución. Marca la casilla cuando puedas contestar correctamente sin ayuda.</p>
+<h2>LM-07-01</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Qué es el DOM?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Una representación en árbol de un documento que permite acceder a sus nodos y modificarlos mediante interfaces de programación.</p>
+</div></details>
+<h2>LM-07-02</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Qué devuelve <code>document.querySelector(&quot;.aviso&quot;)</code>?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>El primer elemento que coincide con el selector, o null.</p>
+</div></details>
+<h2>LM-07-03</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Qué diferencia existe entre <code>querySelector</code> y <code>querySelectorAll</code>?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>El primero devuelve un elemento o null; el segundo una NodeList estática de coincidencias.</p>
+</div></details>
+<h2>LM-07-04</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Cómo cambias el texto de un elemento con id salida?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><pre><code class="language-javascript">document.getElementById(&quot;salida&quot;).textContent = &quot;Hola&quot;;
+</code></pre>
+<p>Suponiendo que el elemento existe.</p>
+</div></details>
+<h2>LM-07-05</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Cómo registras un evento click sobre un botón <code>btn</code>?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><pre><code class="language-javascript">btn.addEventListener(&quot;click&quot;, () =&gt; console.log(&quot;Pulsado&quot;));
+</code></pre>
+</div></details>
+<h2>LM-07-06</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Qué método crea un elemento sin insertarlo todavía en el DOM?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><code>document.createElement()</code>.</p>
+</div></details>
+<h2>LM-07-07</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Qué diferencia hay entre <code>textContent</code> e <code>innerHTML</code> al asignar texto?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>textContent inserta texto literal; innerHTML interpreta marcado HTML. Evita innerHTML con contenido no confiable.</p>
+</div></details>
+<h2>LM-07-08</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Qué hace <code>element.classList.toggle(&quot;activo&quot;)</code>?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Añade la clase si no existe y la elimina si existe, salvo que se especifique un segundo argumento.</p>
+</div></details>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

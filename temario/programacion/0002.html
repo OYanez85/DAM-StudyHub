@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tema 02 - Introducción a la programación orientada a objetos | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Tema 02 - Introducción a la programación orientada a objetos</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/programacion/Tema%2002%20-%20Introducci%C3%B3n%20a%20la%20programaci%C3%B3n%20orientada%20a%20objetos.md">Archivo Markdown original exportado</a></p>
+<hr />
+<p>tags:</p>
+<ul>
+<li>programacion</li>
+<li>dam</li>
+<li>tema-02</li>
+<li>java</li>
+<li>operadores</li>
+<li>examen
+estado: parcial
+fuente: Transcripción de la clase de Carlos Ramírez
+tipo: apuntes-y-preguntas</li>
+</ul>
+<hr />
+<h1>Tema 02 — Introducción a la orientación a objetos</h1>
+<aside class="study-callout"><div class="study-callout-title">Alcance de los apuntes</div><p>Este fragmento de la clase trata principalmente la precedencia de operadores aritméticos, los paréntesis y la aplicación de expresiones matemáticas a una ecuación de segundo grado. Aunque pertenece al Tema 02 según la clasificación facilitada, no desarrolla todavía clases, objetos, atributos ni métodos de instancia. Estos contenidos quedan pendientes.</p>
+</aside>
+<p><strong>Navegación:</strong> [[Tema 01 - Introducción a la programación]] · [[Tema 03 - Identificación de los elementos de un programa informático]]</p>
+<h2>1. Operadores y operandos</h2>
+<p>Un <strong>operador</strong> indica la operación que debe realizarse. Un <strong>operando</strong> es el valor sobre el que actúa el operador.</p>
+<p>En <code>2 + 3 * 4</code>, los operandos son <code>2</code>, <code>3</code> y <code>4</code>; los operadores son <code>+</code> y <code>*</code>.</p>
+<h2>2. Precedencia de operadores</h2>
+<p>La precedencia determina cómo se agrupan las operaciones de una expresión cuando intervienen operadores de distinta prioridad.</p>
+<table>
+<thead>
+<tr>
+<th>Prioridad (de mayor a menor)</th>
+<th>Elementos</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>( )</code></td>
+<td>Agrupación explícita de expresiones</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>*</code>, <code>/</code>, <code>%</code></td>
+<td>Multiplicación, división y resto</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>+</code>, <code>-</code></td>
+<td>Suma y resta</td>
+</tr>
+</tbody>
+</table>
+<p>Los operadores de multiplicación, división y resto tienen la misma precedencia y se agrupan de izquierda a derecha. Lo mismo sucede con la suma y la resta binarias.</p>
+<aside class="study-callout"><div class="study-callout-title">Para el examen</div><p>La multiplicación, la división y el resto tienen prioridad sobre la suma y la resta. Los paréntesis permiten modificar la agrupación habitual.</p>
+</aside>
+<h3>Ejemplo explicado por el profesor</h3>
+<pre><code class="language-java">int resultado = 2 + 3 * 4;
+System.out.println(resultado); // 14
+</code></pre>
+<ol>
+<li><code>3 * 4 = 12</code>.</li>
+<li><code>2 + 12 = 14</code>.</li>
+</ol>
+<p>Si queremos sumar primero:</p>
+<pre><code class="language-java">int resultado = (2 + 3) * 4;
+System.out.println(resultado); // 20
+</code></pre>
+<h3>Diagrama de la expresión</h3>
+<pre><code class="language-mermaid">flowchart TD
+    A[2 + 3 * 4] --&gt; B[Multiplicar 3 por 4]
+    B --&gt; C[Sumar 2 y 12]
+    C --&gt; D[Resultado: 14]
+</code></pre>
+<h2>3. Uso de paréntesis</h2>
+<p>Los paréntesis permiten expresar la agrupación que exige el problema. En expresiones complejas es imprescindible comprobar que cada paréntesis de apertura tiene su cierre correspondiente y que la agrupación es correcta.</p>
+<p>El profesor plantea un ejemplo de clientes: si hay 2 clientes de octubre y 3 de noviembre, y cada cliente aporta 4 puntos, la expresión correcta es <code>(2 + 3) * 4</code>, cuyo resultado es 20 puntos.</p>
+<aside class="study-callout"><div class="study-callout-title">Error frecuente</div><p>Una expresión puede compilar y, sin embargo, ofrecer un resultado matemático incorrecto si los paréntesis están mal colocados.</p>
+</aside>
+<h2>4. Potencias y raíces en Java</h2>
+<p>El profesor explica que Java dispone de una clase matemática para realizar estas operaciones, a diferencia de otros lenguajes que utilizan operadores específicos.</p>
+<aside class="study-callout"><div class="study-callout-title">Aclaración técnica complementaria</div><p>En Java, <code>**</code> no es un operador de potencia y <code>^</code> representa XOR (OR exclusivo), no una potencia ni una raíz. Las funciones matemáticas se encuentran en <code>java.lang.Math</code>. Las llamadas a <code>Math.pow()</code> y <code>Math.sqrt()</code> forman expresiones; no constituyen un nivel especial de precedencia aritmética. Los paréntesis delimitan sus argumentos.</p>
+</aside>
+<pre><code class="language-java">double potencia = Math.pow(2, 4); // 16.0
+double raiz = Math.sqrt(25);      // 5.0
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Math.pow(a, b)</code></td>
+<td>Calcula a elevado a b</td>
+</tr>
+<tr>
+<td><code>Math.sqrt(a)</code></td>
+<td>Calcula la raíz cuadrada de a</td>
+</tr>
+</tbody>
+</table>
+<p>Estos métodos son estáticos: pueden invocarse mediante el nombre de la clase, sin crear un objeto <code>Math</code>.</p>
+<h2>5. Aplicación práctica: ecuación de segundo grado</h2>
+<p>En la clase se menciona una actividad que recibe tres coeficientes y calcula el resultado de una ecuación. El profesor recomienda contrastar los cálculos paso a paso con la herramienta de referencia y propone probar valores que no produzcan una raíz cuadrada negativa.</p>
+<h3>Desarrollo complementario para estudiar</h3>
+<p>La transcripción no proporciona la fórmula completa ni el código de la actividad. El siguiente ejemplo es una ampliación didáctica, no una reproducción del ejercicio oficial.</p>
+<p>Para una ecuación $ax^2+bx+c=0$, con $a\ne0$:</p>
+<p>$$\Delta=b^2-4ac$$</p>
+<p>$$x_{1,2}=\frac{-b\pm\sqrt{\Delta}}{2a}$$</p>
+<table>
+<thead>
+<tr>
+<th>Discriminante</th>
+<th>Soluciones reales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mayor que 0</td>
+<td>Dos soluciones distintas</td>
+</tr>
+<tr>
+<td>Igual a 0</td>
+<td>Una solución doble</td>
+</tr>
+<tr>
+<td>Menor que 0</td>
+<td>Ninguna solución real</td>
+</tr>
+</tbody>
+</table>
+<p>Ejemplo con coeficientes 1, -5 y 6 (elegidos para estos apuntes):</p>
+<pre><code class="language-java">public class Ecuacion {
+    public static void main(String[] args) {
+        double a = 1, b = -5, c = 6;
+        double discriminante = Math.pow(b, 2) - 4 * a * c;
+        double x1 = (-b + Math.sqrt(discriminante)) / (2 * a);
+        double x2 = (-b - Math.sqrt(discriminante)) / (2 * a);
+        System.out.println(x1); // 3.0
+        System.out.println(x2); // 2.0
+    }
+}
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Limitación del ejemplo</div><p>Este código ilustra la precedencia y los paréntesis con valores válidos. Una calculadora completa debe comprobar que <code>a</code> no es cero y que el discriminante no es negativo antes de calcular raíces reales. En Java, <code>Math.sqrt()</code> de un número negativo devuelve <code>NaN</code>.</p>
+</aside>
+<h2>6. Ejercicios de autoevaluación</h2>
+<p>Preguntas propuestas para repasar; no confirmadas como preguntas oficiales de examen.</p>
+<details class="study-question"><summary>¿Cuál es el resultado de <code>2 + 3 * 4</code>?</summary><div class="study-answer"><ol start="14">
+<li>La multiplicación tiene prioridad sobre la suma.</li>
+</ol>
+</div></details>
+<details class="study-question"><summary>¿Cuál es el resultado de <code>(2 + 3) * 4</code>?</summary><div class="study-answer"><ol start="20">
+<li>Los paréntesis agrupan la suma.</li>
+</ol>
+</div></details>
+<details class="study-question"><summary>¿Cuál es el resultado de <code>24 / 3 * 2</code>?</summary><div class="study-answer"><ol start="16">
+<li>Ambos operadores tienen la misma precedencia y se agrupan de izquierda a derecha.</li>
+</ol>
+</div></details>
+<details class="study-question"><summary>¿Qué devuelve <code>17 % 5</code>?</summary><div class="study-answer"><p>2, el resto de la división entera.</p>
+</div></details>
+<details class="study-question"><summary>¿Cómo se calcula 2 elevado a 4 en Java?</summary><div class="study-answer"><p><code>Math.pow(2, 4)</code>, que devuelve <code>16.0</code>.</p>
+</div></details>
+<details class="study-question"><summary>¿Por qué se necesitan los paréntesis en <code>(-b + Math.sqrt(discriminante)) / (2 * a)</code>?</summary><div class="study-answer"><p>Para que todo el numerador se divida entre todo el denominador.</p>
+</div></details>
+<h2>7. Resumen imprescindible</h2>
+<ul>
+<li>La precedencia determina la agrupación de operaciones.</li>
+<li><code>*</code>, <code>/</code> y <code>%</code> tienen prioridad sobre <code>+</code> y <code>-</code>.</li>
+<li>Los operadores aritméticos binarios del mismo nivel indicados se agrupan de izquierda a derecha.</li>
+<li>Los paréntesis permiten modificar la agrupación.</li>
+<li>Java utiliza <code>Math.pow()</code> y <code>Math.sqrt()</code> para potencias y raíces.</li>
+<li>Conviene comprobar las expresiones complejas mediante resultados intermedios.</li>
+</ul>
+<h2>8. Seguimiento del tema</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Comprender la diferencia entre operador y operando.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resolver expresiones sin paréntesis.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resolver expresiones con paréntesis.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Practicar con <code>Math.pow()</code> y <code>Math.sqrt()</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisar el enunciado oficial de la ecuación de segundo grado.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisar el ejercicio de NIF cuando se disponga del enunciado.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Ampliar el tema con los fundamentos de orientación a objetos cuando se facilite el material correspondiente.</li>
+</ul>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

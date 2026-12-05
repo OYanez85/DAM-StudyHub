@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unidad 02 - Tema 03.1 - Etiquetas HTML5, enlaces, imagenes, tablas y listas | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Unidad 02 - Tema 03.1 - Etiquetas HTML5, enlaces, imagenes, tablas y listas</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/marcas/02%20-%20HTML5/Unidad%2002%20-%20Tema%2003.1%20-%20Etiquetas%20HTML5%2C%20enlaces%2C%20imagenes%2C%20tablas%20y%20listas.md">Archivo Markdown original exportado</a></p>
+<hr />
+<p>tags:</p>
+<ul>
+<li>examen</li>
+<li>unidad-02</li>
+<li>tema-03-1</li>
+<li>html5</li>
+<li>etiquetas</li>
+<li>enlaces</li>
+<li>imagenes</li>
+<li>tablas</li>
+<li>listas</li>
+<li>material-profesor
+estado: pendiente
+tipo: apuntes-y-preguntas
+fuente: Capturas aportadas el 23-11-2026 (material de clase y ejemplos de consulta, más preguntas de examen señaladas por el profesor)</li>
+</ul>
+<hr />
+<h1>Unidad 02 · Tema 03.1 — Etiquetas HTML5, enlaces, imágenes, tablas y listas</h1>
+<aside class="study-callout"><div class="study-callout-title">Alcance</div><p><strong>Archivo independiente y actualizado</strong> para complementar el Tema 03. <strong>Incluye dos preguntas anunciadas para el examen por el profesor según lo indicado por el alumno.</strong> Recoge las capturas de <strong>B.1 Estructura básica</strong>, <strong>B.4 Tablas</strong> y los ejemplos sobre las etiquetas <code>a</code>, <code>img</code>, <code>map</code>, <code>area</code>, <code>ul</code>, <code>ol</code> y <code>li</code>. Los ejemplos de consulta no son necesariamente ejercicios oficiales del profesor. Las preguntas son <strong>orientativas para preparar el examen</strong>, no preguntas oficiales.</p>
+</aside>
+<p><strong>Navegación:</strong> [[Inicio]] · [[Unidad 02 - Tema 02 - Estructura de un documento HTML5]] · [[Unidad 02 - Tema 03 - Identificacion de etiquetas y atributos de HTML5]]</p>
+<h2>Índice</h2>
+<ul>
+<li>[[#1. B.1 Estructura básica de un documento HTML|1. Estructura HTML]]</li>
+<li>[[#2. B.4 Elementos de tablas|2. Tablas]]</li>
+<li>[[#2.1. Ejemplo de tabla cabecera y dos filas de datos|2.1. Ejemplo de tabla]]</li>
+<li>[[#2.2. La etiqueta th y sus atributos scope y abbr|2.2. scope y abbr]]</li>
+<li>[[#2.3. La diferencia entre scope colspan rowspan y headers|2.3. colspan, rowspan y headers]]</li>
+<li>[[#2.4. Preguntas de examen anunciadas por el profesor|2.4. Preguntas anunciadas en clase]]</li>
+<li>[[#3. Hipervínculos con a|3. Enlaces con a]]</li>
+<li>[[#4. Imágenes con img|4. Imágenes]]</li>
+<li>[[#5. Imágenes que funcionan como enlaces|5. Imagen enlazada]]</li>
+<li>[[#6. Mapas de imagen con map y area|6. Mapas de imagen]]</li>
+<li>[[#7. Listas desordenadas con ul y li|7. Listas ul]]</li>
+<li>[[#8. Listas ordenadas con ol y li|8. Listas ol]]</li>
+<li>[[#8.1. Numeración avanzada type start y reversed|8.1. Numeración avanzada]]</li>
+<li>[[#9. Comparativa de listas y repaso|9. Comparativa]]</li>
+<li>[[#10. Práctica integradora para WebStorm|10. Práctica]]</li>
+<li>[[#11. Banco de preguntas tipo test|11. Preguntas test]]</li>
+<li>[[#12. Verdadero o falso|12. Verdadero o falso]]</li>
+<li>[[#13. Preguntas de desarrollo|13. Desarrollo]]</li>
+<li>[[#14. Ejercicios prácticos propuestos|14. Ejercicios]]</li>
+<li>[[#15. Seguimiento del estudio|15. Seguimiento]]</li>
+</ul>
+<hr />
+<h2>1. B.1 Estructura básica de un documento HTML</h2>
+<p>El material de clase identifica tres elementos básicos del documento:</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>html</code></td>
+<td>Elemento raíz que delimita el documento HTML. La declaración <code>&lt;!DOCTYPE html&gt;</code> se escribe antes del elemento raíz.</td>
+</tr>
+<tr>
+<td><code>head</code></td>
+<td>Cabecera con metadatos, referencias a recursos y el título de la pestaña del navegador. Su contenido no se muestra como cuerpo de la página.</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td>Cuerpo con los elementos que el navegador presenta como contenido de la página.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ejemplo 1 — estructura básica:</strong></p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Mi documento HTML5&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hola, mundo&lt;/h1&gt;
+    &lt;p&gt;Contenido visible.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Para memorizar</div><p><strong><code>head</code> no es lo mismo que <code>header</code>.</strong> <code>head</code> contiene metadatos; <code>header</code> es un encabezado visible dentro del cuerpo del documento. El texto de <code>title</code> suele aparecer en la pestaña del navegador.</p>
+</aside>
+<h2>2. B.4 Elementos de tablas</h2>
+<p>La tabla del profesor presenta los siguientes elementos:</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td>Delimita el contenido de la tabla.</td>
+</tr>
+<tr>
+<td><code>tr</code></td>
+<td>Define una fila de la tabla.</td>
+</tr>
+<tr>
+<td><code>td</code></td>
+<td>Define una celda de datos dentro de una fila.</td>
+</tr>
+<tr>
+<td><code>th</code></td>
+<td>Define una celda de encabezado.</td>
+</tr>
+<tr>
+<td><code>thead</code></td>
+<td>Agrupa las filas de cabecera de la tabla.</td>
+</tr>
+<tr>
+<td><code>tbody</code></td>
+<td>Agrupa las filas del cuerpo de la tabla.</td>
+</tr>
+<tr>
+<td><code>tfoot</code></td>
+<td>Agrupa las filas del pie de la tabla.</td>
+</tr>
+<tr>
+<td><code>colgroup</code></td>
+<td>Permite agrupar columnas.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Jerarquía habitual:</strong> <code>table</code> → <code>thead</code> / <code>tbody</code> / <code>tfoot</code> → <code>tr</code> → <code>th</code> o <code>td</code>.</p>
+<pre><code class="language-html">&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Asignatura&lt;/th&gt;
+            &lt;th&gt;Nota&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Lenguajes de Marcas&lt;/td&gt;
+            &lt;td&gt;8&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Programación&lt;/td&gt;
+            &lt;td&gt;9&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Promedio&lt;/th&gt;
+            &lt;td&gt;8,5&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tfoot&gt;
+&lt;/table&gt;
+</code></pre>
+<p><strong>Diferencia crucial:</strong> <code>tr</code> = fila; <code>th</code> = cabecera de una celda; <code>td</code> = celda normal.</p>
+<h3>2.1. Ejemplo de tabla: cabecera y dos filas de datos</h3>
+<p>Las capturas muestran una tabla con <strong>tres columnas</strong>: una fila de cabecera (<code>th</code>) y dos filas de datos (<code>td</code>). <code>table</code> agrupa el conjunto; cada <code>tr</code> representa <strong>una fila</strong>.</p>
+<pre><code class="language-html">&lt;table&gt;
+    &lt;!-- Fila de la cabecera --&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Título columna 1&lt;/th&gt;
+        &lt;th&gt;Título columna 2&lt;/th&gt;
+        &lt;th&gt;Título columna 3&lt;/th&gt;
+    &lt;/tr&gt;
+
+    &lt;!-- Primera fila --&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Celda 1x1&lt;/td&gt;
+        &lt;td&gt;Celda 2x1&lt;/td&gt;
+        &lt;td&gt;Celda 3x1&lt;/td&gt;
+    &lt;/tr&gt;
+
+    &lt;!-- Segunda fila --&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Celda 1x2&lt;/td&gt;
+        &lt;td&gt;Celda 2x2&lt;/td&gt;
+        &lt;td&gt;Celda 3x2&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;
+</code></pre>
+<p><strong>Cómo se interpreta el ejemplo:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Para qué sirve en este ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td>Contiene las tres filas de la tabla.</td>
+</tr>
+<tr>
+<td><code>tr</code></td>
+<td>Crea una nueva fila. Hay tres filas: cabecera y dos de datos.</td>
+</tr>
+<tr>
+<td><code>th</code></td>
+<td>Crea celdas de encabezado. La primera fila tiene tres.</td>
+</tr>
+<tr>
+<td><code>td</code></td>
+<td>Crea celdas de datos. Cada una de las otras dos filas tiene tres.</td>
+</tr>
+<tr>
+<td><code>&lt;!-- ... --&gt;</code></td>
+<td>Es un comentario de código; no se representa como contenido visible.</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Pregunta muy probable</div><p><strong>¿Qué diferencia hay entre <code>tr</code>, <code>th</code> y <code>td</code>?</strong> <code>tr</code> define una fila, <code>th</code> una celda de encabezado y <code>td</code> una celda de datos.</p>
+</aside>
+<h3>2.2. La etiqueta <code>th</code> y sus atributos <code>scope</code> y <code>abbr</code></h3>
+<p><code>th</code> sirve para definir <strong>celdas de encabezado</strong>. Los materiales nuevos explican dos atributos:</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Descripción en los apuntes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scope</code></td>
+<td>Indica a qué celdas se aplica el encabezado.</td>
+</tr>
+<tr>
+<td><code>abbr</code></td>
+<td>Ofrece una abreviatura o información alternativa breve para el encabezado.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Valores de <code>scope</code> del material:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Valor</th>
+<th>Interpretación para estudiar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>row</code></td>
+<td>Encabezado de una fila.</td>
+</tr>
+<tr>
+<td><code>col</code></td>
+<td>Encabezado de una columna.</td>
+</tr>
+<tr>
+<td><code>rowgroup</code></td>
+<td>Encabezado que se aplica a un <strong>grupo de filas</strong>.</td>
+</tr>
+<tr>
+<td><code>colgroup</code></td>
+<td>Encabezado que se aplica a un <strong>grupo de columnas</strong>.</td>
+</tr>
+<tr>
+<td><code>auto</code></td>
+<td>El navegador determina automáticamente la asociación. Es el valor predeterminado.</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Precisión técnica</div><p>En la tabla de la captura, <code>rowgroup</code> y <code>colgroup</code> se describen de manera simplificada. Para interpretar HTML semántico, recuerda que hacen referencia a <strong>grupos de filas</strong> y <strong>grupos de columnas</strong>, no solo a las celdas restantes de una única fila o columna. En el ejemplo de grupos siguiente se usa <code>tbody</code> para delimitar cada grupo de filas.</p>
+</aside>
+<p><strong>Ejemplo de cabeceras de columna, con <code>scope</code> y <code>abbr</code>:</strong></p>
+<pre><code class="language-html">&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th scope=&quot;col&quot;&gt;Animal&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; abbr=&quot;Característica&quot;&gt;Característica principal&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; abbr=&quot;Probabilidad&quot;&gt;Probabilidad de dominar el mundo&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;Siamés&lt;/th&gt;
+        &lt;td&gt;Elegante&lt;/td&gt;
+        &lt;td&gt;Alta&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;Persa&lt;/th&gt;
+        &lt;td&gt;Le gusta ser adorado&lt;/td&gt;
+        &lt;td&gt;Alta&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;
+</code></pre>
+<p><strong>Ejemplo adaptado del esquema «Gatos / Perros» de la captura</strong> para mostrar un encabezado de grupo de filas de forma completa:</p>
+<pre><code class="language-html">&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th scope=&quot;col&quot;&gt;Animal&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;Característica principal&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;Probabilidad&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;th scope=&quot;rowgroup&quot; rowspan=&quot;2&quot;&gt;Gatos&lt;/th&gt;
+            &lt;td&gt;Elegantes&lt;/td&gt;
+            &lt;td&gt;Alta&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Les gusta ser adorados&lt;/td&gt;
+            &lt;td&gt;Alta&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;th scope=&quot;rowgroup&quot; rowspan=&quot;2&quot;&gt;Perros&lt;/th&gt;
+            &lt;td&gt;Sociables&lt;/td&gt;
+            &lt;td&gt;Media&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Leales&lt;/td&gt;
+            &lt;td&gt;Media&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;
+</code></pre>
+<p>Aquí <code>rowspan=&quot;2&quot;</code> hace que la celda de encabezado ocupe dos filas, mientras que <code>scope=&quot;rowgroup&quot;</code> indica que <strong>encabeza el grupo</strong>. En la captura el ejemplo original aparece como un fragmento con puntos suspensivos; este código es una <strong>adaptación completa para practicar</strong>, no una transcripción literal.</p>
+<aside class="study-callout"><div class="study-callout-title">No confundir</div><ul>
+<li><code>scope=&quot;row&quot;</code>: encabezado de <strong>fila</strong>.</li>
+<li><code>scope=&quot;col&quot;</code>: encabezado de <strong>columna</strong>.</li>
+<li><code>scope=&quot;rowgroup&quot;</code>: encabezado de <strong>grupo de filas</strong>.</li>
+<li><code>scope=&quot;colgroup&quot;</code>: encabezado de <strong>grupo de columnas</strong>.</li>
+<li><code>abbr</code>: <strong>abreviatura</strong> descriptiva de una cabecera, no sustituye su texto visible.</li>
+</ul>
+</aside>
+<h3>2.3. La diferencia entre <code>scope</code>, <code>colspan</code>, <code>rowspan</code> y <code>headers</code></h3>
+<p>Las nuevas capturas del profesor continúan el ejemplo de <strong>Gatos y Perros</strong>: al asignar <code>scope=&quot;rowgroup&quot;</code> a un encabezado, se indica <strong>qué grupo de filas identifica</strong>. Se añade semántica y accesibilidad, <strong>no un efecto visual por sí mismo</strong>.</p>
+<aside class="study-callout"><div class="study-callout-title">Concepto de examen — No confundir</div><ul>
+<li><code>scope</code>: <strong>relaciona semánticamente</strong> una cabecera <code>th</code> con filas, columnas o sus grupos; por sí solo <strong>no combina celdas</strong>.</li>
+<li><code>rowspan</code>: hace que una celda ocupe <strong>varias filas</strong>. Puede utilizarse tanto en <code>td</code> como en <code>th</code>.</li>
+<li><code>colspan</code>: hace que una celda ocupe <strong>varias columnas</strong>. Puede utilizarse tanto en <code>td</code> como en <code>th</code>.</li>
+<li><code>headers</code>: indica uno o varios <strong>identificadores <code>id</code> de celdas de cabecera <code>th</code></strong> relacionadas con una celda (separados por espacios si hay más de uno).</li>
+</ul>
+</aside>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Qué significa</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>colspan</code></td>
+<td>Número de <strong>columnas</strong> que abarca una celda.</td>
+<td><code>&lt;th colspan=&quot;3&quot;&gt;Horario&lt;/th&gt;</code></td>
+</tr>
+<tr>
+<td><code>rowspan</code></td>
+<td>Número de <strong>filas</strong> que abarca una celda.</td>
+<td><code>&lt;td rowspan=&quot;2&quot;&gt;Lunes&lt;/td&gt;</code></td>
+</tr>
+<tr>
+<td><code>headers</code></td>
+<td>ID o IDs de los encabezados <code>th</code> asociados a la celda.</td>
+<td><code>&lt;td headers=&quot;h-nombre&quot;&gt;Ana&lt;/td&gt;</code></td>
+</tr>
+<tr>
+<td><code>scope</code></td>
+<td>Ámbito semántico del encabezado <code>th</code>.</td>
+<td><code>&lt;th scope=&quot;col&quot;&gt;Nombre&lt;/th&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ejemplo completo de combinación de celdas:</strong></p>
+<pre><code class="language-html">&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th colspan=&quot;3&quot;&gt;Horario de clases&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Día&lt;/th&gt;
+        &lt;th&gt;Asignatura&lt;/th&gt;
+        &lt;th&gt;Aula&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td rowspan=&quot;2&quot;&gt;Lunes&lt;/td&gt;
+        &lt;td&gt;Lenguajes de Marcas&lt;/td&gt;
+        &lt;td&gt;1&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Programación&lt;/td&gt;
+        &lt;td&gt;2&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;
+</code></pre>
+<p><strong>Cómo leerlo:</strong></p>
+<ul>
+<li><code>colspan=&quot;3&quot;</code> une tres columnas en una cabecera titulada <em>Horario de clases</em>.</li>
+<li><code>rowspan=&quot;2&quot;</code> hace que la celda <em>Lunes</em> abarque las dos filas de asignaturas.</li>
+<li><code>scope=&quot;rowgroup&quot;</code> en el ejemplo del apartado 2.2 comunica una relación <strong>semántica</strong> con su grupo de filas; el <strong>espacio combinado</strong> procede de <code>rowspan</code>, no de <code>scope</code>.</li>
+</ul>
+<p><strong>Ejemplo de <code>headers</code> vinculado al identificador de una cabecera:</strong></p>
+<pre><code class="language-html">&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th id=&quot;h-nombre&quot; scope=&quot;col&quot;&gt;Nombre&lt;/th&gt;
+        &lt;th id=&quot;h-nota&quot; scope=&quot;col&quot;&gt;Nota&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td headers=&quot;h-nombre&quot;&gt;Ana&lt;/td&gt;
+        &lt;td headers=&quot;h-nota&quot;&gt;9&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Precisión técnica</div><p><code>headers</code> no escribe un título visible ni sustituye a <code>th</code>: <strong>asocia celdas con cabeceras existentes</strong>. <code>scope</code> y <code>headers</code> son útiles para expresar las relaciones de la tabla, especialmente en tecnologías de asistencia.</p>
+</aside>
+<h3>2.4. Preguntas de examen anunciadas por el profesor</h3>
+<aside class="study-callout"><div class="study-callout-title">Prioridad máxima — Preguntas señaladas en clase</div><p>Según lo que has indicado, <strong>el profesor ha anunciado expresamente estos dos enunciados para el examen</strong>. Se distinguen de las preguntas de práctica elaboradas para estudiar.</p>
+</aside>
+<p><strong>PREGUNTA DEL PROFESOR 1. ¿Cuál es la etiqueta para definir una tabla?</strong></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p>La tabla se define con <strong><code>&lt;table&gt;</code></strong> y se cierra con <strong><code>&lt;/table&gt;</code></strong>.</p>
+</div></details>
+<p><strong>PREGUNTA DEL PROFESOR 2. ¿Cómo queda definida una <code>row</code> (fila) o una celda dentro de una tabla?</strong></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p>Una <strong>fila</strong> se define con <strong><code>&lt;tr&gt; ... &lt;/tr&gt;</code></strong> (<em>table row</em>). Una <strong>celda de datos</strong> se define con <strong><code>&lt;td&gt; ... &lt;/td&gt;</code></strong> y una <strong>celda de encabezado</strong> con <strong><code>&lt;th&gt; ... &lt;/th&gt;</code></strong>. Las celdas van dentro de una fila <code>tr</code>.</p>
+</div></details>
+<p><strong>Ejemplo mínimo para responder a ambas preguntas:</strong></p>
+<pre><code class="language-html">&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Asignatura&lt;/th&gt;
+        &lt;th&gt;Nota&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Lenguajes de Marcas&lt;/td&gt;
+        &lt;td&gt;9&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;
+</code></pre>
+<p><strong>Regla de memorización:</strong> <code>table</code> = tabla · <code>tr</code> = fila · <code>td</code> = dato · <code>th</code> = encabezado.</p>
+<h2>3. Hipervínculos con <code>a</code></h2>
+<p>El elemento <code>a</code> (de <em>anchor</em>, ancla) permite crear enlaces a páginas web, archivos, partes del mismo documento y otros recursos.</p>
+<p><strong>Enlace externo:</strong></p>
+<pre><code class="language-html">&lt;a href=&quot;https://ejemplo.com&quot;&gt;Visitar ejemplo.com&lt;/a&gt;
+</code></pre>
+<p><strong>Enlace a una sección del mismo documento:</strong></p>
+<pre><code class="language-html">&lt;a href=&quot;#contacto&quot;&gt;Ir a contacto&lt;/a&gt;
+
+&lt;!-- Más abajo, en el mismo documento --&gt;
+&lt;section id=&quot;contacto&quot;&gt;
+    &lt;h2&gt;Contacto&lt;/h2&gt;
+    &lt;p&gt;Datos de contacto.&lt;/p&gt;
+&lt;/section&gt;
+</code></pre>
+<p><code>href=&quot;#contacto&quot;</code> busca en <strong>esa página</strong> el elemento que tenga el atributo <code>id=&quot;contacto&quot;</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Atributo o fragmento</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>href</code></td>
+<td>Destino del enlace.</td>
+</tr>
+<tr>
+<td><code>#contacto</code></td>
+<td>Referencia a un identificador dentro del documento.</td>
+</tr>
+<tr>
+<td><code>id=&quot;contacto&quot;</code></td>
+<td>Identificador único del elemento de destino.</td>
+</tr>
+<tr>
+<td><code>target=&quot;_blank&quot;</code></td>
+<td>Abre el destino en un nuevo contexto de navegación, normalmente una pestaña.</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Error habitual</div><p>Un enlace con <code>href=&quot;#contacto&quot;</code> no funcionará como se espera si el elemento de destino no tiene <code>id=&quot;contacto&quot;</code>. La coincidencia entre ambos textos debe ser exacta.</p>
+</aside>
+<h2>4. Imágenes con <code>img</code></h2>
+<p>La etiqueta <code>img</code> incorpora una imagen al documento. Es un <strong>elemento vacío</strong>, sin etiqueta de cierre.</p>
+<pre><code class="language-html">&lt;img src=&quot;foto.jpg&quot; alt=&quot;Descripción de la fotografía&quot;&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Utilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src</code></td>
+<td>Ruta local o URL de la imagen.</td>
+</tr>
+<tr>
+<td><code>alt</code></td>
+<td>Texto alternativo que describe la imagen o su función, según el contexto.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td>Anchura de presentación.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td>Altura de presentación.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Si <code>foto.jpg</code> está en la misma carpeta que el HTML, basta <code>src=&quot;foto.jpg&quot;</code>.</li>
+<li>Si está en una subcarpeta <code>imagenes</code>, se escribe <code>src=&quot;imagenes/foto.jpg&quot;</code>.</li>
+<li>En imágenes decorativas sin información, se puede usar <code>alt=&quot;&quot;</code>.</li>
+<li>En HTML5 es válida la sintaxis <code>&lt;img ...&gt;</code>; la barra final de <code>&lt;img ... /&gt;</code> es opcional.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Accesibilidad</div><p>El atributo <code>alt</code> no sustituye al texto visible de la página: ofrece una alternativa textual para lectores de pantalla o cuando la imagen no puede cargarse.</p>
+</aside>
+<h2>5. Imágenes que funcionan como enlaces</h2>
+<p>Para convertir una imagen en un enlace, se coloca <code>img</code> <strong>dentro de</strong> <code>a</code>.</p>
+<pre><code class="language-html">&lt;a href=&quot;https://ejemplo.com&quot;&gt;
+    &lt;img src=&quot;foto.jpg&quot; alt=&quot;Ir al sitio de ejemplo&quot;&gt;
+&lt;/a&gt;
+</code></pre>
+<p>Al pulsar la imagen, el navegador accede al destino de <code>href</code>.</p>
+<p><strong>Para el examen:</strong> <code>a</code> establece el enlace; <code>img</code> muestra la imagen; <code>href</code> determina el destino; <code>src</code> indica qué imagen cargar.</p>
+<h2>6. Mapas de imagen con <code>map</code> y <code>area</code></h2>
+<p>Un mapa de imagen permite que <strong>distintas zonas de una misma imagen</strong> conduzcan a destinos diferentes.</p>
+<table>
+<thead>
+<tr>
+<th>Elemento o atributo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>map</code></td>
+<td>Declara el mapa con zonas seleccionables.</td>
+</tr>
+<tr>
+<td><code>area</code></td>
+<td>Define una zona de enlace dentro del mapa.</td>
+</tr>
+<tr>
+<td><code>usemap=&quot;#mapa-escritorio&quot;</code></td>
+<td>Vincula la imagen con el mapa.</td>
+</tr>
+<tr>
+<td><code>name=&quot;mapa-escritorio&quot;</code></td>
+<td>Asigna el nombre del mapa.</td>
+</tr>
+<tr>
+<td><code>shape=&quot;rect&quot;</code></td>
+<td>Zona rectangular.</td>
+</tr>
+<tr>
+<td><code>shape=&quot;circle&quot;</code></td>
+<td>Zona circular.</td>
+</tr>
+<tr>
+<td><code>shape=&quot;poly&quot;</code></td>
+<td>Zona poligonal.</td>
+</tr>
+<tr>
+<td><code>coords</code></td>
+<td>Coordenadas de cada zona en la imagen.</td>
+</tr>
+</tbody>
+</table>
+<p>El siguiente ejemplo adapta las formas y coordenadas vistas en la captura. Para probarlo necesitarás una imagen real llamada <code>escritorio.jpg</code> y páginas de destino existentes:</p>
+<pre><code class="language-html">&lt;img src=&quot;escritorio.jpg&quot;
+     alt=&quot;Objetos de trabajo&quot;
+     usemap=&quot;#mapa-escritorio&quot;&gt;
+
+&lt;map name=&quot;mapa-escritorio&quot;&gt;
+    &lt;area shape=&quot;rect&quot; coords=&quot;34,44,270,350&quot;
+          href=&quot;portatil.html&quot; alt=&quot;Portátil&quot;&gt;
+
+    &lt;area shape=&quot;circle&quot; coords=&quot;337,300,44&quot;
+          href=&quot;cafe.html&quot; alt=&quot;Taza de café&quot;&gt;
+
+    &lt;area shape=&quot;poly&quot; coords=&quot;140,121,181,116,204,160,152,185&quot;
+          href=&quot;movil.html&quot; alt=&quot;Móvil&quot;&gt;
+&lt;/map&gt;
+</code></pre>
+<p><strong>Coordenadas:</strong></p>
+<ul>
+<li><code>rect</code>: <code>x1,y1,x2,y2</code> (esquinas opuestas).</li>
+<li><code>circle</code>: <code>x,y,radio</code> (centro y radio).</li>
+<li><code>poly</code>: secuencia de pares <code>x,y</code> (vértices).</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Comprobación de la práctica</div><p>Las coordenadas deben adaptarse a las dimensiones reales de tu imagen. El código puede ser válido y, aun así, las áreas estar mal situadas si se utiliza una fotografía diferente.</p>
+</aside>
+<h2>7. Listas desordenadas con <code>ul</code> y <code>li</code></h2>
+<p>Se usa <strong><code>ul</code> como contenedor</strong> y <strong><code>li</code> para cada elemento</strong>. Normalmente se muestran viñetas.</p>
+<pre><code class="language-html">&lt;ul&gt;
+    &lt;li&gt;Primer elemento&lt;/li&gt;
+    &lt;li&gt;Segundo elemento&lt;/li&gt;
+    &lt;li&gt;Tercer elemento&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<h3>Cambiar el tipo de viñeta con CSS</h3>
+<p>En los ejemplos consultados aparecen estos valores de <code>list-style-type</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Valor CSS</th>
+<th>Resultado habitual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>disc</code></td>
+<td>Punto negro relleno (por defecto en el primer nivel, según el navegador).</td>
+</tr>
+<tr>
+<td><code>circle</code></td>
+<td>Círculo sin relleno.</td>
+</tr>
+<tr>
+<td><code>square</code></td>
+<td>Cuadrado relleno.</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>Sin marcador visible.</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-html">&lt;ul style=&quot;list-style-type: square;&quot;&gt;
+    &lt;li&gt;HTML5&lt;/li&gt;
+    &lt;li&gt;CSS3&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Actualización técnica</div><p>En HTML antiguo se usaba <code>type</code> en <code>ul</code> para modificar las viñetas. En HTML5 se recomienda hacerlo mediante CSS: <code>list-style-type</code>.</p>
+</aside>
+<h3>Sublistas anidadas</h3>
+<p>Una nueva lista <code>ul</code> se coloca <strong>dentro de un <code>li</code> existente</strong>:</p>
+<pre><code class="language-html">&lt;ul&gt;
+    &lt;li&gt;Frutas
+        &lt;ul&gt;
+            &lt;li&gt;Manzana&lt;/li&gt;
+            &lt;li&gt;Plátano&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;Verduras&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<p>No se debe colocar una lista anidada como hija directa de <code>ul</code> sin estar dentro de un <code>li</code>.</p>
+<h2>8. Listas ordenadas con <code>ol</code> y <code>li</code></h2>
+<p>Las listas <strong>ordenadas</strong> usan <code>ol</code> como contenedor y <code>li</code> para cada elemento. Normalmente se numeran a partir de 1.</p>
+<pre><code class="language-html">&lt;ol&gt;
+    &lt;li&gt;Contestar correos&lt;/li&gt;
+    &lt;li&gt;Hacer la compra&lt;/li&gt;
+    &lt;li&gt;Ordenar papeles&lt;/li&gt;
+&lt;/ol&gt;
+</code></pre>
+<h3>Atributos principales</h3>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Efecto</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type=&quot;1&quot;</code></td>
+<td>Números (1, 2, 3).</td>
+<td><code>&lt;ol type=&quot;1&quot;&gt;</code></td>
+</tr>
+<tr>
+<td><code>type=&quot;A&quot;</code></td>
+<td>Letras mayúsculas (A, B, C).</td>
+<td><code>&lt;ol type=&quot;A&quot;&gt;</code></td>
+</tr>
+<tr>
+<td><code>type=&quot;a&quot;</code></td>
+<td>Letras minúsculas (a, b, c).</td>
+<td><code>&lt;ol type=&quot;a&quot;&gt;</code></td>
+</tr>
+<tr>
+<td><code>type=&quot;I&quot;</code></td>
+<td>Romanos en mayúsculas.</td>
+<td><code>&lt;ol type=&quot;I&quot;&gt;</code></td>
+</tr>
+<tr>
+<td><code>type=&quot;i&quot;</code></td>
+<td>Romanos en minúsculas.</td>
+<td><code>&lt;ol type=&quot;i&quot;&gt;</code></td>
+</tr>
+<tr>
+<td><code>start=&quot;4&quot;</code></td>
+<td>Empieza por el cuarto ordinal.</td>
+<td><code>&lt;ol start=&quot;4&quot;&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-html">&lt;ol type=&quot;A&quot; start=&quot;3&quot;&gt;
+    &lt;li&gt;Repasar HTML&lt;/li&gt;
+    &lt;li&gt;Practicar CSS&lt;/li&gt;
+&lt;/ol&gt;
+</code></pre>
+<p><strong>Resultado esperado:</strong> C. Repasar HTML; D. Practicar CSS.</p>
+<h3>8.1. Numeración avanzada: <code>type</code>, <code>start</code> y <code>reversed</code></h3>
+<p>Las nuevas capturas amplían la lista de atributos propios de <code>ol</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Valores o efecto</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type=&quot;1&quot;</code></td>
+<td>Numeración decimal: 1, 2, 3... (predeterminado).</td>
+<td><code>&lt;ol type=&quot;1&quot;&gt;</code></td>
+</tr>
+<tr>
+<td><code>type=&quot;A&quot;</code></td>
+<td>Letras mayúsculas: A, B, C...</td>
+<td><code>&lt;ol type=&quot;A&quot;&gt;</code></td>
+</tr>
+<tr>
+<td><code>type=&quot;a&quot;</code></td>
+<td>Letras minúsculas: a, b, c...</td>
+<td><code>&lt;ol type=&quot;a&quot;&gt;</code></td>
+</tr>
+<tr>
+<td><code>type=&quot;I&quot;</code></td>
+<td>Números romanos en mayúsculas: I, II, III...</td>
+<td><code>&lt;ol type=&quot;I&quot;&gt;</code></td>
+</tr>
+<tr>
+<td><code>type=&quot;i&quot;</code></td>
+<td>Números romanos en minúsculas: i, ii, iii...</td>
+<td><code>&lt;ol type=&quot;i&quot;&gt;</code></td>
+</tr>
+<tr>
+<td><code>start=&quot;5&quot;</code></td>
+<td>Cambia el ordinal de inicio a 5.</td>
+<td><code>&lt;ol start=&quot;5&quot;&gt;</code></td>
+</tr>
+<tr>
+<td><code>reversed</code></td>
+<td>Invierte la dirección de la numeración (cuenta atrás).</td>
+<td><code>&lt;ol reversed&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lista ordenada básica:</strong></p>
+<pre><code class="language-html">&lt;ol&gt;
+    &lt;li&gt;Primer paso&lt;/li&gt;
+    &lt;li&gt;Segundo paso&lt;/li&gt;
+    &lt;li&gt;Tercer paso&lt;/li&gt;
+&lt;/ol&gt;
+</code></pre>
+<p><strong>Ejemplo de los apuntes: atributos combinados.</strong> <code>type=&quot;I&quot;</code> y <code>start=&quot;3&quot;</code> producen los marcadores <strong>III, IV, V</strong>:</p>
+<pre><code class="language-html">&lt;ol type=&quot;I&quot; start=&quot;3&quot;&gt;
+    &lt;li&gt;Capítulo tres&lt;/li&gt;
+    &lt;li&gt;Capítulo cuatro&lt;/li&gt;
+    &lt;li&gt;Capítulo cinco&lt;/li&gt;
+&lt;/ol&gt;
+</code></pre>
+<p><strong>Lista descendente:</strong></p>
+<pre><code class="language-html">&lt;ol reversed&gt;
+    &lt;li&gt;Tercer puesto&lt;/li&gt;
+    &lt;li&gt;Segundo puesto&lt;/li&gt;
+    &lt;li&gt;Primer puesto&lt;/li&gt;
+&lt;/ol&gt;
+</code></pre>
+<p>En este caso se verá <strong>3, 2, 1</strong> si hay tres elementos. <code>reversed</code> es un <strong>atributo booleano</strong>, por lo que puede escribirse sin <code>=&quot;true&quot;</code>.</p>
+<p><strong>Combinar <code>start</code> y <code>reversed</code>:</strong></p>
+<pre><code class="language-html">&lt;ol start=&quot;7&quot; reversed&gt;
+    &lt;li&gt;Puesto siete&lt;/li&gt;
+    &lt;li&gt;Puesto seis&lt;/li&gt;
+    &lt;li&gt;Puesto cinco&lt;/li&gt;
+&lt;/ol&gt;
+</code></pre>
+<p>Resultado: <strong>7, 6, 5</strong>.</p>
+<aside class="study-callout"><div class="study-callout-title">Para el examen</div><p>En listas <code>ol</code>, <code>type</code> define el <strong>tipo de marcador</strong>, <code>start</code> el <strong>valor inicial</strong> y <code>reversed</code> el <strong>sentido descendente</strong>. <code>start</code> es un número incluso cuando los marcadores se muestran con letras o números romanos.</p>
+</aside>
+<h3>Diferencia con las listas de descripción</h3>
+<p>En el material anterior aparecen <code>dl</code>, <code>dt</code> y <code>dd</code> para relaciones <strong>término–descripción</strong>, no para listas con números o viñetas:</p>
+<pre><code class="language-html">&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;Lenguaje de marcas.&lt;/dd&gt;
+&lt;/dl&gt;
+</code></pre>
+<h2>9. Comparativa de listas y repaso</h2>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Contenedor</th>
+<th>Elemento hijo</th>
+<th>Apariencia habitual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desordenada</td>
+<td><code>ul</code></td>
+<td><code>li</code></td>
+<td>Viñetas.</td>
+</tr>
+<tr>
+<td>Ordenada</td>
+<td><code>ol</code></td>
+<td><code>li</code></td>
+<td>Números o letras.</td>
+</tr>
+<tr>
+<td>De descripción</td>
+<td><code>dl</code></td>
+<td><code>dt</code> y <code>dd</code></td>
+<td>Términos y descripciones.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reglas para memorizar:</strong></p>
+<ol>
+<li>Un <code>li</code> se utiliza dentro de <code>ul</code> u <code>ol</code>.</li>
+<li><code>ul</code> no implica orden o prioridad; <code>ol</code> sí expresa una secuencia.</li>
+<li>El formato de la viñeta de <code>ul</code> se cambia con <code>list-style-type</code>.</li>
+<li><code>start</code> sirve para cambiar la numeración inicial de <code>ol</code>.</li>
+<li><code>reversed</code> invierte el orden de numeración de <code>ol</code>.</li>
+<li>Las sublistas deben anidarse dentro de un <code>li</code>.</li>
+<li><code>a</code> crea hipervínculos; <code>img</code> muestra imágenes; <code>map</code> y <code>area</code> crean zonas enlazables.</li>
+<li>En tablas, <code>scope</code> relaciona encabezados con filas o columnas; <code>abbr</code> abrevia encabezados.</li>
+</ol>
+<h2>10. Práctica integradora para WebStorm</h2>
+<p>Crea un archivo <code>index.html</code> en un proyecto nuevo de WebStorm y pega este documento. No requiere JavaScript ni instalar paquetes:</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Ejercicio de etiquetas y listas&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Práctica HTML5&lt;/h1&gt;
+
+    &lt;a href=&quot;#listas&quot;&gt;Ir a las listas&lt;/a&gt;
+
+    &lt;h2&gt;Tabla de asignaturas&lt;/h2&gt;
+    &lt;table&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;&lt;th&gt;Asignatura&lt;/th&gt;&lt;th&gt;Estado&lt;/th&gt;&lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;Lenguajes de Marcas&lt;/td&gt;&lt;td&gt;En curso&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Programación&lt;/td&gt;&lt;td&gt;En curso&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+
+    &lt;h2 id=&quot;listas&quot;&gt;Listas&lt;/h2&gt;
+    &lt;h3&gt;Temario&lt;/h3&gt;
+    &lt;ul&gt;
+        &lt;li&gt;HTML
+            &lt;ul&gt;
+                &lt;li&gt;Etiquetas&lt;/li&gt;
+                &lt;li&gt;Atributos&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/li&gt;
+        &lt;li&gt;CSS&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;h3&gt;Prioridades&lt;/h3&gt;
+    &lt;ol type=&quot;A&quot; start=&quot;2&quot;&gt;
+        &lt;li&gt;Estudiar las tablas&lt;/li&gt;
+        &lt;li&gt;Practicar los enlaces&lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;p&gt;&lt;a href=&quot;https://ejemplo.com&quot;&gt;Enlace externo&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<details class="study-callout"><summary>Qué debería suceder</summary><div class="study-answer"><p>La página muestra una tabla, una lista con sublista y una lista ordenada que empieza por <strong>B</strong>. El enlace «Ir a las listas» salta a la sección cuyo <code>id</code> es <code>listas</code>.</p>
+</div></details>
+<hr />
+<h2>11. Banco de preguntas tipo test</h2>
+<aside class="study-callout"><div class="study-callout-title">Cómo utilizarlo</div><p>Marca <strong>Revisada</strong> cuando hayas contestado. Despliega <strong>Mostrar respuesta</strong> para comprobar la solución.</p>
+</aside>
+<h3>T01 · ¿Qué elemento contiene la información visible de un documento HTML?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>head</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>body</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>meta</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>title</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: B) <code>body</code></strong>. <code>body</code> agrupa el contenido mostrado de la página.</p>
+</div></details>
+<h3>T02 · ¿Qué declaración se coloca al principio de un documento HTML5?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>&lt;html&gt;</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>&lt;head&gt;</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>&lt;!DOCTYPE html&gt;</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>&lt;body&gt;</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: C) <code>&lt;!DOCTYPE html&gt;</code></strong>. <code>&lt;!DOCTYPE html&gt;</code> indica el tipo de documento.</p>
+</div></details>
+<h3>T03 · ¿Qué elemento contiene los metadatos y referencias a recursos?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>head</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>header</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>p</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>table</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: A) <code>head</code></strong>. <code>head</code> contiene metadatos; <code>header</code> es un encabezado del contenido.</p>
+</div></details>
+<h3>T04 · ¿Qué etiqueta delimita una tabla?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>tr</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>table</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>td</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>colgroup</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: B) <code>table</code></strong>. El elemento <code>table</code> contiene la tabla.</p>
+</div></details>
+<h3>T05 · ¿Cuál es la etiqueta de una fila de tabla?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>tr</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>th</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>td</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>tfoot</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: A) <code>tr</code></strong>. <code>tr</code> viene de <em>table row</em>.</p>
+</div></details>
+<h3>T06 · ¿Qué elemento crea una celda normal?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>th</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>thead</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>td</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>tr</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: C) <code>td</code></strong>. <code>td</code> define una celda de datos.</p>
+</div></details>
+<h3>T07 · ¿Qué elemento define una celda de encabezado?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>tbody</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>th</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>colgroup</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>td</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: B) <code>th</code></strong>. <code>th</code> se utiliza para celdas de encabezado.</p>
+</div></details>
+<h3>T08 · ¿Qué elemento agrupa el cuerpo de filas de una tabla?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>tfoot</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>thead</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>tbody</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>body</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: C) <code>tbody</code></strong>. <code>tbody</code> agrupa las filas de datos de la tabla.</p>
+</div></details>
+<h3>T09 · ¿Para qué se utiliza <code>colgroup</code>?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Agrupar columnas</p>
+</li>
+<li>
+<p><strong>B)</strong> Crear un enlace</p>
+</li>
+<li>
+<p><strong>C)</strong> Definir la fila pie</p>
+</li>
+<li>
+<p><strong>D)</strong> Crear un párrafo</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: A) Agrupar columnas</strong>. <code>colgroup</code> sirve para agrupar columnas.</p>
+</div></details>
+<h3>T10 · ¿Qué etiqueta se utiliza para crear hipervínculos?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>link</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>img</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>a</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>map</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: C) <code>a</code></strong>. <code>a</code> permite enlazar a un destino.</p>
+</div></details>
+<h3>T11 · ¿Qué atributo define el destino de un enlace?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>src</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>href</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>alt</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>name</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: B) <code>href</code></strong>. <code>href</code> contiene el destino del enlace.</p>
+</div></details>
+<h3>T12 · ¿Qué debe existir para que <code>href=&quot;#contacto&quot;</code> salte a la sección correcta?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>name=&quot;web&quot;</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>class=&quot;contacto&quot;</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>id=&quot;contacto&quot;</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>src=&quot;contacto&quot;</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: C) <code>id=&quot;contacto&quot;</code></strong>. Los enlaces con <code>#</code> buscan el identificador correspondiente.</p>
+</div></details>
+<h3>T13 · ¿Qué atributo indica el archivo que muestra una imagen?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>src</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>href</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>target</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>start</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: A) <code>src</code></strong>. <code>src</code> contiene la ruta o URL de la imagen.</p>
+</div></details>
+<h3>T14 · ¿Qué atributo aporta una alternativa textual a una imagen?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>id</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>width</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>alt</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>coords</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: C) <code>alt</code></strong>. <code>alt</code> permite ofrecer una alternativa a la información o función de la imagen.</p>
+</div></details>
+<h3>T15 · ¿Cómo se construye una imagen que funciona como enlace?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>a</code> dentro de <code>img</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>img</code> dentro de <code>a</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>ol</code> dentro de <code>img</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>map</code> dentro de <code>head</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: B) <code>img</code> dentro de <code>a</code></strong>. La imagen debe estar contenida dentro del enlace <code>a</code>.</p>
+</div></details>
+<h3>T16 · ¿Qué atributo vincula una imagen con un mapa?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>usemap</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>srcmap</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>href</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>tabindex</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: A) <code>usemap</code></strong>. <code>usemap</code> apunta al nombre de un elemento <code>map</code>.</p>
+</div></details>
+<h3>T17 · ¿Qué elemento define una zona dentro de un mapa de imagen?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>picture</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>section</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>area</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>tr</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: C) <code>area</code></strong>. Cada <code>area</code> define una zona de interacción.</p>
+</div></details>
+<h3>T18 · ¿Qué valor de <code>shape</code> define una zona circular?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>rect</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>circle</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>poly</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>square</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: B) <code>circle</code></strong>. <code>circle</code> indica la forma circular.</p>
+</div></details>
+<h3>T19 · ¿Qué contenedor crea una lista de viñetas?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>ol</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>dl</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>ul</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>li</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: C) <code>ul</code></strong>. <code>ul</code> es una lista sin orden.</p>
+</div></details>
+<h3>T20 · ¿Qué elemento representa cada ítem de <code>ul</code> u <code>ol</code>?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>li</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>dt</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>dd</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>tr</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: A) <code>li</code></strong>. <code>li</code> representa un elemento de lista.</p>
+</div></details>
+<h3>T21 · ¿Qué propiedad CSS permite cambiar las viñetas?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>font-size</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>list-style-type</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>text-align</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>border-style</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: B) <code>list-style-type</code></strong>. <code>list-style-type</code> controla el marcador de la lista.</p>
+</div></details>
+<h3>T22 · ¿Cómo se anida correctamente una sublista?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>ul</code> como hermano de <code>li</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>ul</code> dentro de un <code>li</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>ol</code> dentro de <code>head</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>li</code> dentro de <code>img</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: B) <code>ul</code> dentro de un <code>li</code></strong>. La sublista debe ir dentro del ítem principal.</p>
+</div></details>
+<h3>T23 · ¿Qué contenedor se utiliza para una lista numerada?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>ul</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>map</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>ol</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>table</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: C) <code>ol</code></strong>. <code>ol</code> representa una lista ordenada.</p>
+</div></details>
+<h3>T24 · ¿Qué muestra <code>&lt;ol type=&quot;A&quot; start=&quot;3&quot;&gt;</code> como primer marcador?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> A</p>
+</li>
+<li>
+<p><strong>B)</strong> B</p>
+</li>
+<li>
+<p><strong>C)</strong> C</p>
+</li>
+<li>
+<p><strong>D)</strong> 3</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: C) C</strong>. <code>type=&quot;A&quot;</code> indica letras mayúsculas y <code>start=&quot;3&quot;</code> empieza por C.</p>
+</div></details>
+<hr />
+<h3>Nuevas preguntas del apartado de numeración y tablas</h3>
+<h3>T25 · ¿Qué contenedor HTML crea una lista numerada?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>ul</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>ol</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>li</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>dl</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: B) <code>ol</code></strong>. <code>ol</code> representa una lista ordenada y cada entrada se escribe mediante <code>li</code>.</p>
+</div></details>
+<h3>T26 · ¿Qué valor de <code>type</code> produce letras minúsculas?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>&quot;1&quot;</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>&quot;A&quot;</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>&quot;a&quot;</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>&quot;I&quot;</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: C) <code>&quot;a&quot;</code></strong>. <code>type=&quot;a&quot;</code> representa la secuencia a, b, c...</p>
+</div></details>
+<h3>T27 · ¿Qué valor de <code>type</code> representa números romanos en minúsculas?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>&quot;I&quot;</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>&quot;i&quot;</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>&quot;a&quot;</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>&quot;1&quot;</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: B) <code>&quot;i&quot;</code></strong>. <code>type=&quot;i&quot;</code> muestra i, ii, iii...</p>
+</div></details>
+<h3>T28 · ¿Qué hace <code>start=&quot;5&quot;</code> en <code>ol</code>?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Establece cinco columnas</p>
+</li>
+<li>
+<p><strong>B)</strong> Empieza la lista en el ordinal cinco</p>
+</li>
+<li>
+<p><strong>C)</strong> Invierte el orden</p>
+</li>
+<li>
+<p><strong>D)</strong> Crea cinco listas</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: B) Empieza la lista en el ordinal cinco</strong>. <code>start</code> define el valor inicial del contador.</p>
+</div></details>
+<h3>T29 · ¿Cuál es el propósito de <code>reversed</code>?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Alinear el texto</p>
+</li>
+<li>
+<p><strong>B)</strong> Mostrar viñetas</p>
+</li>
+<li>
+<p><strong>C)</strong> Invertir la dirección de numeración</p>
+</li>
+<li>
+<p><strong>D)</strong> Resaltar encabezados</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: C) Invertir la dirección de numeración</strong>. Es un atributo booleano que hace descender los valores de la lista.</p>
+</div></details>
+<h3>T30 · ¿Con qué numeración empieza <code>&lt;ol type=&quot;I&quot; start=&quot;3&quot;&gt;</code>?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> I</p>
+</li>
+<li>
+<p><strong>B)</strong> III</p>
+</li>
+<li>
+<p><strong>C)</strong> 3.ª letra</p>
+</li>
+<li>
+<p><strong>D)</strong> V</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: B) III</strong>. <code>start=&quot;3&quot;</code> señala el tercer ordinal y <code>type=&quot;I&quot;</code> lo muestra como III.</p>
+</div></details>
+<h3>T31 · ¿Qué etiquetas crean las celdas de cabecera de una tabla?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>td</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>table</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>th</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>tr</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: C) <code>th</code></strong>. <code>th</code> define una celda con función de encabezado.</p>
+</div></details>
+<h3>T32 · ¿Para qué se utiliza el atributo <code>scope</code> en <code>th</code>?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Seleccionar una imagen</p>
+</li>
+<li>
+<p><strong>B)</strong> Asociar cabecera a filas o columnas</p>
+</li>
+<li>
+<p><strong>C)</strong> Dar anchura a la tabla</p>
+</li>
+<li>
+<p><strong>D)</strong> Asignar un enlace</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: B) Asociar cabecera a filas o columnas</strong>. <code>scope</code> indica el conjunto de celdas al que corresponde un encabezado.</p>
+</div></details>
+<h3>T33 · ¿Qué valor de <code>scope</code> identifica un encabezado de columna?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>row</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>rowgroup</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>col</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>auto</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: C) <code>col</code></strong>. <code>scope=&quot;col&quot;</code> corresponde a una columna.</p>
+</div></details>
+<h3>T34 · ¿Qué valor de <code>scope</code> corresponde a un grupo de filas?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>rowgroup</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>colgroup</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>thead</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>abbr</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: A) <code>rowgroup</code></strong>. <code>rowgroup</code> se refiere a un grupo de filas.</p>
+</div></details>
+<h3>T35 · ¿Cuál es el valor predeterminado de <code>scope</code> si no se indica?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>row</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>col</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>auto</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>none</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: C) <code>auto</code></strong>. De acuerdo con los apuntes, el valor predeterminado es <code>auto</code>.</p>
+</div></details>
+<h3>T36 · ¿Qué hace <code>abbr</code> en una cabecera <code>th</code>?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Ordena filas</p>
+</li>
+<li>
+<p><strong>B)</strong> Proporciona una abreviatura de encabezado</p>
+</li>
+<li>
+<p><strong>C)</strong> Borra la cabecera</p>
+</li>
+<li>
+<p><strong>D)</strong> Crea un pie de tabla</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: B) Proporciona una abreviatura de encabezado</strong>. <code>abbr</code> aporta un nombre abreviado o alternativa breve de encabezado.</p>
+</div></details>
+<h3>T37 · ¿Qué etiqueta define una fila de tres celdas?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>tr</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>td</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>th</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>ol</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: A) <code>tr</code></strong>. La fila se define con <code>tr</code>, y dentro se sitúan tres celdas <code>td</code> o <code>th</code>.</p>
+</div></details>
+<h3>T38 · ¿Qué atributo hace que una celda ocupe varias filas?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>scope</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>rowspan</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>start</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>reversed</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: B) <code>rowspan</code></strong>. <code>rowspan</code> amplía una celda a varias filas; se emplea en la adaptación del ejemplo de grupos.</p>
+</div></details>
+<h3>T39 · ¿Cuál de estas combinaciones describe una cabecera de grupo de filas?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>&lt;td scope=&quot;auto&quot;&gt;</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>&lt;th scope=&quot;col&quot;&gt;</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>&lt;th scope=&quot;rowgroup&quot;&gt;</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>&lt;tr abbr=&quot;X&quot;&gt;</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: C) <code>&lt;th scope=&quot;rowgroup&quot;&gt;</code></strong>. <code>th</code> declara el encabezado y <code>rowgroup</code> lo asocia al grupo de filas.</p>
+</div></details>
+<h3>T40 · ¿Qué forma de escribir un comentario HTML es correcta?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>// texto</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>&lt;!-- texto --&gt;</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code># texto</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>/* texto */</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: B) <code>&lt;!-- texto --&gt;</code></strong>. La sintaxis de un comentario HTML es <code>&lt;!-- ... --&gt;</code>.</p>
+</div></details>
+<hr />
+<hr />
+<h3>Ampliación: combinaciones de celdas y preguntas del profesor</h3>
+<h3>T41 · ¿Cuál es la etiqueta para definir una tabla en HTML?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Pregunta señalada por el profesor (según tus indicaciones)</div><p>Memoriza especialmente esta definición.</p>
+</aside>
+<ul>
+<li><strong>A)</strong> <code>&lt;tr&gt;</code></li>
+<li><strong>B)</strong> <code>&lt;table&gt;</code></li>
+<li><strong>C)</strong> <code>&lt;td&gt;</code></li>
+<li><strong>D)</strong> <code>&lt;th&gt;</code></li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: B) <code>&lt;table&gt;</code></strong>. <code>&lt;table&gt;</code> abre y <code>&lt;/table&gt;</code> cierra una tabla HTML.</p>
+</div></details>
+<h3>T42 · ¿Con qué etiqueta se define una fila (<code>row</code>) de una tabla?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Pregunta señalada por el profesor (según tus indicaciones)</div><p>Memoriza especialmente esta definición.</p>
+</aside>
+<ul>
+<li><strong>A)</strong> <code>&lt;td&gt;</code></li>
+<li><strong>B)</strong> <code>&lt;row&gt;</code></li>
+<li><strong>C)</strong> <code>&lt;tr&gt;</code></li>
+<li><strong>D)</strong> <code>&lt;th&gt;</code></li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: C) <code>&lt;tr&gt;</code></strong>. <code>tr</code> significa <em>table row</em>: define una fila que contendrá celdas.</p>
+</div></details>
+<h3>T43 · ¿Cómo se define una celda de datos y una de encabezado?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Pregunta señalada por el profesor (según tus indicaciones)</div><p>Memoriza especialmente esta definición.</p>
+</aside>
+<ul>
+<li><strong>A)</strong> <code>&lt;td&gt;</code> y <code>&lt;th&gt;</code></li>
+<li><strong>B)</strong> <code>&lt;tr&gt;</code> y <code>&lt;table&gt;</code></li>
+<li><strong>C)</strong> <code>&lt;li&gt;</code> y <code>&lt;ol&gt;</code></li>
+<li><strong>D)</strong> <code>&lt;head&gt;</code> y <code>&lt;body&gt;</code></li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: A) <code>&lt;td&gt;</code> y <code>&lt;th&gt;</code></strong>. <code>td</code> es una celda de datos y <code>th</code> es una celda de encabezado; ambas van dentro de <code>tr</code>.</p>
+</div></details>
+<h3>T44 · ¿Qué atributo une una celda a lo largo de varias columnas?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>rowspan</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>scope</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>colspan</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>headers</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: C) <code>colspan</code></strong>. <code>colspan</code> indica la cantidad de columnas que ocupa la celda.</p>
+</div></details>
+<h3>T45 · ¿Qué atributo hace que una celda abarque varias filas?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>rowspan</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>colspan</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>abbr</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>id</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: A) <code>rowspan</code></strong>. <code>rowspan</code> especifica el número de filas que ocupa una misma celda.</p>
+</div></details>
+<h3>T46 · ¿Para qué sirve <code>headers</code> en una celda de tabla?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Cambiar su color</p>
+</li>
+<li>
+<p><strong>B)</strong> Indicar los <code>id</code> de las celdas de cabecera asociadas</p>
+</li>
+<li>
+<p><strong>C)</strong> Numerar filas</p>
+</li>
+<li>
+<p><strong>D)</strong> Combinar columnas</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: B) Indicar los <code>id</code> de las celdas de cabecera asociadas</strong>. Vincula semánticamente la celda a las cabeceras <code>th</code> identificadas mediante <code>id</code>.</p>
+</div></details>
+<h3>T47 · ¿Qué efecto tiene por sí solo <code>scope=&quot;rowgroup&quot;</code>?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Une dos filas</p>
+</li>
+<li>
+<p><strong>B)</strong> Pinta el grupo de fondo gris</p>
+</li>
+<li>
+<p><strong>C)</strong> Asocia semánticamente el encabezado al grupo de filas</p>
+</li>
+<li>
+<p><strong>D)</strong> Cambia el contenido de las celdas</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: C) Asocia semánticamente el encabezado al grupo de filas</strong>. <code>scope</code> expresa relaciones de encabezado, no cambia la apariencia ni une celdas.</p>
+</div></details>
+<h3>T48 · ¿Qué código crea una celda de encabezado que ocupa tres columnas?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>&lt;td rowspan=&quot;3&quot;&gt;</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>&lt;th colspan=&quot;3&quot;&gt;</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>&lt;tr colspan=&quot;3&quot;&gt;</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>&lt;table scope=&quot;col&quot;&gt;</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Respuesta correcta: B) <code>&lt;th colspan=&quot;3&quot;&gt;</code></strong>. <code>th</code> indica encabezado y <code>colspan=&quot;3&quot;</code> lo extiende a tres columnas.</p>
+</div></details>
+<h2>12. Verdadero o falso</h2>
+<h3>VF01 · La etiqueta <code>head</code> y la etiqueta <code>header</code> tienen exactamente la misma función.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> <code>head</code> contiene metadatos; <code>header</code> es un encabezado del contenido.</p>
+</div></details>
+<h3>VF02 · Un documento HTML puede contener una tabla con varias filas <code>tr</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Cada elemento <code>tr</code> representa una fila.</p>
+</div></details>
+<h3>VF03 · <code>td</code> y <code>th</code> son intercambiables semánticamente.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> <code>th</code> representa un encabezado y <code>td</code> una celda de datos.</p>
+</div></details>
+<h3>VF04 · <code>href=&quot;#inicio&quot;</code> puede enlazar con un elemento <code>id=&quot;inicio&quot;</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Es un enlace interno por identificador.</p>
+</div></details>
+<h3>VF05 · La etiqueta <code>img</code> necesita una etiqueta <code>&lt;/img&gt;</code> para cerrarse.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> <code>img</code> es un elemento vacío.</p>
+</div></details>
+<h3>VF06 · Una imagen puede actuar como enlace si se coloca dentro de <code>a</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> El <code>href</code> del <code>a</code> determina el destino.</p>
+</div></details>
+<h3>VF07 · En un mapa de imagen, <code>shape=&quot;rect&quot;</code> sirve para crear un círculo.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> <code>rect</code> indica rectángulo y <code>circle</code> indica círculo.</p>
+</div></details>
+<h3>VF08 · Una lista <code>ul</code> normalmente utiliza viñetas.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Es la presentación habitual de una lista desordenada.</p>
+</div></details>
+<h3>VF09 · Una sublista debe colocarse dentro de un elemento <code>li</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Así se mantiene una estructura válida de lista.</p>
+</div></details>
+<h3>VF10 · El atributo <code>start</code> permite cambiar el valor inicial de una lista <code>ol</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Por ejemplo, <code>start=&quot;4&quot;</code> empieza en el cuarto marcador.</p>
+</div></details>
+<hr />
+<h3>Nuevas preguntas: listas ordenadas y tablas</h3>
+<h3>VF11 · El atributo <code>reversed</code> de <code>ol</code> puede escribirse sin asignarle un valor.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero</strong>. <code>reversed</code> es booleano.</p>
+</div></details>
+<h3>VF12 · <code>&lt;ol type=&quot;A&quot; start=&quot;3&quot;&gt;</code> comienza con el marcador C.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero</strong>. <code>start=3</code> es el tercer ordinal, mostrado con letras mayúsculas.</p>
+</div></details>
+<h3>VF13 · <code>scope=&quot;rowgroup&quot;</code> designa únicamente las celdas que quedan en una sola fila.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso</strong>. Se refiere a un <strong>grupo de filas</strong>; la descripción simplificada de una captura no debe confundirse con el uso semántico.</p>
+</div></details>
+<h3>VF14 · <code>abbr</code> permite añadir una abreviatura a una celda de encabezado.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero</strong>. Es un atributo aplicable a <code>th</code>.</p>
+</div></details>
+<h3>VF15 · <code>td</code> es una celda normal de datos y <code>tr</code> es una fila.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero</strong>. Los elementos tienen funciones diferentes.</p>
+</div></details>
+<h3>VF16 · <code>scope=&quot;auto&quot;</code> es un valor admitido de <code>scope</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero</strong>. Los apuntes incluyen <code>auto</code> como valor predeterminado.</p>
+</div></details>
+<h3>VF17 · <code>reversed</code> convierte automáticamente una lista <code>ol</code> en lista <code>ul</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso</strong>. Sigue siendo una lista ordenada; solo invierte la dirección de los marcadores.</p>
+</div></details>
+<hr />
+<hr />
+<h3>Ampliación: celdas y semántica</h3>
+<h3>VF18 · <code>colspan=&quot;2&quot;</code> hace que una celda abarque dos columnas.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> <code>colspan</code> afecta al número de columnas ocupadas por esa celda.</p>
+</div></details>
+<h3>VF19 · <code>scope=&quot;rowgroup&quot;</code> combina visualmente todas las filas de una categoría.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> <code>scope</code> añade una relación semántica; para que una celda abarque varias filas se utiliza <code>rowspan</code>.</p>
+</div></details>
+<h3>VF20 · <code>headers</code> puede hacer referencia al identificador <code>id</code> de una celda de encabezado <code>th</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Por ejemplo, <code>&lt;td headers=&quot;h-nota&quot;&gt;9&lt;/td&gt;</code> puede vincularse con <code>&lt;th id=&quot;h-nota&quot;&gt;Nota&lt;/th&gt;</code>.</p>
+</div></details>
+<h3>VF21 · Una fila <code>tr</code> puede contener celdas de datos <code>td</code> y celdas de cabecera <code>th</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Ambas son celdas que se colocan dentro de una fila definida con <code>tr</code>.</p>
+</div></details>
+<h2>13. Preguntas de desarrollo</h2>
+<h3>D01 · Explica las diferencias entre <code>html</code>, <code>head</code> y <code>body</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><code>html</code> es la raíz; <code>head</code> alberga metadatos y recursos; <code>body</code> contiene el contenido de la página.</p>
+</div></details>
+<h3>D02 · Describe para qué sirven <code>table</code>, <code>tr</code>, <code>th</code> y <code>td</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><code>table</code> delimita la tabla, <code>tr</code> crea una fila, <code>th</code> una celda de encabezado y <code>td</code> una celda de datos.</p>
+</div></details>
+<h3>D03 · Diferencia <code>thead</code>, <code>tbody</code>, <code>tfoot</code> y <code>colgroup</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p>Los tres primeros agrupan filas de cabecera, cuerpo y pie; <code>colgroup</code> agrupa columnas.</p>
+</div></details>
+<h3>D04 · Explica cómo funciona un enlace interno con <code>href</code> e <code>id</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p>Se escribe un enlace <code>href=&quot;#destino&quot;</code> y un elemento de destino con <code>id=&quot;destino&quot;</code>.</p>
+</div></details>
+<h3>D05 · Diferencia <code>src</code> y <code>alt</code> en una imagen HTML.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><code>src</code> localiza el recurso gráfico y <code>alt</code> ofrece un texto alternativo acorde con su función.</p>
+</div></details>
+<h3>D06 · Explica la relación entre <code>img</code>, <code>map</code>, <code>area</code>, <code>usemap</code> y <code>name</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><code>img</code> tiene <code>usemap=&quot;#nombre&quot;</code>, <code>map</code> lleva <code>name=&quot;nombre&quot;</code> y sus hijos <code>area</code> establecen zonas con enlaces.</p>
+</div></details>
+<h3>D07 · Compara <code>ul</code>, <code>ol</code> y <code>dl</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><code>ul</code> presenta listas desordenadas; <code>ol</code> listas ordenadas; <code>dl</code> términos <code>dt</code> con descripciones <code>dd</code>.</p>
+</div></details>
+<h3>D08 · ¿Cómo se construye una lista anidada y cómo cambia su viñeta?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p>Se coloca una sublista <code>ul</code> dentro de un <code>li</code>; la apariencia se controla con CSS <code>list-style-type</code>.</p>
+</div></details>
+<hr />
+<h3>Nuevas preguntas de desarrollo</h3>
+<h3>D09 · Explica las diferencias entre <code>type</code>, <code>start</code> y <code>reversed</code> en <code>ol</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><code>type</code> elige la representación del marcador (decimal, letras o romanos); <code>start</code> indica el ordinal inicial; <code>reversed</code> hace que la numeración sea descendente.</p>
+</div></details>
+<h3>D10 · Enumera los cinco valores de <code>type</code> de <code>ol</code> e indica su representación.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><code>1</code>: decimal; <code>A</code>: letras mayúsculas; <code>a</code>: letras minúsculas; <code>I</code>: romanos mayúsculos; <code>i</code>: romanos minúsculos.</p>
+</div></details>
+<h3>D11 · ¿Para qué sirve <code>scope</code>? Escribe todos sus posibles valores.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p>Asocia un encabezado <code>th</code> con sus celdas: <code>row</code>, <code>col</code>, <code>rowgroup</code>, <code>colgroup</code> y <code>auto</code>.</p>
+</div></details>
+<h3>D12 · Compara <code>scope=&quot;row&quot;</code> con <code>scope=&quot;rowgroup&quot;</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><code>row</code> relaciona el encabezado con una fila; <code>rowgroup</code> con un <strong>grupo de filas</strong>.</p>
+</div></details>
+<h3>D13 · ¿Qué diferencia hay entre <code>scope</code> y <code>abbr</code> en <code>th</code>?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><code>scope</code> expresa a qué celdas corresponde el encabezado; <code>abbr</code> suministra una abreviatura o alternativa breve del texto de encabezado.</p>
+</div></details>
+<hr />
+<hr />
+<h3>Ampliación: preguntas de tablas</h3>
+<h3>D14 · Explica las diferencias entre <code>colspan</code> y <code>rowspan</code> e incluye un ejemplo.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><code>colspan</code> extiende una celda a <strong>varias columnas</strong>, mientras que <code>rowspan</code> la extiende a <strong>varias filas</strong>. Ejemplos: <code>&lt;th colspan=&quot;3&quot;&gt;Horario&lt;/th&gt;</code> y <code>&lt;td rowspan=&quot;2&quot;&gt;Lunes&lt;/td&gt;</code>.</p>
+</div></details>
+<h3>D15 · ¿Qué diferencia hay entre <code>scope=&quot;rowgroup&quot;</code> y <code>rowspan=&quot;2&quot;</code>?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><code>scope=&quot;rowgroup&quot;</code> expresa que un encabezado <code>th</code> identifica un <strong>grupo de filas</strong>. <code>rowspan=&quot;2&quot;</code> hace que una celda se <strong>extienda visual y estructuralmente dos filas</strong>. No son equivalentes.</p>
+</div></details>
+<h3>D16 · ¿Cómo se vincula una celda de datos con un encabezado mediante <code>headers</code>?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p>Se asigna <code>id</code> a la celda de cabecera (<code>&lt;th id=&quot;cabecera&quot;&gt;Nombre&lt;/th&gt;</code>) y en la celda de datos se indica <code>headers=&quot;cabecera&quot;</code> (<code>&lt;td headers=&quot;cabecera&quot;&gt;Ana&lt;/td&gt;</code>).</p>
+</div></details>
+<h2>14. Ejercicios prácticos propuestos</h2>
+<h3>P01 · Crea el esqueleto mínimo de una página HTML5 en español.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;title&gt;Ejercicio&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;&lt;h1&gt;Mi página&lt;/h1&gt;&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</div></details>
+<h3>P02 · Crea una tabla con las cabeceras «Tema» y «Estado» y una fila de datos.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><pre><code class="language-html">&lt;table&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Tema&lt;/th&gt;&lt;th&gt;Estado&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;HTML&lt;/td&gt;&lt;td&gt;Estudiado&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;
+</code></pre>
+</div></details>
+<h3>P03 · Crea un enlace que salte a una sección de la misma página.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><pre><code class="language-html">&lt;a href=&quot;#resumen&quot;&gt;Ver resumen&lt;/a&gt;
+&lt;section id=&quot;resumen&quot;&gt;&lt;h2&gt;Resumen&lt;/h2&gt;&lt;/section&gt;
+</code></pre>
+</div></details>
+<h3>P04 · Muestra una imagen <code>logo.png</code> con un texto alternativo adecuado.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><pre><code class="language-html">&lt;img src=&quot;logo.png&quot; alt=&quot;Logotipo de la empresa&quot;&gt;
+</code></pre>
+</div></details>
+<h3>P05 · Convierte la imagen <code>logo.png</code> en un enlace a <code>https://ejemplo.com</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><pre><code class="language-html">&lt;a href=&quot;https://ejemplo.com&quot;&gt;
+  &lt;img src=&quot;logo.png&quot; alt=&quot;Ir al sitio de ejemplo&quot;&gt;
+&lt;/a&gt;
+</code></pre>
+</div></details>
+<h3>P06 · Declara un mapa de imagen con una zona rectangular que abra <code>detalle.html</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><pre><code class="language-html">&lt;img src=&quot;plano.png&quot; alt=&quot;Plano interactivo&quot; usemap=&quot;#plano&quot;&gt;
+&lt;map name=&quot;plano&quot;&gt;
+  &lt;area shape=&quot;rect&quot; coords=&quot;10,10,100,80&quot;
+        href=&quot;detalle.html&quot; alt=&quot;Abrir detalle&quot;&gt;
+&lt;/map&gt;
+</code></pre>
+</div></details>
+<h3>P07 · Escribe una lista desordenada con una sublista y marcadores cuadrados.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><pre><code class="language-html">&lt;ul style=&quot;list-style-type: square;&quot;&gt;
+  &lt;li&gt;Lenguajes
+    &lt;ul&gt;&lt;li&gt;HTML&lt;/li&gt;&lt;li&gt;XML&lt;/li&gt;&lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Programación&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+</div></details>
+<h3>P08 · Crea una lista ordenada en números romanos mayúsculos que empiece por IV.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><pre><code class="language-html">&lt;ol type=&quot;I&quot; start=&quot;4&quot;&gt;
+  &lt;li&gt;Cuarto&lt;/li&gt;
+  &lt;li&gt;Quinto&lt;/li&gt;
+&lt;/ol&gt;
+</code></pre>
+</div></details>
+<hr />
+<h3>Nuevas prácticas: atributos de <code>ol</code> y cabeceras de tabla</h3>
+<h3>P09 · Crea una lista romana mayúscula que empiece por III y contenga tres capítulos.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><pre><code class="language-html">&lt;ol type=&quot;I&quot; start=&quot;3&quot;&gt;
+    &lt;li&gt;Capítulo tres&lt;/li&gt;
+    &lt;li&gt;Capítulo cuatro&lt;/li&gt;
+    &lt;li&gt;Capítulo cinco&lt;/li&gt;
+&lt;/ol&gt;
+</code></pre>
+</div></details>
+<h3>P10 · Escribe una lista descendente desde 5 hasta 3 usando <code>reversed</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><pre><code class="language-html">&lt;ol start=&quot;5&quot; reversed&gt;
+    &lt;li&gt;Cinco&lt;/li&gt;
+    &lt;li&gt;Cuatro&lt;/li&gt;
+    &lt;li&gt;Tres&lt;/li&gt;
+&lt;/ol&gt;
+</code></pre>
+</div></details>
+<h3>P11 · Construye una tabla de tres columnas, cabecera y dos filas de datos.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><pre><code class="language-html">&lt;table&gt;
+    &lt;tr&gt;&lt;th&gt;Producto&lt;/th&gt;&lt;th&gt;Precio&lt;/th&gt;&lt;th&gt;Stock&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Teclado&lt;/td&gt;&lt;td&gt;20 €&lt;/td&gt;&lt;td&gt;5&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Ratón&lt;/td&gt;&lt;td&gt;15 €&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+</code></pre>
+</div></details>
+<h3>P12 · Añade <code>scope</code> y <code>abbr</code> a las cabeceras de una tabla de asignaturas.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><pre><code class="language-html">&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th scope=&quot;col&quot; abbr=&quot;Asig.&quot;&gt;Asignatura&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; abbr=&quot;Nota&quot;&gt;Calificación&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;HTML&lt;/th&gt;&lt;td&gt;9&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;CSS&lt;/th&gt;&lt;td&gt;8&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+</code></pre>
+</div></details>
+<hr />
+<hr />
+<h3>Ampliación: ejercicios de tablas</h3>
+<h3>P13 · Escribe una tabla con dos cabeceras y una fila con dos celdas de datos.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><pre><code class="language-html">&lt;table&gt;
+    &lt;tr&gt;&lt;th&gt;Nombre&lt;/th&gt;&lt;th&gt;Nota&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Ana&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+</code></pre>
+</div></details>
+<h3>P14 · Crea una tabla en la que «Horario» ocupe tres columnas y «Lunes» ocupe dos filas.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><pre><code class="language-html">&lt;table&gt;
+    &lt;tr&gt;&lt;th colspan=&quot;3&quot;&gt;Horario&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th&gt;Día&lt;/th&gt;&lt;th&gt;Materia&lt;/th&gt;&lt;th&gt;Aula&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td rowspan=&quot;2&quot;&gt;Lunes&lt;/td&gt;&lt;td&gt;HTML&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;CSS&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+</code></pre>
+</div></details>
+<h3>P15 · Asocia una celda de datos a su cabecera usando <code>headers</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><pre><code class="language-html">&lt;table&gt;
+    &lt;tr&gt;&lt;th id=&quot;h-nota&quot;&gt;Nota&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td headers=&quot;h-nota&quot;&gt;9&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+</code></pre>
+</div></details>
+<h2>15. Seguimiento del estudio</h2>
+<table>
+<thead>
+<tr>
+<th>Tipo de actividad</th>
+<th style="text-align:right">Total</th>
+<th style="text-align:right">Aciertos</th>
+<th style="text-align:right">Pendientes de repaso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tipo test</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>Verdadero o falso</td>
+<td style="text-align:right">21</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>Desarrollo</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>Práctica</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align:right"><strong>100</strong></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+</tbody>
+</table>
+<h3>Lista de control</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Diferencio los elementos básicos <code>html</code>, <code>head</code> y <code>body</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Conozco las ocho etiquetas de tablas del temario.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Puedo crear enlaces normales e internos con <code>a</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Comprendo <code>img</code>, <code>src</code> y <code>alt</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Sé convertir una imagen en un enlace.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Comprendo mapas de imagen y coordenadas <code>rect</code>, <code>circle</code>, <code>poly</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Sé crear listas <code>ul</code> y listas <code>ol</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Sé crear sublistas correctas.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distingo <code>list-style-type</code>, <code>type</code>, <code>start</code> y <code>reversed</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Puedo explicar <code>scope</code>, <code>abbr</code>, <code>row</code>, <code>col</code>, <code>rowgroup</code>, <code>colgroup</code> y <code>auto</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distingo <code>colspan</code> (columnas), <code>rowspan</code> (filas) y <code>headers</code> (asociación con encabezados).</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> He memorizado las dos preguntas anunciadas por el profesor: <code>table</code> y las filas/celdas (<code>tr</code>, <code>td</code>, <code>th</code>).</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Sé crear una tabla con cabeceras y dos filas de datos.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Puedo ejecutar el ejercicio integrador en WebStorm.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Observación sobre las fuentes</div><p>La tabla de <strong>estructura básica</strong> y la de <strong>tablas</strong> proceden de las capturas del material de clase. Los ejemplos explicativos sobre enlaces, imágenes, mapas y listas proceden de capturas complementarias de consulta. La ampliación incorpora capturas sobre <strong>listas ordenadas y cabeceras de tablas</strong> y, finalmente, sobre <strong><code>colspan</code>, <code>rowspan</code> y <code>headers</code></strong>. Además se distinguen las <strong>dos preguntas anunciadas para el examen según las indicaciones del estudiante</strong>. Los ejemplos adaptados están identificados como tales. Se han unificado para estudiar, pero se conserva esa diferencia de procedencia.</p>
+</aside>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

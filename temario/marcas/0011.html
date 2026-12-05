@@ -1,0 +1,2791 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unidad 02 - Tema 03 - Identificacion de etiquetas y atributos de HTML5 | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Unidad 02 - Tema 03 - Identificacion de etiquetas y atributos de HTML5</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/marcas/02%20-%20HTML5/Unidad%2002%20-%20Tema%2003%20-%20Identificacion%20de%20etiquetas%20y%20atributos%20de%20HTML5.md">Archivo Markdown original exportado</a></p>
+<hr />
+<p>tags:</p>
+<ul>
+<li>examen</li>
+<li>unidad-02</li>
+<li>tema-03</li>
+<li>html5</li>
+<li>atributos</li>
+<li>material-profesor
+estado: pendiente
+fuente: Capturas del material de clase aportadas el 23-11-2026 (etiquetas, atributos, eventos, foco, elementos, B.2/B.3, ejemplos 2 y 3)
+tipo: apuntes-y-preguntas</li>
+</ul>
+<hr />
+<h1>Unidad 02 · Tema 03 — Identificación de etiquetas y atributos de HTML5</h1>
+<aside class="study-callout"><div class="study-callout-title">Fuente y alcance</div><p>Nota elaborada <strong>a partir de las capturas aportadas</strong> del apartado <strong>3. Identificación de etiquetas y atributos de HTML5</strong>, incluidos los apartados A.1, A.2, A.3 (eventos y foco), B.1 (estructura), B.2 (formato del texto) y B.3 (listas), además de los ejemplos de formato y listas y del ejemplo complementario de JavaScript. Las preguntas son <strong>posibles preguntas de examen para practicar</strong>, no preguntas oficiales confirmadas. Las tablas de eventos proceden de las nuevas capturas del material <code>UD2_Atributos_eventos_HTML.pdf</code>.</p>
+</aside>
+<p><strong>Navegación:</strong> [[Inicio]] · [[Unidad 02 - Tema 01 - Introduccion, estandares web y versiones]] · [[Unidad 02 - Tema 02 - Estructura de un documento HTML5]]</p>
+<h2>Índice</h2>
+<ul>
+<li>[[#1. Etiquetas y atributos de HTML5|1. Etiquetas y atributos]]</li>
+<li>[[#2. Anatomía de un elemento HTML|2. Anatomía de un elemento]]</li>
+<li>[[#3. Sintaxis de los atributos|3. Sintaxis]]</li>
+<li>[[#4. Clasificación de los atributos según su funcionalidad|4. Clasificación]]</li>
+<li>[[#5. A.1 Atributos básicos|5. Atributos básicos]]</li>
+<li>[[#6. A.2 Atributos de internacionalización (i18n)|6. Internacionalización]]</li>
+<li>[[#7. A.3 Atributos de eventos y de foco|7. Eventos y foco]]</li>
+<li>[[#8. B. Elementos HTML5|8. Elementos HTML5]]
+<ul>
+<li>[[#8.3. B.2 Elementos que dan formato al texto|B.2 Formato de texto]]</li>
+<li>[[#8.4. B.3 Elementos de listas|B.3 Listas]]</li>
+</ul>
+</li>
+<li>[[#9. Ejemplo complementario de código: onclick|9. Ejemplo con JavaScript]]</li>
+<li>[[#10. Esquema de memorización|10. Repaso rápido]]</li>
+<li>[[#11. Preguntas tipo test|11. Test]]</li>
+<li>[[#12. Verdadero o falso|12. Verdadero o falso]]</li>
+<li>[[#13. Preguntas de desarrollo|13. Desarrollo]]</li>
+<li>[[#14. Ejercicios prácticos|14. Prácticas]]</li>
+<li>[[#15. Seguimiento|15. Seguimiento]]</li>
+</ul>
+<hr />
+<h2>1. Etiquetas y atributos de HTML5</h2>
+<p>El apartado explica cómo se representa el <strong>contenido real</strong> de un documento HTML5. Sus componentes básicos son <strong>etiquetas</strong> y <strong>atributos</strong>.</p>
+<ul>
+<li>Las <strong>etiquetas</strong> indican qué elemento del documento se está creando: un texto, una imagen, una tabla, un enlace, etc. Permiten <strong>organizar</strong> el contenido.</li>
+<li>Los <strong>atributos</strong> proporcionan información <strong>adicional</strong> para precisar o complementar un elemento HTML. Se colocan en la <strong>etiqueta de apertura</strong>.</li>
+<li>Habitualmente se representan etiquetas de <strong>apertura</strong> (<code>&lt;a&gt;</code>) y de <strong>cierre</strong> (<code>&lt;/a&gt;</code>), aunque existen elementos que no necesitan etiqueta de cierre.</li>
+<li>Según los apuntes, las <strong>etiquetas y atributos HTML están predefinidos por el lenguaje</strong>, mientras que con <strong>XML</strong> se pueden definir etiquetas propias para representar información.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Pregunta típica</div><p><strong>¿Qué diferencia existe entre etiqueta y atributo?</strong> La <strong>etiqueta</strong> define el elemento; el <strong>atributo</strong> añade información sobre él (por ejemplo, la dirección de destino de un enlace).</p>
+</aside>
+<h2>2. Anatomía de un elemento HTML</h2>
+<p>El esquema del profesor muestra un enlace como ejemplo:</p>
+<pre><code class="language-html">&lt;a href=&quot;http://www.google.com/&quot;&gt;Ir a Google&lt;/a&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Fragmento</th>
+<th>Cómo se llama</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;a href=&quot;http://www.google.com/&quot;&gt;</code></td>
+<td><strong>Etiqueta de apertura</strong></td>
+<td>Inicia el enlace e incorpora el atributo.</td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td><strong>Nombre de la etiqueta</strong></td>
+<td>Define un enlace HTML.</td>
+</tr>
+<tr>
+<td><code>href</code></td>
+<td><strong>Atributo</strong></td>
+<td>Especifica el destino del enlace.</td>
+</tr>
+<tr>
+<td><code>http://www.google.com/</code></td>
+<td><strong>Valor del atributo</strong></td>
+<td>Dirección URL del destino.</td>
+</tr>
+<tr>
+<td><code>Ir a Google</code></td>
+<td><strong>Contenido</strong></td>
+<td>Texto visible del enlace.</td>
+</tr>
+<tr>
+<td><code>&lt;/a&gt;</code></td>
+<td><strong>Etiqueta de cierre</strong></td>
+<td>Finaliza el enlace.</td>
+</tr>
+<tr>
+<td>Todo el conjunto</td>
+<td><strong>Elemento</strong></td>
+<td>Estructura completa: apertura, contenido y cierre.</td>
+</tr>
+</tbody>
+</table>
+<p>Un enlace también puede apuntar a un archivo o a una dirección de correo, no solo a una página web.</p>
+<h2>3. Sintaxis de los atributos</h2>
+<p>Según el material, los atributos suelen escribirse como pares <strong>nombre=valor</strong>, dentro de la etiqueta de apertura y después del nombre del elemento. Sus valores pueden aparecer entre <strong>comillas dobles</strong> o <strong>simples</strong>.</p>
+<pre><code class="language-html">&lt;etiqueta atributo1=&quot;valor1&quot; atributo2=&quot;valor2&quot;&gt;contenido&lt;/etiqueta&gt;
+</code></pre>
+<p>Ejemplo de los apuntes, expresado con un enlace a un destino externo:</p>
+<pre><code class="language-html">&lt;a href=&quot;http://www.lmsgi.com&quot; target=&quot;_blank&quot;&gt;Ejemplo de enlace&lt;/a&gt;
+</code></pre>
+<ul>
+<li><code>&lt;a&gt;</code> y <code>&lt;/a&gt;</code>: apertura y cierre del enlace.</li>
+<li><code>href</code>: atributo con la URL de destino.</li>
+<li><code>target</code>: atributo que establece dónde se abrirá el enlace.</li>
+<li><code>_blank</code>: valor de <code>target</code> que solicita abrir el enlace en una nueva pestaña o ventana.</li>
+<li><code>Ejemplo de enlace</code>: contenido visible del elemento.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Según los apuntes</div><p>El material indica que, cuando el valor de un atributo no es válido, el navegador lo ignora. <strong>En la práctica el comportamiento depende del atributo y del navegador</strong>; para el examen memoriza la formulación del material de clase.</p>
+</aside>
+<h2>4. Clasificación de los atributos según su funcionalidad</h2>
+<p>El profesor clasifica los atributos comunes en <strong>cuatro grupos</strong>:</p>
+<ol>
+<li><strong>Atributos básicos</strong>.</li>
+<li><strong>Atributos de internacionalización</strong>.</li>
+<li><strong>Atributos de eventos</strong>.</li>
+<li><strong>Atributos de foco</strong>.</li>
+</ol>
+<p>Cada elemento HTML5 puede tener atributos propios, pero también existen atributos comunes utilizables en diferentes etiquetas.</p>
+<h2>5. A.1 Atributos básicos</h2>
+<p>En los apuntes aparecen estos <strong>cuatro atributos básicos</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Descripción en el material</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title=&quot;texto&quot;</code></td>
+<td>Establece un título o información asociada al elemento; el navegador puede mostrarla al pasar el cursor.</td>
+<td><code>&lt;p title=&quot;Ayuda&quot;&gt;Texto&lt;/p&gt;</code></td>
+</tr>
+<tr>
+<td><code>id=&quot;texto&quot;</code></td>
+<td>Asigna un <strong>identificador único</strong> al elemento.</td>
+<td><code>&lt;section id=&quot;inicio&quot;&gt;...&lt;/section&gt;</code></td>
+</tr>
+<tr>
+<td><code>style=&quot;texto&quot;</code></td>
+<td>Aplica un <strong>estilo CSS en línea</strong> al elemento.</td>
+<td><code>&lt;p style=&quot;color: blue;&quot;&gt;Hola&lt;/p&gt;</code></td>
+</tr>
+<tr>
+<td><code>class=&quot;texto&quot;</code></td>
+<td>Asigna una <strong>clase CSS</strong> que permite aplicar estilos.</td>
+<td><code>&lt;p class=&quot;destacado&quot;&gt;Hola&lt;/p&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Ejemplo que reúne los cuatro</h3>
+<pre><code class="language-html">&lt;p id=&quot;mensaje&quot; class=&quot;destacado&quot; title=&quot;Mensaje de bienvenida&quot; style=&quot;color: blue;&quot;&gt;
+  Bienvenido a mi página
+&lt;/p&gt;
+</code></pre>
+<ul>
+<li><strong><code>id</code></strong> identifica un elemento concreto; cada valor de <code>id</code> debe ser único dentro de la página.</li>
+<li><strong><code>class</code></strong> permite agrupar elementos para aplicarles los mismos estilos CSS.</li>
+<li><strong><code>style</code></strong> contiene declaraciones CSS en la propia etiqueta HTML.</li>
+<li><strong><code>title</code></strong> aporta información complementaria del elemento, que puede presentarse como ayuda emergente.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Distinción clave</div><p><code>id</code> = identificador <strong>único</strong>; <code>class</code> = clase <strong>reutilizable</strong>; <code>style</code> = CSS <strong>directo</strong>; <code>title</code> = texto <strong>informativo</strong> del elemento. No confundas el <strong>atributo</strong> <code>title</code> con el <strong>elemento</strong> <code>&lt;title&gt;</code> de la cabecera.</p>
+</aside>
+<h2>6. A.2 Atributos de internacionalización (i18n)</h2>
+<p>Los atributos de internacionalización se usan cuando un contenido aparece en <strong>varios idiomas</strong> o se desea indicar el idioma empleado.</p>
+<p>El atributo mostrado en la tabla del profesor es:</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Función</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lang=&quot;codigo&quot;</code></td>
+<td>Indica el <strong>idioma del elemento</strong>.</td>
+<td><code>lang=&quot;es&quot;</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-html">&lt;html lang=&quot;es&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Ejemplo en español&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;p&gt;Este texto está en español.&lt;/p&gt;
+    &lt;p lang=&quot;en&quot;&gt;This text is in English.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Los apuntes mencionan <strong>RFC 1766</strong> y enlazan a la <strong>IETF</strong> como referencia sobre códigos para Internet. Para el examen es importante recordar que <code>lang</code> <strong>indica el idioma del contenido</strong>.</p>
+<h2>7. A.3 Atributos de eventos y de foco</h2>
+<p>En los apuntes se relacionan los <strong>atributos de eventos</strong> con acciones dinámicas ejecutadas mediante <strong>JavaScript</strong>. Suelen comenzar por <code>on</code>, por ejemplo, <code>onclick</code> y <code>onload</code>. El profesor los agrupa según los elementos o contextos en los que pueden utilizarse.</p>
+<h3>7.1. Eventos del ratón: utilizables por todos los elementos según los apuntes</h3>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Descripción de los apuntes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>onclick</code></td>
+<td>Ejecuta la acción cuando se hace <strong>clic</strong> sobre el elemento.</td>
+</tr>
+<tr>
+<td><code>ondblclick</code></td>
+<td>Ejecuta la acción cuando se hace <strong>doble clic</strong>.</td>
+</tr>
+<tr>
+<td><code>onmousedown</code></td>
+<td>Ejecuta la acción cuando se detecta que el <strong>botón del ratón está pulsado</strong>.</td>
+</tr>
+<tr>
+<td><code>onmouseup</code></td>
+<td>Ejecuta la acción cuando se detecta que se ha <strong>soltado</strong> el botón del ratón.</td>
+</tr>
+<tr>
+<td><code>onmousemove</code></td>
+<td>Ejecuta la acción cuando el ratón <strong>se mueve sobre</strong> el elemento.</td>
+</tr>
+<tr>
+<td><code>onmouseout</code></td>
+<td>Ejecuta la acción cuando el ratón <strong>abandona</strong> el elemento.</td>
+</tr>
+<tr>
+<td><code>onmouseover</code></td>
+<td>Ejecuta la acción cuando el ratón <strong>se sitúa sobre</strong> el elemento.</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Memorización</div><p><code>down</code> = pulsar; <code>up</code> = soltar; <code>move</code> = mover; <code>over</code> = situarse encima; <code>out</code> = salir; <code>dblclick</code> = doble clic.</p>
+</aside>
+<h3>7.2. Eventos del documento: utilizados en <code>&lt;body&gt;</code> según el material</h3>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Cuándo se ejecuta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>onload</code></td>
+<td>Cuando se <strong>carga</strong> el documento.</td>
+</tr>
+<tr>
+<td><code>onunload</code></td>
+<td>Cuando se <strong>abandona</strong> el documento.</td>
+</tr>
+<tr>
+<td><code>onresize</code></td>
+<td>Cuando se <strong>modifica el tamaño</strong> de la ventana del navegador.</td>
+</tr>
+</tbody>
+</table>
+<h3>7.3. Eventos de teclado: formularios y <code>&lt;body&gt;</code> según el material</h3>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Cuándo se ejecuta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>onkeydown</code></td>
+<td>Al detectar que una tecla está <strong>pulsada</strong>.</td>
+</tr>
+<tr>
+<td><code>onkeyup</code></td>
+<td>Al detectar que una tecla se ha <strong>soltado</strong>.</td>
+</tr>
+<tr>
+<td><code>onkeypress</code></td>
+<td>Cuando se <strong>pulsa una tecla</strong> (denominación de los apuntes).</td>
+</tr>
+</tbody>
+</table>
+<h3>7.4. Eventos asociados a controles y formularios</h3>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Acción</th>
+<th>Elementos indicados en la tabla del profesor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>onblur</code></td>
+<td>Al <strong>perder el foco</strong>.</td>
+<td><code>button</code>, <code>input</code>, <code>label</code>, <code>select</code>, <code>textarea</code>, <code>body</code></td>
+</tr>
+<tr>
+<td><code>onfocus</code></td>
+<td>Al <strong>obtener el foco</strong>.</td>
+<td><code>button</code>, <code>input</code>, <code>label</code>, <code>select</code>, <code>textarea</code>, <code>body</code></td>
+</tr>
+<tr>
+<td><code>onchange</code></td>
+<td>Cuando <strong>se modifica el valor</strong> de un control.</td>
+<td><code>input</code>, <code>select</code>, <code>textarea</code></td>
+</tr>
+<tr>
+<td><code>onreset</code></td>
+<td>Cuando se <strong>restablecen los valores por defecto</strong> del formulario.</td>
+<td><code>form</code></td>
+</tr>
+<tr>
+<td><code>onselect</code></td>
+<td>Cuando el usuario <strong>selecciona texto</strong> en un campo.</td>
+<td><code>input</code>, <code>textarea</code></td>
+</tr>
+<tr>
+<td><code>onsubmit</code></td>
+<td>Cuando el formulario <strong>se envía</strong>.</td>
+<td><code>form</code></td>
+</tr>
+</tbody>
+</table>
+<h3>7.5. Atributos de foco</h3>
+<p>Se llama <strong>foco</strong> (<em>focus</em>) al estado en el que un control o elemento del documento ha sido seleccionado. Cuando ese elemento deja de estar seleccionado, <strong>pierde el foco</strong> y puede recibirlo otro elemento.</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Función indicada en los apuntes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>accesskey=&quot;letra&quot;</code></td>
+<td>Establece una <strong>tecla de acceso rápido</strong> a un elemento HTML.</td>
+</tr>
+<tr>
+<td><code>tabindex=&quot;numero&quot;</code></td>
+<td>Establece la posición del elemento en el <strong>orden de tabulación</strong> de la página; el material indica el intervalo 0 a 32.767.</td>
+</tr>
+<tr>
+<td><code>onfocus</code></td>
+<td>Ejecuta una acción de JavaScript cuando el elemento <strong>obtiene</strong> el foco.</td>
+</tr>
+<tr>
+<td><code>onblur</code></td>
+<td>Ejecuta una acción de JavaScript cuando el elemento <strong>pierde</strong> el foco.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ejemplo de práctica:</strong></p>
+<pre><code class="language-html">&lt;label for=&quot;nombre&quot;&gt;Nombre&lt;/label&gt;
+&lt;input id=&quot;nombre&quot; type=&quot;text&quot; tabindex=&quot;1&quot;
+       onfocus=&quot;this.style.backgroundColor='lightyellow'&quot;
+       onblur=&quot;this.style.backgroundColor='white'&quot;&gt;
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Precisiones técnicas fuera del texto de examen</div><p>Los apuntes incluyen <code>onkeypress</code> y <code>onunload</code>; hoy su uso está desaconsejado por cuestiones de compatibilidad y fiabilidad. También existen valores negativos de <code>tabindex</code> en HTML moderno. Estas observaciones <strong>no sustituyen las definiciones de las tablas del profesor</strong>.</p>
+</aside>
+<h2>8. B. Elementos HTML5</h2>
+<p>Los apuntes emplean la palabra <strong>elemento</strong> para referirse a cada parte que compone un documento HTML. En general, un elemento consta de:</p>
+<ol>
+<li><strong>Etiqueta de apertura</strong>.</li>
+<li><strong>Cero o más atributos</strong>.</li>
+<li><strong>Contenido</strong>, que puede ser texto u otros elementos; no todos los elementos admiten contenido.</li>
+<li><strong>Etiqueta de cierre</strong>, cuando corresponde (no siempre es necesaria).</li>
+</ol>
+<pre><code class="language-html">&lt;p class=&quot;aviso&quot;&gt;Texto del párrafo&lt;/p&gt;
+</code></pre>
+<p>En este ejemplo: <code>&lt;p class=&quot;aviso&quot;&gt;</code> es la apertura con atributo, <code>Texto del párrafo</code> es el contenido y <code>&lt;/p&gt;</code> es el cierre.</p>
+<h3>8.1. Elementos en línea (<em>inline</em>) y en bloque (<em>block-level</em>)</h3>
+<table>
+<thead>
+<tr>
+<th>Tipo descrito en clase</th>
+<th>Comportamiento general</th>
+<th>Ejemplos del material</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>En línea</strong></td>
+<td>Ocupan el espacio necesario para mostrar su contenido; se colocan a continuación de otros elementos en la misma línea.</td>
+<td>Enlaces, contenido resaltado y otros elementos en línea.</td>
+</tr>
+<tr>
+<td><strong>En bloque</strong></td>
+<td>Definen bloques coherentes de contenido; normalmente comienzan en una línea nueva y separan bloques.</td>
+<td>Encabezados, párrafos, listas y divisiones.</td>
+</tr>
+</tbody>
+</table>
+<p>Según el temario:</p>
+<ul>
+<li><code>&lt;span&gt;</code> se usa generalmente para <strong>agrupar o aplicar estilo a contenido en línea</strong>.</li>
+<li><code>&lt;div&gt;</code> se usa generalmente para <strong>agrupar contenido en bloques</strong>, a menudo para organizar la página y aplicar estilos con CSS.</li>
+</ul>
+<pre><code class="language-html">&lt;div class=&quot;tarjeta&quot;&gt;
+    &lt;p&gt;Este es un &lt;span class=&quot;destacado&quot;&gt;texto destacado&lt;/span&gt;.&lt;/p&gt;
+    &lt;p&gt;Segundo párrafo dentro del mismo bloque.&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Matiz de HTML/CSS</div><p>La distinción «en línea / en bloque» describe principalmente el <strong>comportamiento visual inicial</strong>. CSS puede modificarlo. El material cita las imágenes entre los ejemplos al explicar los bloques, aunque <code>&lt;img&gt;</code> <strong>se comporta en línea de manera predeterminada</strong>.</p>
+</aside>
+<h3>8.2. B.1 Elementos de la estructura básica del documento</h3>
+<p>La tabla del profesor recoge tres elementos fundamentales:</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;html&gt;</code></td>
+<td>Elemento <strong>raíz</strong>: delimita el documento HTML. La declaración <code>&lt;!DOCTYPE html&gt;</code> se coloca antes.</td>
+</tr>
+<tr>
+<td><code>&lt;head&gt;</code></td>
+<td><strong>Cabecera</strong>: contiene información y metadatos del documento; el título puede mostrarse en la pestaña del navegador.</td>
+</tr>
+<tr>
+<td><code>&lt;body&gt;</code></td>
+<td><strong>Cuerpo</strong>: delimita el contenido que se muestra en la página.</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Mi página de prueba&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div&gt;
+        &lt;p&gt;Esta es mi &lt;span&gt;página&lt;/span&gt;.&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p><strong>Relación con la Unidad 2, Tema 2:</strong> el prólogo es el <code>DOCTYPE</code>; el documento o «ejemplar» está delimitado por <code>&lt;html&gt;</code> y contiene <strong>cabecera</strong> (<code>head</code>) y <strong>cuerpo</strong> (<code>body</code>).</p>
+<h3>8.3. B.2 Elementos que dan formato al texto</h3>
+<p>Las nuevas capturas contienen la <strong>tabla 2.5: Elementos que dan formato al texto</strong>, junto a un ejemplo práctico. Conservamos los nombres y funciones del temario:</p>
+<table>
+<thead>
+<tr>
+<th>Elemento o sintaxis</th>
+<th>Descripción de los apuntes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;p&gt;</code></td>
+<td>Delimita un párrafo.</td>
+</tr>
+<tr>
+<td><code>&lt;h1&gt;</code> a <code>&lt;h6&gt;</code> (en la tabla, <code>hi</code>)</td>
+<td>Encabezados de nivel 1 a 6; en general, los de número menor destacan más.</td>
+</tr>
+<tr>
+<td><code>&lt;br&gt;</code></td>
+<td>Introduce un salto de línea.</td>
+</tr>
+<tr>
+<td><code>&lt;b&gt;</code></td>
+<td>Muestra texto en negrita.</td>
+</tr>
+<tr>
+<td><code>&lt;i&gt;</code> / <code>&lt;em&gt;</code></td>
+<td>Texto en cursiva; el material recomienda <code>&lt;em&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>&lt;u&gt;</code></td>
+<td>Texto subrayado.</td>
+</tr>
+<tr>
+<td><code>&lt;sup&gt;</code></td>
+<td>Superíndice.</td>
+</tr>
+<tr>
+<td><code>&lt;sub&gt;</code></td>
+<td>Subíndice.</td>
+</tr>
+<tr>
+<td><code>&lt;center&gt;</code></td>
+<td>Centra el texto, según la tabla del material.</td>
+</tr>
+<tr>
+<td><code>&lt;strong&gt;</code></td>
+<td>Da importancia o resalta texto; normalmente se muestra en negrita.</td>
+</tr>
+<tr>
+<td><code>&lt;blockquote&gt;</code></td>
+<td>Presenta una cita textual, habitualmente con sangría.</td>
+</tr>
+<tr>
+<td><code>&lt;hr&gt;</code></td>
+<td>Separación horizontal; en los apuntes se describe como una línea.</td>
+</tr>
+<tr>
+<td><code>&lt;!-- comentario --&gt;</code></td>
+<td>Añade un comentario que no se muestra como contenido visible.</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Para memorizar</div><ul>
+<li><code>p</code> = párrafo; <code>br</code> = salto de línea; <code>hr</code> = separación horizontal.</li>
+<li><code>h1</code> = encabezado de mayor nivel; <code>h6</code> = de menor nivel.</li>
+<li><code>sup</code> = superíndice; <code>sub</code> = subíndice.</li>
+<li><code>strong</code> = importancia; <code>blockquote</code> = cita.</li>
+<li><code>&lt;!-- ... --&gt;</code> = comentario HTML no visible.</li>
+</ul>
+</aside>
+<h4>Ejemplo 2: elementos de formato del texto</h4>
+<p>El material muestra una página titulada <strong>«Ejemplo 2: elementos de formato»</strong>, con negrita, cursiva, subrayado, cita, línea horizontal, superíndices y subíndices. Este código <strong>reproduce su finalidad didáctica</strong>, sin pretender copiar el archivo de ejemplo original <code>UN02_AP03_ejemplo_2.html</code>:</p>
+<pre><code class="language-html">&lt;!DOCTYPE HTML&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Ejemplo elementos que dan formato al texto&lt;/title&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Ejemplo 2: elementos de formato&lt;/h1&gt;
+
+    &lt;p&gt;
+        Muestra un texto en &lt;strong&gt;negrita&lt;/strong&gt;, &lt;em&gt;cursiva&lt;/em&gt;
+        y &lt;u&gt;subrayado&lt;/u&gt;.
+    &lt;/p&gt;
+
+    &lt;blockquote&gt;
+        Un ejemplo de nota, al cual se le añade un sangrado o margen por la izquierda.
+    &lt;/blockquote&gt;
+
+    &lt;hr/&gt;
+
+    &lt;!-- Este texto es un comentario que no se verá en el navegador!! --&gt;
+
+    &lt;h2&gt;Otro encabezado&lt;/h2&gt;
+
+    &lt;p&gt;
+        Ejemplo con superíndices (E=mc&lt;sup&gt;2&lt;/sup&gt;) y subíndices (CO&lt;sub&gt;2&lt;/sub&gt;).
+    &lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Código del ejemplo 2 del profesor</div><p>Esta versión reproduce el <strong>código visible en la nueva captura</strong> del ejemplo de formato, en lugar del ejemplo equivalente simplificado que tenía la nota. El archivo citado por el temario es <code>UN02_AP03_ejemplo_2.html</code>. La representación final del navegador también aparece en el material.</p>
+</aside>
+<p><strong>Interpretación:</strong> <code>&lt;sup&gt;2&lt;/sup&gt;</code> coloca el 2 en superíndice en la fórmula; <code>&lt;sub&gt;2&lt;/sub&gt;</code> lo coloca en subíndice en CO₂.</p>
+<h4><code>&lt;hgroup&gt;</code>, <code>&lt;header&gt;</code> y <code>&lt;head&gt;</code></h4>
+<p>Los apuntes presentan <code>&lt;hgroup&gt;</code> como un elemento para <strong>agrupar encabezados</strong>, dentro de un <code>&lt;header&gt;</code>:</p>
+<pre><code class="language-html">&lt;header&gt;
+    &lt;hgroup&gt;
+        &lt;h2&gt;Título de la página web&lt;/h2&gt;
+        &lt;h2&gt;Subtítulo&lt;/h2&gt;
+    &lt;/hgroup&gt;
+&lt;/header&gt;
+</code></pre>
+<p>Distinción fundamental que aparece expresamente en la captura:</p>
+<ul>
+<li><code>&lt;head&gt;</code>: contiene <strong>metadatos y recursos</strong> del documento, no el encabezado visual principal.</li>
+<li><code>&lt;header&gt;</code>: agrupa <strong>contenido de encabezado visible</strong>, por ejemplo logotipo, título o navegación; se utiliza dentro de <code>&lt;body&gt;</code>.</li>
+<li><code>&lt;hgroup&gt;</code>: agrupa un encabezado con contenido relacionado, tal como se ejemplifica en la fuente.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Precisión técnica adicional (no sustituye el temario)</div><p><code>&lt;center&gt;</code> es <strong>obsoleto</strong> en HTML moderno; para centrar se prefiere CSS (<code>text-align: center</code>). <code>&lt;hr&gt;</code> representa una <strong>ruptura temática</strong>, aunque su aspecto habitual sea una línea. Un comentario HTML <strong>no es un elemento</strong>. <code>&lt;em&gt;</code> indica énfasis, mientras <code>&lt;i&gt;</code> representa texto diferenciado por su voz/estilo, y <code>&lt;strong&gt;</code> importancia. La especificación moderna de <code>&lt;hgroup&gt;</code> tiene matices en su contenido permitido; para los exámenes respeta el ejemplo que facilita el profesor, pero comprueba la validez cuando programes.</p>
+</aside>
+<h3>8.4. B.3 Elementos de listas</h3>
+<p>En HTML5, según el material de clase, existen <strong>tres tipos de listas</strong>: <strong>ordenadas</strong>, <strong>desordenadas</strong> y <strong>de descripción</strong>.</p>
+<h4>Tabla 2.6. Elementos de listas</h4>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Descripción del profesor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;ul&gt;</code></td>
+<td>Delimita los elementos que forman una <strong>lista desordenada</strong>. Anida elementos <code>&lt;li&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>&lt;ol&gt;</code></td>
+<td>Delimita una <strong>lista numérica u ordenada</strong>. Anida elementos <code>&lt;li&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>&lt;li&gt;</code></td>
+<td>Indica cada uno de los <strong>elementos</strong> de una lista.</td>
+</tr>
+<tr>
+<td><code>&lt;dl&gt;</code></td>
+<td>Delimita los elementos que forman una <strong>lista de descripción</strong>.</td>
+</tr>
+<tr>
+<td><code>&lt;dt&gt;</code></td>
+<td>Define cada uno de los <strong>términos</strong> de una lista de descripción.</td>
+</tr>
+<tr>
+<td><code>&lt;dd&gt;</code></td>
+<td>Define cada una de las <strong>descripciones o definiciones</strong> de una lista de descripción.</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Pregunta de examen</div><p><strong>¿Qué diferencia existe entre <code>dl</code>, <code>dt</code> y <code>dd</code>?</strong> <code>dl</code> contiene la lista de descripción, <code>dt</code> indica el término o concepto y <code>dd</code> explica su definición o descripción.</p>
+</aside>
+<h4>Listas ordenadas: atributos <code>type</code> y <code>start</code></h4>
+<ul>
+<li>En las listas ordenadas <code>&lt;ol&gt;</code>, la numeración predeterminada <strong>comienza en 1</strong>.</li>
+<li>El atributo <strong><code>type</code></strong> permite indicar <strong>otro estilo de numeración</strong>.</li>
+<li>El atributo <strong><code>start</code></strong> permite indicar <strong>el primer número</strong> de la lista; por defecto es <strong>1</strong>.</li>
+</ul>
+<pre><code class="language-html">&lt;ol start=&quot;3&quot;&gt;
+    &lt;li&gt;Contestar correos&lt;/li&gt;
+    &lt;li&gt;Hacer la compra&lt;/li&gt;
+    &lt;li&gt;Ordenar papeles&lt;/li&gt;
+&lt;/ol&gt;
+</code></pre>
+<p><strong>Resultado esperado:</strong> las entradas aparecen numeradas <strong>3, 4 y 5</strong>. Este bloque es un ejemplo práctico añadido para estudiar <code>start</code>, no una transcripción del archivo del profesor.</p>
+<h4>Ejemplo 3 del material: tres tipos de listas</h4>
+<p>El material menciona el archivo <code>UN02_AP03_ejemplo_3.html</code> y muestra su resultado en Firefox. A partir del contenido visible de la captura, este código reproduce los tres tipos de lista:</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Ejemplo 3: elementos de listas&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;Ejemplo de lista desordenada: Tareas pendientes&lt;/h2&gt;
+    &lt;ul&gt;
+        &lt;li&gt;Hacer la compra&lt;/li&gt;
+        &lt;li&gt;Ordenar papeles&lt;/li&gt;
+        &lt;li&gt;Contestar correos&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;h2&gt;Ejemplo de lista ordenada: Prioridades&lt;/h2&gt;
+    &lt;ol&gt;
+        &lt;li&gt;Contestar correos&lt;/li&gt;
+        &lt;li&gt;Hacer la compra&lt;/li&gt;
+        &lt;li&gt;Ordenar papeles&lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;h2&gt;Ejemplo de lista de descripción: Detalles&lt;/h2&gt;
+    &lt;dl&gt;
+        &lt;dt&gt;Contestar correos&lt;/dt&gt;
+        &lt;dd&gt;Importante el correo pendiente al tutor&lt;/dd&gt;
+        &lt;dt&gt;Hacer la compra&lt;/dt&gt;
+        &lt;dd&gt;No queda leche, huevos y pan&lt;/dd&gt;
+        &lt;dt&gt;Ordenar papeles&lt;/dt&gt;
+        &lt;dd&gt;Los apuntes de Lenguaje de marcas&lt;/dd&gt;
+    &lt;/dl&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Alcance de las capturas</div><p>Las imágenes enseñan <strong>la representación del Ejemplo 3 en Firefox</strong>, pero no el código fuente de <code>UN02_AP03_ejemplo_3.html</code>. El código anterior es una <strong>reconstrucción funcional</strong> del resultado visible, no una copia literal del archivo original.</p>
+</aside>
+<h4>Diferencias que conviene recordar</h4>
+<table>
+<thead>
+<tr>
+<th>Lista</th>
+<th>Contenedor</th>
+<th>Elementos internos</th>
+<th>Visualización habitual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desordenada</td>
+<td><code>&lt;ul&gt;</code></td>
+<td><code>&lt;li&gt;</code></td>
+<td>Viñetas</td>
+</tr>
+<tr>
+<td>Ordenada</td>
+<td><code>&lt;ol&gt;</code></td>
+<td><code>&lt;li&gt;</code></td>
+<td>Números</td>
+</tr>
+<tr>
+<td>Descripción</td>
+<td><code>&lt;dl&gt;</code></td>
+<td><code>&lt;dt&gt;</code> y <code>&lt;dd&gt;</code></td>
+<td>Concepto y descripción</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Para estudiar</div><p><code>ul</code> = <em>unordered list</em>; <code>ol</code> = <em>ordered list</em>; <code>li</code> = <em>list item</em>; <code>dl</code> = <em>description list</em>; <code>dt</code> = <em>description term</em>; <code>dd</code> = <em>description details</em>. Memoriza <strong>qué etiquetas se anidan</strong> dentro de cada tipo de lista.</p>
+</aside>
+<h2>9. Ejemplo complementario de código: <code>onclick</code></h2>
+<p>La última imagen muestra en un editor un botón con <code>onclick=&quot;saludar()&quot;</code> y una función JavaScript que abre un mensaje mediante <code>alert()</code>.</p>
+<p>Código de ejemplo equivalente, con la estructura HTML5 completa:</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Ejemplo de onclick&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;button onclick=&quot;saludar()&quot;&gt;Haz clic aquí&lt;/button&gt;
+
+    &lt;script&gt;
+        function saludar() {
+            alert('¡Hola! Has hecho clic en el botón.');
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p><strong>Interpretación paso a paso:</strong></p>
+<ol>
+<li><code>&lt;button&gt;</code> crea un botón interactivo.</li>
+<li><code>onclick=&quot;saludar()&quot;</code> es un <strong>atributo de evento</strong>.</li>
+<li>Al pulsar el botón se invoca la función JavaScript <code>saludar()</code>.</li>
+<li><code>alert(...)</code> muestra una ventana con el mensaje.</li>
+</ol>
+<p>Este ejemplo es una <strong>práctica complementaria</strong> incluida entre las capturas. No debe confundirse con la lista completa de atributos de eventos, que el profesor facilita en otro PDF.</p>
+<h2>10. Esquema de memorización</h2>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Recuerda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Etiqueta</td>
+<td>Define el tipo de elemento.</td>
+</tr>
+<tr>
+<td>Atributo</td>
+<td>Añade información a la etiqueta de apertura.</td>
+</tr>
+<tr>
+<td>Elemento</td>
+<td>Apertura + contenido + cierre, cuando procede.</td>
+</tr>
+<tr>
+<td><code>href</code></td>
+<td>URL o destino de un enlace.</td>
+</tr>
+<tr>
+<td><code>target=&quot;_blank&quot;</code></td>
+<td>Abrir el enlace en otra pestaña o ventana.</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>Información adicional / ayuda emergente.</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>Identificador único.</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td>Estilo CSS directo.</td>
+</tr>
+<tr>
+<td><code>class</code></td>
+<td>Clase CSS.</td>
+</tr>
+<tr>
+<td><code>lang</code></td>
+<td>Idioma del contenido.</td>
+</tr>
+<tr>
+<td>Evento</td>
+<td>Interacción que puede activar JavaScript.</td>
+</tr>
+<tr>
+<td>Foco</td>
+<td>Elemento o control seleccionado para interactuar.</td>
+</tr>
+<tr>
+<td>HTML / XML</td>
+<td>HTML utiliza vocabulario definido; XML permite crear etiquetas propias.</td>
+</tr>
+<tr>
+<td><code>onclick</code> / <code>ondblclick</code></td>
+<td>Un clic / doble clic.</td>
+</tr>
+<tr>
+<td><code>onmousedown</code> / <code>onmouseup</code></td>
+<td>Pulsar / soltar botón del ratón.</td>
+</tr>
+<tr>
+<td><code>onmouseover</code> / <code>onmouseout</code></td>
+<td>El ratón entra / sale del elemento.</td>
+</tr>
+<tr>
+<td><code>onload</code> / <code>onunload</code> / <code>onresize</code></td>
+<td>Cargar / abandonar / redimensionar documento o ventana.</td>
+</tr>
+<tr>
+<td><code>onkeydown</code> / <code>onkeyup</code></td>
+<td>Pulsar / soltar tecla.</td>
+</tr>
+<tr>
+<td><code>onfocus</code> / <code>onblur</code></td>
+<td>Obtener / perder el foco.</td>
+</tr>
+<tr>
+<td><code>onchange</code> / <code>onreset</code> / <code>onsubmit</code></td>
+<td>Cambiar valor / restablecer / enviar formulario.</td>
+</tr>
+<tr>
+<td><code>accesskey</code> / <code>tabindex</code></td>
+<td>Acceso rápido / orden de tabulación.</td>
+</tr>
+<tr>
+<td><code>&lt;span&gt;</code> / <code>&lt;div&gt;</code></td>
+<td>Agrupación en línea / agrupación en bloque.</td>
+</tr>
+<tr>
+<td><code>&lt;html&gt;</code> / <code>&lt;head&gt;</code> / <code>&lt;body&gt;</code></td>
+<td>Raíz / cabecera / contenido visible.</td>
+</tr>
+<tr>
+<td><code>&lt;p&gt;</code> / <code>&lt;br&gt;</code> / <code>&lt;hr&gt;</code></td>
+<td>Párrafo / salto de línea / separación temática.</td>
+</tr>
+<tr>
+<td><code>&lt;h1&gt;</code> … <code>&lt;h6&gt;</code></td>
+<td>Niveles de encabezado.</td>
+</tr>
+<tr>
+<td><code>&lt;b&gt;</code> / <code>&lt;em&gt;</code> / <code>&lt;u&gt;</code></td>
+<td>Negrita / énfasis / subrayado.</td>
+</tr>
+<tr>
+<td><code>&lt;sup&gt;</code> / <code>&lt;sub&gt;</code></td>
+<td>Superíndice / subíndice.</td>
+</tr>
+<tr>
+<td><code>&lt;strong&gt;</code> / <code>&lt;blockquote&gt;</code></td>
+<td>Importancia / cita con sangría habitual.</td>
+</tr>
+<tr>
+<td><code>&lt;head&gt;</code> / <code>&lt;header&gt;</code></td>
+<td>Metadatos / encabezado visible.</td>
+</tr>
+<tr>
+<td><code>&lt;ul&gt;</code> / <code>&lt;ol&gt;</code> / <code>&lt;li&gt;</code></td>
+<td>Lista desordenada / ordenada / ítem.</td>
+</tr>
+<tr>
+<td><code>&lt;dl&gt;</code> / <code>&lt;dt&gt;</code> / <code>&lt;dd&gt;</code></td>
+<td>Lista de descripción / término / descripción.</td>
+</tr>
+<tr>
+<td><code>&lt;ol type&gt;</code> / <code>&lt;ol start&gt;</code></td>
+<td>Estilo de numeración / número inicial (1 por defecto).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11. Preguntas tipo test</h2>
+<p>Marca cada pregunta cuando la hayas trabajado. Despliega la solución <strong>solo después de responder</strong>.</p>
+<h3>T01 · ¿Cuáles son los elementos básicos de un documento HTML según el apartado?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Etiquetas y atributos</p>
+</li>
+<li>
+<p><strong>B)</strong> Bases de datos y consultas</p>
+</li>
+<li>
+<p><strong>C)</strong> Únicamente CSS</p>
+</li>
+<li>
+<p><strong>D)</strong> Solo funciones JavaScript</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) Etiquetas y atributos</strong>. El texto destaca las etiquetas y sus atributos como componentes básicos del HTML.</p>
+</div></details>
+<h3>T02 · ¿Para qué sirve una etiqueta HTML?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Para establecer siempre una URL</p>
+</li>
+<li>
+<p><strong>B)</strong> Para definir y organizar elementos del contenido</p>
+</li>
+<li>
+<p><strong>C)</strong> Para sustituir a JavaScript</p>
+</li>
+<li>
+<p><strong>D)</strong> Para asignar contraseñas</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) Para definir y organizar elementos del contenido</strong>. Permite identificar elementos como textos, imágenes, tablas y enlaces.</p>
+</div></details>
+<h3>T03 · ¿Dónde se colocan los atributos en los ejemplos del temario?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> En la etiqueta de cierre</p>
+</li>
+<li>
+<p><strong>B)</strong> Fuera del documento</p>
+</li>
+<li>
+<p><strong>C)</strong> En la etiqueta de apertura</p>
+</li>
+<li>
+<p><strong>D)</strong> Antes del DOCTYPE</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) En la etiqueta de apertura</strong>. Se escriben en la apertura, tras el nombre de la etiqueta.</p>
+</div></details>
+<h3>T04 · ¿Qué forma general presenta un atributo con valor?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> nombre=valor</p>
+</li>
+<li>
+<p><strong>B)</strong> valor:nombre</p>
+</li>
+<li>
+<p><strong>C)</strong> nombre/valor</p>
+</li>
+<li>
+<p><strong>D)</strong> <code>&lt;valor nombre&gt;</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) nombre=valor</strong>. El material presenta pares nombre=valor.</p>
+</div></details>
+<h3>T05 · ¿Qué etiqueta se utiliza para los enlaces HTML?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> <code>&lt;link&gt;</code></p>
+</li>
+<li>
+<p><strong>B)</strong> <code>&lt;a&gt;</code></p>
+</li>
+<li>
+<p><strong>C)</strong> <code>&lt;url&gt;</code></p>
+</li>
+<li>
+<p><strong>D)</strong> <code>&lt;href&gt;</code></p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) <code>&lt;a&gt;</code></strong>. La etiqueta <code>a</code> representa un hipervínculo.</p>
+</div></details>
+<h3>T06 · ¿Qué atributo especifica la URL de destino de un enlace?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> style</p>
+</li>
+<li>
+<p><strong>B)</strong> lang</p>
+</li>
+<li>
+<p><strong>C)</strong> href</p>
+</li>
+<li>
+<p><strong>D)</strong> title</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) href</strong>. href indica la dirección o destino del enlace.</p>
+</div></details>
+<h3>T07 · ¿Qué valor de target abre el enlace en otra pestaña o ventana?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> _self</p>
+</li>
+<li>
+<p><strong>B)</strong> _parent</p>
+</li>
+<li>
+<p><strong>C)</strong> _top</p>
+</li>
+<li>
+<p><strong>D)</strong> _blank</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>D) _blank</strong>. El ejemplo de clase emplea target=&quot;_blank&quot;.</p>
+</div></details>
+<h3>T08 · En el enlace <code>&lt;a href=&quot;destino&quot;&gt;Texto&lt;/a&gt;</code>, ¿cuál es el contenido visible?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> a</p>
+</li>
+<li>
+<p><strong>B)</strong> href</p>
+</li>
+<li>
+<p><strong>C)</strong> Texto</p>
+</li>
+<li>
+<p><strong>D)</strong> destino</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) Texto</strong>. Texto es el contenido del elemento entre las etiquetas.</p>
+</div></details>
+<h3>T09 · ¿Cuál de las siguientes parejas identifica los dos atributos del ejemplo del profesor?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> href y target</p>
+</li>
+<li>
+<p><strong>B)</strong> id y title</p>
+</li>
+<li>
+<p><strong>C)</strong> lang y class</p>
+</li>
+<li>
+<p><strong>D)</strong> style y title</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) href y target</strong>. La etiqueta de enlace del ejemplo incluye href y target.</p>
+</div></details>
+<h3>T10 · Según los apuntes, ¿qué diferencia existe entre HTML y XML?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> HTML permite crear cualquier etiqueta y XML no</p>
+</li>
+<li>
+<p><strong>B)</strong> HTML usa etiquetas predefinidas y XML permite definir etiquetas propias</p>
+</li>
+<li>
+<p><strong>C)</strong> Son exactamente iguales</p>
+</li>
+<li>
+<p><strong>D)</strong> XML solo permite CSS</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) HTML usa etiquetas predefinidas y XML permite definir etiquetas propias</strong>. El material contrapone el vocabulario definido de HTML a la flexibilidad de XML.</p>
+</div></details>
+<h3>T11 · ¿Cuál de los siguientes es un atributo básico de la tabla?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> onclick</p>
+</li>
+<li>
+<p><strong>B)</strong> lang</p>
+</li>
+<li>
+<p><strong>C)</strong> class</p>
+</li>
+<li>
+<p><strong>D)</strong> charset</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) class</strong>. La tabla de atributos básicos contiene title, id, style y class.</p>
+</div></details>
+<h3>T12 · ¿Qué atributo asigna un identificador único al elemento?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> id</p>
+</li>
+<li>
+<p><strong>B)</strong> class</p>
+</li>
+<li>
+<p><strong>C)</strong> style</p>
+</li>
+<li>
+<p><strong>D)</strong> href</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) id</strong>. id identifica de manera única un elemento dentro del documento.</p>
+</div></details>
+<h3>T13 · ¿Qué atributo permite aplicar directamente reglas CSS a una etiqueta?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> lang</p>
+</li>
+<li>
+<p><strong>B)</strong> style</p>
+</li>
+<li>
+<p><strong>C)</strong> id</p>
+</li>
+<li>
+<p><strong>D)</strong> target</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) style</strong>. style declara estilos en línea.</p>
+</div></details>
+<h3>T14 · ¿Qué atributo permite asignar una clase para utilizar estilos CSS?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> class</p>
+</li>
+<li>
+<p><strong>B)</strong> title</p>
+</li>
+<li>
+<p><strong>C)</strong> href</p>
+</li>
+<li>
+<p><strong>D)</strong> target</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) class</strong>. class indica la clase o clases del elemento.</p>
+</div></details>
+<h3>T15 · ¿Qué atributo suele mostrar información al situar el ratón sobre un elemento?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> lang</p>
+</li>
+<li>
+<p><strong>B)</strong> onclick</p>
+</li>
+<li>
+<p><strong>C)</strong> title</p>
+</li>
+<li>
+<p><strong>D)</strong> id</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) title</strong>. El material atribuye esa función al atributo title.</p>
+</div></details>
+<h3>T16 · ¿En cuál de los cuatro grupos se encuentra lang?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Eventos</p>
+</li>
+<li>
+<p><strong>B)</strong> Internacionalización</p>
+</li>
+<li>
+<p><strong>C)</strong> Foco</p>
+</li>
+<li>
+<p><strong>D)</strong> Atributos de enlace</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) Internacionalización</strong>. lang es el atributo de internacionalización mostrado en la tabla.</p>
+</div></details>
+<h3>T17 · ¿Qué expresa <code>lang=&quot;es&quot;</code>?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Una hoja de estilos</p>
+</li>
+<li>
+<p><strong>B)</strong> Un destino web</p>
+</li>
+<li>
+<p><strong>C)</strong> El idioma español</p>
+</li>
+<li>
+<p><strong>D)</strong> Una función JavaScript</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) El idioma español</strong>. es identifica el idioma español.</p>
+</div></details>
+<h3>T18 · ¿Cuál de estos grupos aparece en la clasificación del profesor?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Atributos de foco</p>
+</li>
+<li>
+<p><strong>B)</strong> Atributos de bases de datos</p>
+</li>
+<li>
+<p><strong>C)</strong> Atributos de compilación</p>
+</li>
+<li>
+<p><strong>D)</strong> Atributos de servidor</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) Atributos de foco</strong>. Los grupos son básicos, internacionalización, eventos y foco.</p>
+</div></details>
+<h3>T19 · ¿Para qué se utilizan los atributos de eventos?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Para definir el DOCTYPE</p>
+</li>
+<li>
+<p><strong>B)</strong> Para ejecutar acciones dinámicas normalmente asociadas a JavaScript</p>
+</li>
+<li>
+<p><strong>C)</strong> Para crear tablas SQL</p>
+</li>
+<li>
+<p><strong>D)</strong> Para renombrar el archivo HTML</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) Para ejecutar acciones dinámicas normalmente asociadas a JavaScript</strong>. El material relaciona eventos con acciones dinámicas mediante JavaScript.</p>
+</div></details>
+<h3>T20 · ¿Qué significa que un control tenga el foco (<em>focus</em>)?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> Que está oculto</p>
+</li>
+<li>
+<p><strong>B)</strong> Que se ha eliminado</p>
+</li>
+<li>
+<p><strong>C)</strong> Que está seleccionado para interactuar</p>
+</li>
+<li>
+<p><strong>D)</strong> Que tiene estilo azul</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) Que está seleccionado para interactuar</strong>. El profesor define foco como un control o elemento seleccionado.</p>
+</div></details>
+<h3>T21 · En el ejemplo final, ¿qué atributo del botón invoca la función?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> href</p>
+</li>
+<li>
+<p><strong>B)</strong> onclick</p>
+</li>
+<li>
+<p><strong>C)</strong> class</p>
+</li>
+<li>
+<p><strong>D)</strong> lang</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) onclick</strong>. onclick=&quot;saludar()&quot; llama a la función al hacer clic.</p>
+</div></details>
+<h3>T22 · ¿Qué instrucción muestra la ventana emergente en el ejemplo?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> alert(...)</p>
+</li>
+<li>
+<p><strong>B)</strong> print(...)</p>
+</li>
+<li>
+<p><strong>C)</strong> console.table(...)</p>
+</li>
+<li>
+<p><strong>D)</strong> return false</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p>**A) alert(...) **. La función usa alert(...) para mostrar el mensaje.</p>
+</div></details>
+<h3>T23 · ¿Qué atributo de evento corresponde a un doble clic?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> onclick</p>
+</li>
+<li>
+<p><strong>B)</strong> ondblclick</p>
+</li>
+<li>
+<p><strong>C)</strong> onload</p>
+</li>
+<li>
+<p><strong>D)</strong> onreset</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) ondblclick</strong>. <code>ondblclick</code> se ejecuta al hacer doble clic.</p>
+</div></details>
+<h3>T24 · ¿Qué evento del ratón detecta que su botón está pulsado?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> onmousedown</p>
+</li>
+<li>
+<p><strong>B)</strong> onmouseup</p>
+</li>
+<li>
+<p><strong>C)</strong> onmouseover</p>
+</li>
+<li>
+<p><strong>D)</strong> onblur</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) onmousedown</strong>. <code>onmousedown</code> corresponde al botón pulsado.</p>
+</div></details>
+<h3>T25 · ¿Qué evento se produce al soltar el botón del ratón?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> onmousemove</p>
+</li>
+<li>
+<p><strong>B)</strong> onmouseout</p>
+</li>
+<li>
+<p><strong>C)</strong> onmouseup</p>
+</li>
+<li>
+<p><strong>D)</strong> onclick</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) onmouseup</strong>. <code>onmouseup</code> se activa al soltar el botón.</p>
+</div></details>
+<h3>T26 · ¿Qué atributo responde al movimiento del ratón sobre un elemento?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> onload</p>
+</li>
+<li>
+<p><strong>B)</strong> onmousemove</p>
+</li>
+<li>
+<p><strong>C)</strong> onfocus</p>
+</li>
+<li>
+<p><strong>D)</strong> onselect</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) onmousemove</strong>. <code>onmousemove</code> detecta el movimiento sobre el elemento.</p>
+</div></details>
+<h3>T27 · ¿Cuál se ejecuta cuando el puntero abandona el elemento?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> onmouseover</p>
+</li>
+<li>
+<p><strong>B)</strong> onmouseout</p>
+</li>
+<li>
+<p><strong>C)</strong> onkeyup</p>
+</li>
+<li>
+<p><strong>D)</strong> onload</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) onmouseout</strong>. <code>onmouseout</code> indica la salida del puntero.</p>
+</div></details>
+<h3>T28 · ¿Cuál se ejecuta cuando el ratón se sitúa sobre un elemento?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> onmouseover</p>
+</li>
+<li>
+<p><strong>B)</strong> onmouseup</p>
+</li>
+<li>
+<p><strong>C)</strong> onresize</p>
+</li>
+<li>
+<p><strong>D)</strong> onchange</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) onmouseover</strong>. <code>onmouseover</code> corresponde a entrar o situarse sobre el elemento.</p>
+</div></details>
+<h3>T29 · ¿Qué atributo permite ejecutar una acción cuando se carga el documento?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> onunload</p>
+</li>
+<li>
+<p><strong>B)</strong> onload</p>
+</li>
+<li>
+<p><strong>C)</strong> onsubmit</p>
+</li>
+<li>
+<p><strong>D)</strong> onblur</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) onload</strong>. <code>onload</code> se utiliza al cargar el documento.</p>
+</div></details>
+<h3>T30 · ¿Qué evento se asocia al cambio de tamaño de ventana?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> onkeydown</p>
+</li>
+<li>
+<p><strong>B)</strong> onmousemove</p>
+</li>
+<li>
+<p><strong>C)</strong> onresize</p>
+</li>
+<li>
+<p><strong>D)</strong> onreset</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) onresize</strong>. <code>onresize</code> se asocia a modificar el tamaño de la ventana.</p>
+</div></details>
+<h3>T31 · ¿Cuál se ejecuta cuando se detecta una tecla pulsada?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> onkeyup</p>
+</li>
+<li>
+<p><strong>B)</strong> onkeydown</p>
+</li>
+<li>
+<p><strong>C)</strong> onblur</p>
+</li>
+<li>
+<p><strong>D)</strong> onchange</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) onkeydown</strong>. <code>onkeydown</code> ocurre al pulsar la tecla.</p>
+</div></details>
+<h3>T32 · ¿Qué evento se ejecuta al soltar una tecla?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> onkeyup</p>
+</li>
+<li>
+<p><strong>B)</strong> onkeydown</p>
+</li>
+<li>
+<p><strong>C)</strong> onkeypress</p>
+</li>
+<li>
+<p><strong>D)</strong> onclick</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) onkeyup</strong>. <code>onkeyup</code> ocurre al soltarla.</p>
+</div></details>
+<h3>T33 · ¿Qué atributo aparece en la tabla de eventos de teclado del material?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> onselect</p>
+</li>
+<li>
+<p><strong>B)</strong> onreset</p>
+</li>
+<li>
+<p><strong>C)</strong> onkeypress</p>
+</li>
+<li>
+<p><strong>D)</strong> onunload</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) onkeypress</strong>. El profesor incluye <code>onkeypress</code> en los eventos de teclado.</p>
+</div></details>
+<h3>T34 · ¿Qué evento se ejecuta cuando un elemento obtiene el foco?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> onblur</p>
+</li>
+<li>
+<p><strong>B)</strong> onfocus</p>
+</li>
+<li>
+<p><strong>C)</strong> onresize</p>
+</li>
+<li>
+<p><strong>D)</strong> onreset</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) onfocus</strong>. <code>onfocus</code> corresponde a la recepción del foco.</p>
+</div></details>
+<h3>T35 · ¿Qué evento se ejecuta cuando un elemento pierde el foco?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> onload</p>
+</li>
+<li>
+<p><strong>B)</strong> onclick</p>
+</li>
+<li>
+<p><strong>C)</strong> onblur</p>
+</li>
+<li>
+<p><strong>D)</strong> onselect</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C) onblur</strong>. <code>onblur</code> corresponde a perder el foco.</p>
+</div></details>
+<h3>T36 · ¿Qué evento se relaciona con la modificación del valor de un control?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> onchange</p>
+</li>
+<li>
+<p><strong>B)</strong> onreset</p>
+</li>
+<li>
+<p><strong>C)</strong> onselect</p>
+</li>
+<li>
+<p><strong>D)</strong> ondblclick</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) onchange</strong>. <code>onchange</code> responde a un valor modificado.</p>
+</div></details>
+<h3>T37 · ¿Qué atributo se utiliza al restablecer un formulario?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> onsubmit</p>
+</li>
+<li>
+<p><strong>B)</strong> onreset</p>
+</li>
+<li>
+<p><strong>C)</strong> onload</p>
+</li>
+<li>
+<p><strong>D)</strong> onmouseout</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) onreset</strong>. <code>onreset</code> está relacionado con restaurar los valores del formulario.</p>
+</div></details>
+<h3>T38 · ¿Qué atributo se ejecuta cuando se envía un formulario?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> onkeypress</p>
+</li>
+<li>
+<p><strong>B)</strong> onselect</p>
+</li>
+<li>
+<p><strong>C)</strong> onchange</p>
+</li>
+<li>
+<p><strong>D)</strong> onsubmit</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>D) onsubmit</strong>. <code>onsubmit</code> corresponde al envío del formulario.</p>
+</div></details>
+<h3>T39 · ¿Qué atributo se asocia a la selección de texto en un campo?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> onselect</p>
+</li>
+<li>
+<p><strong>B)</strong> onfocus</p>
+</li>
+<li>
+<p><strong>C)</strong> onload</p>
+</li>
+<li>
+<p><strong>D)</strong> onresize</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) onselect</strong>. <code>onselect</code> responde a la selección de texto.</p>
+</div></details>
+<h3>T40 · ¿Qué atributo establece una tecla de acceso rápido?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> tabindex</p>
+</li>
+<li>
+<p><strong>B)</strong> accesskey</p>
+</li>
+<li>
+<p><strong>C)</strong> href</p>
+</li>
+<li>
+<p><strong>D)</strong> title</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) accesskey</strong>. <code>accesskey</code> proporciona una tecla de acceso rápido.</p>
+</div></details>
+<h3>T41 · ¿Qué atributo determina el orden de tabulación?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> tabindex</p>
+</li>
+<li>
+<p><strong>B)</strong> class</p>
+</li>
+<li>
+<p><strong>C)</strong> style</p>
+</li>
+<li>
+<p><strong>D)</strong> onblur</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A) tabindex</strong>. <code>tabindex</code> establece el orden de tabulación.</p>
+</div></details>
+<h3>T42 · ¿Cuál es la pareja de elementos que el temario asocia con línea y bloque?</h3>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Revisada</p>
+</li>
+<li>
+<p><strong>A)</strong> div y span</p>
+</li>
+<li>
+<p><strong>B)</strong> span y div</p>
+</li>
+<li>
+<p><strong>C)</strong> head y body</p>
+</li>
+<li>
+<p><strong>D)</strong> a y html</p>
+</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B) span y div</strong>. El temario utiliza <code>&lt;span&gt;</code> para línea y <code>&lt;div&gt;</code> para bloque.</p>
+</div></details>
+<h3>T43 · ¿Qué elemento delimita un párrafo HTML?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;p&gt;</code><br />
+B) <code>&lt;br&gt;</code><br />
+C) <code>&lt;hr&gt;</code><br />
+D) <code>&lt;sub&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A.</strong> <code>&lt;p&gt;</code> indica un párrafo.</p>
+</div></details>
+<h3>T44 · ¿Qué etiqueta representa el encabezado de nivel más alto?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;h6&gt;</code><br />
+B) <code>&lt;h1&gt;</code><br />
+C) <code>&lt;head&gt;</code><br />
+D) <code>&lt;header&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B.</strong> <code>&lt;h1&gt;</code> corresponde al encabezado principal.</p>
+</div></details>
+<h3>T45 · ¿Qué elemento introduce un salto de línea?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;hr&gt;</code><br />
+B) <code>&lt;p&gt;</code><br />
+C) <code>&lt;br&gt;</code><br />
+D) <code>&lt;blockquote&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C.</strong> <code>&lt;br&gt;</code> crea un salto de línea.</p>
+</div></details>
+<h3>T46 · ¿Cuál corresponde a texto en negrita según la tabla?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;b&gt;</code><br />
+B) <code>&lt;i&gt;</code><br />
+C) <code>&lt;sub&gt;</code><br />
+D) <code>&lt;ol&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A.</strong> <code>&lt;b&gt;</code> se muestra habitualmente en negrita.</p>
+</div></details>
+<h3>T47 · ¿Qué elemento recomienda el material al hablar de cursiva o énfasis?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;hr&gt;</code><br />
+B) <code>&lt;em&gt;</code><br />
+C) <code>&lt;ul&gt;</code><br />
+D) <code>&lt;sup&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B.</strong> La tabla menciona <code>i/em</code> y recomienda <code>em</code>.</p>
+</div></details>
+<h3>T48 · ¿Qué etiqueta se utiliza para subrayar?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;u&gt;</code><br />
+B) <code>&lt;b&gt;</code><br />
+C) <code>&lt;p&gt;</code><br />
+D) <code>&lt;h1&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A.</strong> <code>&lt;u&gt;</code> corresponde al subrayado.</p>
+</div></details>
+<h3>T49 · ¿Qué elemento crea un superíndice?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;sub&gt;</code><br />
+B) <code>&lt;sup&gt;</code><br />
+C) <code>&lt;blockquote&gt;</code><br />
+D) <code>&lt;strong&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B.</strong> <code>&lt;sup&gt;</code> muestra superíndice.</p>
+</div></details>
+<h3>T50 · ¿Qué etiqueta se emplea para el 2 de CO₂?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;sup&gt;</code><br />
+B) <code>&lt;h2&gt;</code><br />
+C) <code>&lt;sub&gt;</code><br />
+D) <code>&lt;hr&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C.</strong> <code>&lt;sub&gt;</code> coloca el 2 como subíndice.</p>
+</div></details>
+<h3>T51 · ¿Qué etiqueta representa una cita extensa o en bloque?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;blockquote&gt;</code><br />
+B) <code>&lt;quote&gt;</code><br />
+C) <code>&lt;center&gt;</code><br />
+D) <code>&lt;strong&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A.</strong> <code>&lt;blockquote&gt;</code> identifica una cita en bloque.</p>
+</div></details>
+<h3>T52 · Según la tabla del profesor, ¿qué elemento se usa para centrar texto?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;span&gt;</code><br />
+B) <code>&lt;header&gt;</code><br />
+C) <code>&lt;center&gt;</code><br />
+D) <code>&lt;meta&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C.</strong> El material incluye <code>&lt;center&gt;</code>; hoy se considera obsoleto y se recomienda CSS.</p>
+</div></details>
+<h3>T53 · ¿Qué etiqueta se representa habitualmente como una línea horizontal?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;hr&gt;</code><br />
+B) <code>&lt;br&gt;</code><br />
+C) <code>&lt;u&gt;</code><br />
+D) <code>&lt;ol&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A.</strong> <code>&lt;hr&gt;</code> representa una ruptura temática que suele mostrarse como línea.</p>
+</div></details>
+<h3>T54 · ¿Cuál es la sintaxis de un comentario HTML?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>// comentario</code><br />
+B) <code>&lt;!-- comentario --&gt;</code><br />
+C) <code>/* comentario */</code><br />
+D) <code>&lt;comment&gt;comentario&lt;/comment&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B.</strong> Los comentarios HTML utilizan <code>&lt;!--</code> y <code>--&gt;</code>.</p>
+</div></details>
+<h3>T55 · ¿Qué elemento agrupa encabezados en el ejemplo del material?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;hgroup&gt;</code><br />
+B) <code>&lt;head&gt;</code><br />
+C) <code>&lt;body&gt;</code><br />
+D) <code>&lt;title&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A.</strong> El ejemplo usa <code>&lt;hgroup&gt;</code> dentro de <code>&lt;header&gt;</code>.</p>
+</div></details>
+<h3>T56 · ¿Cuál es la diferencia principal entre head y header?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) Ambos son sinónimos<br />
+B) <code>head</code> metadatos; <code>header</code> encabezado del contenido<br />
+C) <code>header</code> solo va en CSS<br />
+D) <code>head</code> siempre es visible en el cuerpo</p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B.</strong> <code>head</code> guarda metadatos; <code>header</code> es contenido visible en el cuerpo.</p>
+</div></details>
+<h3>T57 · ¿Qué etiqueta abre una lista desordenada?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;ol&gt;</code><br />
+B) <code>&lt;li&gt;</code><br />
+C) <code>&lt;ul&gt;</code><br />
+D) <code>&lt;p&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C.</strong> <code>&lt;ul&gt;</code> delimita una lista desordenada.</p>
+</div></details>
+<h3>T58 · ¿Qué etiqueta delimita una lista numerada?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;li&gt;</code><br />
+B) <code>&lt;ol&gt;</code><br />
+C) <code>&lt;ul&gt;</code><br />
+D) <code>&lt;dl&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B.</strong> <code>&lt;ol&gt;</code> delimita una lista ordenada.</p>
+</div></details>
+<h3>T59 · ¿Qué etiqueta representa cada entrada de una lista?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;li&gt;</code><br />
+B) <code>&lt;item&gt;</code><br />
+C) <code>&lt;ul&gt;</code><br />
+D) <code>&lt;list&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A.</strong> Los elementos de lista se marcan con <code>&lt;li&gt;</code>.</p>
+</div></details>
+<h3>T60 · ¿Cuántos tipos de listas enumera el material?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) Dos<br />
+B) Tres<br />
+C) Cuatro<br />
+D) Cinco</p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B.</strong> Los apuntes enumeran ordenadas, desordenadas y de descripción.</p>
+</div></details>
+<h3>T61 · ¿Qué elemento delimita una lista de descripción?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;li&gt;</code><br />
+B) <code>&lt;dl&gt;</code><br />
+C) <code>&lt;dd&gt;</code><br />
+D) <code>&lt;ol&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B.</strong> <code>&lt;dl&gt;</code> agrupa una lista de descripción.</p>
+</div></details>
+<h3>T62 · ¿Qué etiqueta marca cada término de una lista de descripción?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;dt&gt;</code><br />
+B) <code>&lt;dd&gt;</code><br />
+C) <code>&lt;ul&gt;</code><br />
+D) <code>&lt;li&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A.</strong> <code>&lt;dt&gt;</code> indica el término que se describe.</p>
+</div></details>
+<h3>T63 · ¿Qué etiqueta marca la descripción de un término?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;ol&gt;</code><br />
+B) <code>&lt;dl&gt;</code><br />
+C) <code>&lt;li&gt;</code><br />
+D) <code>&lt;dd&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>D.</strong> <code>&lt;dd&gt;</code> contiene la descripción o definición del término.</p>
+</div></details>
+<h3>T64 · ¿Cuál es el par de elementos empleado dentro de una lista <code>&lt;dl&gt;</code>?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;li&gt; y &lt;ol&gt;</code><br />
+B) <code>&lt;dt&gt; y &lt;dd&gt;</code><br />
+C) <code>&lt;ul&gt; y &lt;li&gt;</code><br />
+D) <code>&lt;p&gt; y &lt;br&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B.</strong> <code>dt</code> marca términos y <code>dd</code> sus descripciones.</p>
+</div></details>
+<h3>T65 · ¿Con qué elemento se crea una lista desordenada?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;ol&gt;</code><br />
+B) <code>&lt;dl&gt;</code><br />
+C) <code>&lt;ul&gt;</code><br />
+D) <code>&lt;dt&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C.</strong> La etiqueta <code>&lt;ul&gt;</code> delimita una lista desordenada.</p>
+</div></details>
+<h3>T66 · ¿Con qué etiqueta se marca un elemento de una lista ordenada?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;li&gt;</code><br />
+B) <code>&lt;dt&gt;</code><br />
+C) <code>&lt;dd&gt;</code><br />
+D) <code>&lt;ol&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A.</strong> Cada entrada de una lista <code>&lt;ol&gt;</code> se escribe con <code>&lt;li&gt;</code>.</p>
+</div></details>
+<h3>T67 · Según los apuntes, ¿cuál es la numeración predeterminada de <code>&lt;ol&gt;</code>?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) Empieza en 0<br />
+B) Empieza en 1<br />
+C) Empieza en 2<br />
+D) No se numera</p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B.</strong> El material indica que una lista ordenada comienza en 1 por defecto.</p>
+</div></details>
+<h3>T68 · ¿Qué atributo permite cambiar el número inicial de una lista ordenada?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>type</code><br />
+B) <code>id</code><br />
+C) <code>start</code><br />
+D) <code>value</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C.</strong> <code>start</code> señala el primer número de la lista.</p>
+</div></details>
+<h3>T69 · ¿Qué atributo de <code>&lt;ol&gt;</code> permite cambiar el estilo de numeración?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>type</code><br />
+B) <code>start</code><br />
+C) lang<br />
+D) href</p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A.</strong> El atributo <code>type</code> permite modificar el estilo de numeración.</p>
+</div></details>
+<h3>T70 · ¿Qué números muestran tres <code>&lt;li&gt;</code> dentro de <code>&lt;ol start=&quot;3&quot;&gt;</code>?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) 1, 2, 3<br />
+B) 2, 3, 4<br />
+C) 3, 4, 5<br />
+D) 3, 3, 3</p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C.</strong> Con <code>start=&quot;3&quot;</code> la numeración empieza en 3.</p>
+</div></details>
+<h3>T71 · ¿Qué tipo de lista utiliza pares concepto-descripción?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) Una lista desordenada<br />
+B) Una lista ordenada<br />
+C) Una lista de descripción<br />
+D) Un conjunto de párrafos</p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C.</strong> La lista de descripción asocia términos y descripciones.</p>
+</div></details>
+<h3>T72 · ¿Cómo aparece normalmente el contenido de <code>&lt;ul&gt;</code>?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) Con viñetas<br />
+B) Con números romanos siempre<br />
+C) Con formulario<br />
+D) Sin elementos <code>&lt;li&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A.</strong> La representación habitual de <code>&lt;ul&gt;</code> utiliza viñetas.</p>
+</div></details>
+<h3>T73 · En el ejemplo 3, ¿cuál es el primer elemento de las prioridades?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) Ordenar papeles<br />
+B) Hacer la compra<br />
+C) Contestar correos<br />
+D) No queda leche</p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C.</strong> En la lista ordenada del ejemplo, «Contestar correos» es el primero.</p>
+</div></details>
+<h3>T74 · En el ejemplo 3, ¿qué tarea va primero en la lista de tareas pendientes?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) Contestar correos<br />
+B) Hacer la compra<br />
+C) Ordenar papeles<br />
+D) Estudiar HTML</p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B.</strong> La lista desordenada del ejemplo comienza por «Hacer la compra».</p>
+</div></details>
+<h3>T75 · ¿Cuál es la descripción asociada a «Ordenar papeles» en el ejemplo 3?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) Importante el correo pendiente al tutor<br />
+B) No queda leche, huevos y pan<br />
+C) Los apuntes de Lenguaje de marcas<br />
+D) Salir a pasear</p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>C.</strong> El ejemplo asocia «Ordenar papeles» a «Los apuntes de Lenguaje de marcas».</p>
+</div></details>
+<h3>T76 · ¿Qué elemento se utilizó para dar énfasis en el código capturado del ejemplo 2?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;em&gt;</code><br />
+B) <code>&lt;center&gt;</code><br />
+C) <code>&lt;sub&gt;</code><br />
+D) <code>&lt;dt&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>A.</strong> En la captura aparece <code>&lt;em&gt;cursiva&lt;/em&gt;</code>.</p>
+</div></details>
+<h3>T77 · ¿Qué etiqueta marca el texto en negrita en el código capturado del ejemplo 2?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;i&gt;</code><br />
+B) <code>&lt;strong&gt;</code><br />
+C) <code>&lt;blockquote&gt;</code><br />
+D) <code>&lt;dl&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B.</strong> El código mostrado incluye <code>&lt;strong&gt;negrita&lt;/strong&gt;</code>.</p>
+</div></details>
+<h3>T78 · ¿Cuál de estas expresiones crea un subíndice en HTML?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<p>A) <code>&lt;sup&gt;2&lt;/sup&gt;</code><br />
+B) <code>&lt;sub&gt;2&lt;/sub&gt;</code><br />
+C) <code>&lt;h2&gt;2&lt;/h2&gt;</code><br />
+D) <code>&lt;dt&gt;2&lt;/dt&gt;</code></p>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>B.</strong> <code>&lt;sub&gt;</code> coloca el 2 como subíndice, como en CO₂.</p>
+</div></details>
+<hr />
+<h2>12. Verdadero o falso</h2>
+<h3>V01 · En HTML se pueden definir libremente todas las etiquetas igual que en XML.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> Según el esquema docente, HTML tiene un vocabulario predefinido; XML permite vocabularios propios.</p>
+</div></details>
+<h3>V02 · Un atributo puede añadir información a un elemento HTML.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Los atributos complementan las etiquetas.</p>
+</div></details>
+<h3>V03 · El atributo href identifica el enlace de destino.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> href especifica la URL o el destino del enlace.</p>
+</div></details>
+<h3>V04 · target=&quot;_blank&quot; indica que el destino se abra en otra pestaña o ventana.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Así lo muestra el ejemplo de clase.</p>
+</div></details>
+<h3>V05 · id se usa para aplicar el mismo identificador a todos los elementos de la página.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> Los valores de id deben ser únicos en el documento.</p>
+</div></details>
+<h3>V06 · style permite escribir directamente reglas de estilo CSS en una etiqueta.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Es el atributo básico de estilo en línea.</p>
+</div></details>
+<h3>V07 · lang=&quot;es&quot; indica que el contenido está en inglés.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> es indica español.</p>
+</div></details>
+<h3>V08 · Los atributos de eventos se relacionan con la ejecución de acciones dinámicas.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Pueden ejecutar JavaScript frente a una interacción.</p>
+</div></details>
+<h3>V09 · En el material el foco se define como un elemento o control seleccionado.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Es la definición del apartado A.3.</p>
+</div></details>
+<h3>V10 · Las capturas muestran la tabla íntegra de atributos de eventos y foco.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> La tabla completa se remite a otro documento PDF del profesor.</p>
+</div></details>
+<h3>V11 · <code>ondblclick</code> se ejecuta al hacer doble clic.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> La tabla indica que responde a un doble clic.</p>
+</div></details>
+<h3>V12 · <code>onmouseup</code> se ejecuta cuando se presiona el botón del ratón.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> Se ejecuta al soltarlo; al presionar corresponde <code>onmousedown</code>.</p>
+</div></details>
+<h3>V13 · <code>onmouseout</code> detecta que el ratón abandona el elemento.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> La salida del puntero es <code>onmouseout</code>.</p>
+</div></details>
+<h3>V14 · <code>onload</code> se utiliza cuando se carga el documento.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Así aparece en la tabla de eventos de <code>body</code>.</p>
+</div></details>
+<h3>V15 · <code>onresize</code> responde a cambios de tamaño de la ventana.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Es el evento de redimensionamiento.</p>
+</div></details>
+<h3>V16 · <code>onkeydown</code> se ejecuta cuando se suelta la tecla.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> Al pulsarla es <code>onkeydown</code>; al soltarla, <code>onkeyup</code>.</p>
+</div></details>
+<h3>V17 · <code>onchange</code> se relaciona con un cambio de valor en un control.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Así lo recoge la tabla de formularios.</p>
+</div></details>
+<h3>V18 · <code>onblur</code> se ejecuta cuando un elemento obtiene el foco.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> <code>onblur</code> significa perder foco y <code>onfocus</code> obtenerlo.</p>
+</div></details>
+<h3>V19 · Según el material, <code>&lt;div&gt;</code> agrupa normalmente contenido en bloque.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> <code>&lt;div&gt;</code> corresponde a agrupación en bloque.</p>
+</div></details>
+<h3>V20 · El contenido visible de la página se coloca en <code>&lt;head&gt;</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> El contenido visible está en <code>&lt;body&gt;</code>; <code>&lt;head&gt;</code> contiene metadatos.</p>
+</div></details>
+<h3>V21 · <code>&lt;p&gt;</code> sirve para delimitar párrafos.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Es la función de <code>p</code>.</p>
+</div></details>
+<h3>V22 · <code>&lt;h6&gt;</code> es un encabezado de nivel más alto que <code>&lt;h1&gt;</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> <code>h1</code> representa un nivel más alto.</p>
+</div></details>
+<h3>V23 · <code>&lt;sup&gt;</code> produce subíndices y <code>&lt;sub&gt;</code> superíndices.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> Sus funciones son al revés.</p>
+</div></details>
+<h3>V24 · El contenido de <code>&lt;!-- comentario --&gt;</code> se muestra como texto de la página.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> Un comentario HTML no se representa como contenido visible.</p>
+</div></details>
+<h3>V25 · <code>&lt;head&gt;</code> y <code>&lt;header&gt;</code> desempeñan la misma función.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> <code>head</code> contiene metadatos; <code>header</code> es contenido de encabezado dentro del cuerpo.</p>
+</div></details>
+<h3>V26 · <code>&lt;ul&gt;</code> representa una lista desordenada.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> La tabla lo indica expresamente.</p>
+</div></details>
+<h3>V27 · <code>&lt;li&gt;</code> puede formar parte de una lista <code>ol</code> o <code>ul</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Ambos tipos contienen ítems <code>li</code>.</p>
+</div></details>
+<h3>V28 · La tabla de listas visible describe también los elementos de las listas de descripción.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> Se mencionan esas listas, pero la tabla visible solo incluye <code>ul</code>, <code>ol</code> y <code>li</code>.</p>
+</div></details>
+<h3>V29 · <code>&lt;dl&gt;</code> delimita una lista de descripción.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> <code>dl</code> es el contenedor de los términos y sus descripciones.</p>
+</div></details>
+<h3>V30 · <code>&lt;dd&gt;</code> representa un término y <code>&lt;dt&gt;</code> su definición.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> Es al revés: <code>dt</code> designa el término; <code>dd</code> aporta la descripción.</p>
+</div></details>
+<h3>V31 · La numeración de una lista <code>&lt;ol&gt;</code> empieza en 1 por defecto.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> El material señala expresamente el 1 como valor predeterminado.</p>
+</div></details>
+<h3>V32 · <code>start</code> permite definir el número inicial de una lista ordenada.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Se utiliza en <code>&lt;ol&gt;</code> para señalar el primer número.</p>
+</div></details>
+<h3>V33 · <code>type</code> cambia el contenido textual de cada <code>&lt;li&gt;</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> <code>type</code> modifica el estilo de numeración de la lista ordenada, no el texto de sus entradas.</p>
+</div></details>
+<h3>V34 · Una lista de descripción usa elementos <code>&lt;li&gt;</code> para las descripciones.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> Utiliza los elementos <code>dt</code> y <code>dd</code> dentro de <code>dl</code>.</p>
+</div></details>
+<h3>V35 · En el ejemplo 3, la lista ordenada comienza por «Contestar correos».</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Ese es el primer elemento de la lista «Prioridades».</p>
+</div></details>
+<h3>V36 · En el ejemplo 2, el código capturado utiliza <code>&lt;strong&gt;</code> para negrita y <code>&lt;em&gt;</code> para cursiva.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisada</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Ambos elementos se ven en el código del profesor.</p>
+</div></details>
+<hr />
+<h2>13. Preguntas de desarrollo</h2>
+<h3>D01 · Explica la diferencia entre etiqueta, atributo y elemento HTML.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizada</li>
+</ul>
+<details class="study-callout"><summary>Orientación para corregir</summary><div class="study-answer"><p>Una etiqueta delimita o define la clase de contenido (por ejemplo, <code>&lt;a&gt;</code>); un atributo añade información a la etiqueta de apertura (<code>href</code>); el elemento es la estructura completa, incluyendo apertura, contenido y cierre cuando corresponde.</p>
+</div></details>
+<h3>D02 · Descompón el código <code>&lt;a href=&quot;https://example.org&quot; target=&quot;_blank&quot;&gt;Visitar&lt;/a&gt;</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizada</li>
+</ul>
+<details class="study-callout"><summary>Orientación para corregir</summary><div class="study-answer"><p>Etiqueta de apertura: <code>&lt;a ...&gt;</code>; nombre: <code>a</code>; atributos: <code>href</code> y <code>target</code>; valores: <code>https://example.org</code> y <code>_blank</code>; contenido: <code>Visitar</code>; cierre: <code>&lt;/a&gt;</code>.</p>
+</div></details>
+<h3>D03 · ¿Cuáles son los cuatro grupos de atributos comunes de los apuntes?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizada</li>
+</ul>
+<details class="study-callout"><summary>Orientación para corregir</summary><div class="study-answer"><p>Básicos, internacionalización, eventos y foco.</p>
+</div></details>
+<h3>D04 · Describe las funciones de title, id, style y class.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizada</li>
+</ul>
+<details class="study-callout"><summary>Orientación para corregir</summary><div class="study-answer"><p><code>title</code>: información complementaria; <code>id</code>: identificador único; <code>style</code>: CSS en línea; <code>class</code>: clase CSS para aplicar estilos.</p>
+</div></details>
+<h3>D05 · ¿Para qué se utiliza el atributo lang? Escribe un ejemplo.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizada</li>
+</ul>
+<details class="study-callout"><summary>Orientación para corregir</summary><div class="study-answer"><p>Indica el idioma del elemento. Ejemplo: <code>&lt;html lang=&quot;es&quot;&gt;</code>.</p>
+</div></details>
+<h3>D06 · Explica el uso de href y target en un enlace.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizada</li>
+</ul>
+<details class="study-callout"><summary>Orientación para corregir</summary><div class="study-answer"><p><code>href</code> determina el destino del enlace, mientras que <code>target</code> indica dónde abrir ese destino; por ejemplo, <code>_blank</code> solicita una nueva pestaña o ventana.</p>
+</div></details>
+<h3>D07 · Según el material, ¿cómo se diferencian HTML y XML respecto a las etiquetas?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizada</li>
+</ul>
+<details class="study-callout"><summary>Orientación para corregir</summary><div class="study-answer"><p>En HTML las etiquetas forman parte del vocabulario predefinido; con XML se pueden definir etiquetas propias para representar datos.</p>
+</div></details>
+<h3>D08 · Define atributos de eventos y foco a partir de lo explicado por el profesor.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizada</li>
+</ul>
+<details class="study-callout"><summary>Orientación para corregir</summary><div class="study-answer"><p>Los atributos de eventos se utilizan para activar acciones dinámicas, normalmente con JavaScript. El foco es el estado en que un control o elemento ha sido seleccionado para interactuar. Las capturas no aportan el inventario completo de esos atributos.</p>
+</div></details>
+<h3>D09 · Clasifica los eventos del material en cuatro grupos y da dos ejemplos por grupo.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizada</li>
+</ul>
+<details class="study-callout"><summary>Respuesta orientativa</summary><div class="study-answer"><p>Ratón: <code>onclick</code>, <code>onmousemove</code>; documento/body: <code>onload</code>, <code>onresize</code>; teclado: <code>onkeydown</code>, <code>onkeyup</code>; formularios/controles: <code>onchange</code>, <code>onsubmit</code>. También existe <code>onunload</code> o <code>onreset</code> según la agrupación.</p>
+</div></details>
+<h3>D10 · Explica qué es el foco y compara accesskey, tabindex, onfocus y onblur.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizada</li>
+</ul>
+<details class="study-callout"><summary>Respuesta orientativa</summary><div class="study-answer"><p>Foco = elemento seleccionado para interactuar. <code>accesskey</code>: acceso rápido; <code>tabindex</code>: orden de tabulación; <code>onfocus</code>: al obtener el foco; <code>onblur</code>: al perderlo.</p>
+</div></details>
+<h3>D11 · Enumera las cuatro partes generales de un elemento HTML.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizada</li>
+</ul>
+<details class="study-callout"><summary>Respuesta orientativa</summary><div class="study-answer"><p>Etiqueta de apertura, cero o más atributos, contenido (si lo admite) y etiqueta de cierre cuando sea necesaria.</p>
+</div></details>
+<h3>D12 · Diferencia un elemento en línea de uno en bloque, con ejemplos.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizada</li>
+</ul>
+<details class="study-callout"><summary>Respuesta orientativa</summary><div class="study-answer"><p>En línea: ocupa el espacio necesario y puede continuar en la misma línea (<code>span</code>, enlaces). En bloque: delimita contenido que suele comenzar en nueva línea (<code>div</code>, <code>p</code>, encabezados).</p>
+</div></details>
+<h3>D13 · Explica para qué sirven html, head y body.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizada</li>
+</ul>
+<details class="study-callout"><summary>Respuesta orientativa</summary><div class="study-answer"><p><code>html</code>: raíz del documento; <code>head</code>: metadatos y título de la pestaña; <code>body</code>: contenido visible.</p>
+</div></details>
+<h3>D14 · ¿En qué se distinguen onmousedown, onmouseup, onmouseover y onmouseout?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizada</li>
+</ul>
+<details class="study-callout"><summary>Respuesta orientativa</summary><div class="study-answer"><p><code>onmousedown</code>: pulsar botón; <code>onmouseup</code>: soltarlo; <code>onmouseover</code>: el puntero se sitúa sobre el elemento; <code>onmouseout</code>: el puntero lo abandona.</p>
+</div></details>
+<h3>D15 · Enumera los elementos de formato de texto de la tabla 2.5 y explica sus funciones.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelta sin consultar</li>
+</ul>
+<details class="study-callout"><summary>Respuesta orientativa</summary><div class="study-answer"><p><code>p</code>: párrafo; <code>h1</code>–<code>h6</code>: encabezados; <code>br</code>: salto; <code>b</code>: negrita; <code>i</code>/<code>em</code>: cursiva o énfasis; <code>u</code>: subrayado; <code>sup</code>: superíndice; <code>sub</code>: subíndice; <code>center</code>: centrado (obsoleto); <code>strong</code>: importancia; <code>blockquote</code>: cita; <code>hr</code>: separación; comentarios HTML: anotaciones no visibles.</p>
+</div></details>
+<h3>D16 · Explica con dos ejemplos la diferencia entre sup y sub.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelta sin consultar</li>
+</ul>
+<details class="study-callout"><summary>Respuesta orientativa</summary><div class="study-answer"><p><code>E=mc&lt;sup&gt;2&lt;/sup&gt;</code> muestra el 2 elevado; <code>CO&lt;sub&gt;2&lt;/sub&gt;</code> muestra el 2 en subíndice.</p>
+</div></details>
+<h3>D17 · Diferencia los elementos head, header y hgroup según el ejemplo de clase.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelta sin consultar</li>
+</ul>
+<details class="study-callout"><summary>Respuesta orientativa</summary><div class="study-answer"><p><code>head</code> proporciona metadatos; <code>header</code> es un encabezado de contenido visible en <code>body</code>; <code>hgroup</code> agrupa elementos asociados a un encabezado en el ejemplo del temario.</p>
+</div></details>
+<h3>D18 · ¿Qué tres clases de listas HTML5 menciona el material y qué etiquetas se ven en la tabla?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelta sin consultar</li>
+</ul>
+<details class="study-callout"><summary>Respuesta orientativa</summary><div class="study-answer"><p>Ordenadas, desordenadas y de descripción. Las filas visibles explican <code>ol</code>, <code>ul</code> y <code>li</code>. No aparece desarrollada la estructura de listas de descripción en las capturas.</p>
+</div></details>
+<h3>D19 · Explica qué contienen las etiquetas ul, ol y li.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelta sin consultar</li>
+</ul>
+<details class="study-callout"><summary>Respuesta orientativa</summary><div class="study-answer"><p><code>ul</code> delimita una lista desordenada; <code>ol</code> una ordenada; <code>li</code> identifica cada elemento de esas listas.</p>
+</div></details>
+<h3>D20 · ¿Qué diferencia hay entre br y hr?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelta sin consultar</li>
+</ul>
+<details class="study-callout"><summary>Respuesta orientativa</summary><div class="study-answer"><p><code>br</code> introduce un salto de línea dentro del contenido; <code>hr</code> separa temáticamente secciones y suele aparecer como una línea horizontal.</p>
+</div></details>
+<h3>D21 · Explica la función de los seis elementos <code>ul</code>, <code>ol</code>, <code>li</code>, <code>dl</code>, <code>dt</code> y <code>dd</code>.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelta sin consultar</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><code>ul</code>: lista desordenada; <code>ol</code>: ordenada; <code>li</code>: entrada de ambas; <code>dl</code>: lista de descripción; <code>dt</code>: término; <code>dd</code>: descripción.</p>
+</div></details>
+<h3>D22 · Diferencia una lista ordenada, desordenada y de descripción.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelta sin consultar</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p>Ordenada: <code>ol</code> con <code>li</code> y numeración. Desordenada: <code>ul</code> con <code>li</code> y viñetas. Descripción: <code>dl</code> con términos <code>dt</code> y descripciones <code>dd</code>.</p>
+</div></details>
+<h3>D23 · ¿Para qué sirven <code>type</code> y <code>start</code> en una lista <code>&lt;ol&gt;</code>?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelta sin consultar</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p><code>type</code> cambia el estilo de numeración; <code>start</code> cambia el primer número, que por defecto es 1.</p>
+</div></details>
+<h3>D24 · Explica la estructura de una lista de descripción con tres términos.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelta sin consultar</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p>Se abre <code>dl</code>; cada término se escribe en <code>dt</code>, seguido de su texto descriptivo en <code>dd</code>; se cierra <code>dl</code>.</p>
+</div></details>
+<h3>D25 · Describe el orden de las tareas en las dos primeras listas del ejemplo 3.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelta sin consultar</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p>Desordenada: Hacer la compra, Ordenar papeles, Contestar correos. Ordenada: Contestar correos, Hacer la compra, Ordenar papeles.</p>
+</div></details>
+<h3>D26 · Identifica cinco etiquetas de formato que se ven en el código capturado del ejemplo 2.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resuelta sin consultar</li>
+</ul>
+<details class="study-callout"><summary>Mostrar respuesta</summary><div class="study-answer"><p>Entre otras: <code>h1</code>, <code>p</code>, <code>strong</code>, <code>em</code>, <code>u</code>, <code>blockquote</code>, <code>hr</code>, <code>h2</code>, <code>sup</code>, <code>sub</code>. Explica qué muestra cada una.</p>
+</div></details>
+<hr />
+<h2>14. Ejercicios prácticos</h2>
+<h3>P01 · Identifica todas las partes del elemento HTML</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<p>Señala etiqueta de apertura, atributos, valores, contenido y cierre en este código:</p>
+<pre><code class="language-html">&lt;a href=&quot;https://example.org&quot; target=&quot;_blank&quot;&gt;Ver página&lt;/a&gt;
+</code></pre>
+<details class="study-callout"><summary>Mostrar solución propuesta</summary><div class="study-answer"><p>Apertura: <code>&lt;a href=... target=...&gt;</code>; atributos <code>href</code> y <code>target</code>; valores <code>https://example.org</code> y <code>_blank</code>; contenido <code>Ver página</code>; cierre <code>&lt;/a&gt;</code>.</p>
+</div></details>
+<h3>P02 · Crea un enlace a una página externa</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<p>Escribe un enlace cuyo texto sea <strong>Visitar ejemplo</strong> y cuya dirección sea <code>https://example.org</code>.</p>
+<details class="study-callout"><summary>Mostrar solución propuesta</summary><div class="study-answer"><pre><code class="language-html">&lt;a href=&quot;https://example.org&quot;&gt;Visitar ejemplo&lt;/a&gt;
+</code></pre>
+</div></details>
+<h3>P03 · Escribe un párrafo con los cuatro atributos básicos</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<p>Crea un párrafo con <code>title</code>, <code>id</code>, <code>style</code> y <code>class</code>; su texto debe ser <code>Bienvenido</code>.</p>
+<details class="study-callout"><summary>Mostrar solución propuesta</summary><div class="study-answer"><pre><code class="language-html">&lt;p title=&quot;Mensaje&quot; id=&quot;saludo&quot; style=&quot;color: blue;&quot; class=&quot;destacado&quot;&gt;Bienvenido&lt;/p&gt;
+</code></pre>
+</div></details>
+<h3>P04 · Marca el idioma del documento</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<p>Escribe la etiqueta raíz de una página en español y un párrafo en inglés.</p>
+<details class="study-callout"><summary>Mostrar solución propuesta</summary><div class="study-answer"><pre><code class="language-html">&lt;html lang=&quot;es&quot;&gt;
+  &lt;body&gt;
+    &lt;p lang=&quot;en&quot;&gt;Hello!&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</div></details>
+<h3>P05 · Diferencia id y class</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<p>Construye dos párrafos con la misma clase CSS, pero con identificadores diferentes.</p>
+<details class="study-callout"><summary>Mostrar solución propuesta</summary><div class="study-answer"><pre><code class="language-html">&lt;p id=&quot;primero&quot; class=&quot;aviso&quot;&gt;Uno&lt;/p&gt;
+&lt;p id=&quot;segundo&quot; class=&quot;aviso&quot;&gt;Dos&lt;/p&gt;
+</code></pre>
+</div></details>
+<h3>P06 · Programa un botón con onclick</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<p>Reproduce en WebStorm un botón <strong>Haz clic aquí</strong> que invoque <code>saludar()</code> y muestre un mensaje con <code>alert()</code>.</p>
+<details class="study-callout"><summary>Mostrar solución propuesta</summary><div class="study-answer"><pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Eventos HTML&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;button onclick=&quot;saludar()&quot;&gt;Haz clic aquí&lt;/button&gt;
+  &lt;script&gt;
+    function saludar() {
+      alert('¡Hola! Has hecho clic en el botón.');
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</div></details>
+<h3>P07 · Haz que un botón muestre un aviso cuando se haga doble clic.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<details class="study-callout"><summary>Solución orientativa</summary><div class="study-answer"><p>El evento de doble clic es <code>ondblclick</code>.</p>
+<pre><code class="language-html">&lt;button ondblclick=&quot;alert('Doble clic detectado')&quot;&gt;Doble clic&lt;/button&gt;
+</code></pre>
+</div></details>
+<h3>P08 · Crea un campo que muestre qué tecla se ha soltado.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<details class="study-callout"><summary>Solución orientativa</summary><div class="study-answer"><p><code>onkeyup</code> actúa cuando se suelta una tecla.</p>
+<pre><code class="language-html">&lt;input onkeyup=&quot;document.getElementById('resultado').textContent = event.key&quot;
+       placeholder=&quot;Pulsa una tecla&quot;&gt;
+&lt;p id=&quot;resultado&quot;&gt;&lt;/p&gt;
+</code></pre>
+</div></details>
+<h3>P09 · Crea un selector que anuncie un cambio de valor.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<details class="study-callout"><summary>Solución orientativa</summary><div class="study-answer"><p><code>onchange</code> se relaciona con cambios de valor.</p>
+<pre><code class="language-html">&lt;select onchange=&quot;document.getElementById('eleccion').textContent = this.value&quot;&gt;
+  &lt;option value=&quot;&quot;&gt;Elige&lt;/option&gt;
+  &lt;option value=&quot;HTML&quot;&gt;HTML&lt;/option&gt;
+  &lt;option value=&quot;XML&quot;&gt;XML&lt;/option&gt;
+&lt;/select&gt;
+&lt;p id=&quot;eleccion&quot;&gt;&lt;/p&gt;
+</code></pre>
+</div></details>
+<h3>P10 · Utiliza onfocus y onblur para resaltar temporalmente un campo.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<details class="study-callout"><summary>Solución orientativa</summary><div class="study-answer"><p><code>onfocus</code> cuando recibe el foco, <code>onblur</code> cuando lo pierde.</p>
+<pre><code class="language-html">&lt;input onfocus=&quot;this.style.backgroundColor='lightyellow'&quot;
+       onblur=&quot;this.style.backgroundColor='white'&quot;
+       placeholder=&quot;Escribe aquí&quot;&gt;
+</code></pre>
+</div></details>
+<h3>P11 · Crea una estructura con div y span que permita diferenciar bloque y línea.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<details class="study-callout"><summary>Solución orientativa</summary><div class="study-answer"><p><code>div</code> agrupa el bloque y <code>span</code> resalta una parte del texto.</p>
+<pre><code class="language-html">&lt;div style=&quot;border: 1px solid black; padding: 8px;&quot;&gt;
+  &lt;p&gt;Aprendo &lt;span style=&quot;color: blue;&quot;&gt;HTML5&lt;/span&gt;.&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+</div></details>
+<h3>P12 · Escribe un documento HTML5 completo con raíz, cabecera, cuerpo y un botón con onclick.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<details class="study-callout"><summary>Solución orientativa</summary><div class="study-answer"><p><code>html</code> es la raíz, <code>head</code> la cabecera y <code>body</code> el contenido visible.</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Unidad 2 - Tema 3&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;Mi primera página interactiva&lt;/p&gt;
+  &lt;button onclick=&quot;alert('¡Bien hecho!')&quot;&gt;Saludar&lt;/button&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</div></details>
+<h3>P13 · Crea un documento con dos encabezados y un párrafo, separados por un salto de línea.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<details class="study-callout"><summary>Solución orientativa</summary><div class="study-answer"><pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;title&gt;Formato&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Mi página&lt;/h1&gt;
+  &lt;h2&gt;Segundo encabezado&lt;/h2&gt;
+  &lt;p&gt;Primera línea&lt;br&gt;Segunda línea&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</div></details>
+<h3>P14 · Escribe la fórmula E = mc² y CO₂ utilizando etiquetas HTML.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<details class="study-callout"><summary>Solución orientativa</summary><div class="study-answer"><pre><code class="language-html">&lt;p&gt;E = mc&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;CO&lt;sub&gt;2&lt;/sub&gt;&lt;/p&gt;
+</code></pre>
+</div></details>
+<h3>P15 · Construye un texto con negrita, énfasis, subrayado, cita y separación.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<details class="study-callout"><summary>Solución orientativa</summary><div class="study-answer"><pre><code class="language-html">&lt;p&gt;&lt;b&gt;Negrita&lt;/b&gt;, &lt;em&gt;énfasis&lt;/em&gt; y &lt;u&gt;subrayado&lt;/u&gt;.&lt;/p&gt;
+&lt;blockquote&gt;Una cita presentada como bloque.&lt;/blockquote&gt;
+&lt;hr&gt;
+&lt;!-- Comentario no visible --&gt;
+</code></pre>
+</div></details>
+<h3>P16 · Crea una lista ordenada y otra desordenada con tres elementos cada una.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<details class="study-callout"><summary>Solución orientativa</summary><div class="study-answer"><pre><code class="language-html">&lt;ol&gt;
+  &lt;li&gt;Primero&lt;/li&gt;
+  &lt;li&gt;Segundo&lt;/li&gt;
+  &lt;li&gt;Tercero&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+  &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+</div></details>
+<h3>P17 · Construye un encabezado visible y explica por qué no es lo mismo que head.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<details class="study-callout"><summary>Solución orientativa</summary><div class="study-answer"><pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;title&gt;Página&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Título visible&lt;/h1&gt;
+    &lt;p&gt;Descripción de la página&lt;/p&gt;
+  &lt;/header&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p><code>head</code> contiene metadatos; <code>header</code> pertenece al contenido del <code>body</code>. El temario también presenta un ejemplo con <code>hgroup</code> dentro de <code>header</code>.</p>
+</div></details>
+<h3>P18 · Crea una lista de descripción con dos conceptos y sus definiciones.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<details class="study-callout"><summary>Solución orientativa</summary><div class="study-answer"><pre><code class="language-html">&lt;dl&gt;
+    &lt;dt&gt;HTML5&lt;/dt&gt;
+    &lt;dd&gt;Lenguaje de marcas para estructurar una página web.&lt;/dd&gt;
+    &lt;dt&gt;CSS&lt;/dt&gt;
+    &lt;dd&gt;Lenguaje de hojas de estilo para su presentación.&lt;/dd&gt;
+&lt;/dl&gt;
+</code></pre>
+</div></details>
+<h3>P19 · Haz una lista ordenada que comience en el número 5.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<details class="study-callout"><summary>Solución orientativa</summary><div class="study-answer"><pre><code class="language-html">&lt;ol start=&quot;5&quot;&gt;
+    &lt;li&gt;Contestar correos&lt;/li&gt;
+    &lt;li&gt;Hacer la compra&lt;/li&gt;
+    &lt;li&gt;Ordenar papeles&lt;/li&gt;
+&lt;/ol&gt;
+</code></pre>
+<p>El navegador mostrará 5, 6 y 7.</p>
+</div></details>
+<h3>P20 · Reproduce las tres listas del Ejemplo 3 del material de clase.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<details class="study-callout"><summary>Solución orientativa</summary><div class="study-answer"><pre><code class="language-html">&lt;h2&gt;Tareas pendientes&lt;/h2&gt;
+&lt;ul&gt;&lt;li&gt;Hacer la compra&lt;/li&gt;&lt;li&gt;Ordenar papeles&lt;/li&gt;&lt;li&gt;Contestar correos&lt;/li&gt;&lt;/ul&gt;
+&lt;h2&gt;Prioridades&lt;/h2&gt;
+&lt;ol&gt;&lt;li&gt;Contestar correos&lt;/li&gt;&lt;li&gt;Hacer la compra&lt;/li&gt;&lt;li&gt;Ordenar papeles&lt;/li&gt;&lt;/ol&gt;
+&lt;h2&gt;Detalles&lt;/h2&gt;
+&lt;dl&gt;
+  &lt;dt&gt;Contestar correos&lt;/dt&gt;&lt;dd&gt;Importante el correo pendiente al tutor&lt;/dd&gt;
+  &lt;dt&gt;Hacer la compra&lt;/dt&gt;&lt;dd&gt;No queda leche, huevos y pan&lt;/dd&gt;
+  &lt;dt&gt;Ordenar papeles&lt;/dt&gt;&lt;dd&gt;Los apuntes de Lenguaje de marcas&lt;/dd&gt;
+&lt;/dl&gt;
+</code></pre>
+<p>Se trata de una reconstrucción del resultado visible del profesor.</p>
+</div></details>
+<h3>P21 · Completa correctamente el código de una lista de descripción.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<details class="study-callout"><summary>Solución orientativa</summary><div class="study-answer"><p>Código incompleto: <code>&lt;dl&gt;&lt;dt&gt;HTML&lt;/dt&gt;_____ Lenguaje de marcas _____&lt;/dl&gt;</code></p>
+<p>Sustituye los huecos por <code>&lt;dd&gt;</code> y <code>&lt;/dd&gt;</code>:</p>
+<pre><code class="language-html">&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;Lenguaje de marcas&lt;/dd&gt;
+&lt;/dl&gt;
+</code></pre>
+</div></details>
+<h3>P22 · Reproduce el ejemplo 2 de formato de texto con fórmulas y comentario.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completado en WebStorm</li>
+</ul>
+<details class="study-callout"><summary>Solución orientativa</summary><div class="study-answer"><p>Utiliza el <strong>código íntegro del apartado 8.3</strong> y comprueba en el navegador que funcionan <code>strong</code>, <code>em</code>, <code>u</code>, <code>blockquote</code>, <code>hr</code>, <code>h2</code>, <code>sup</code>, <code>sub</code>, y que el comentario no se muestra. Compara el resultado con la figura de clase.</p>
+</div></details>
+<hr />
+<h2>15. Seguimiento</h2>
+<p><strong>Total de este archivo: 162 actividades</strong> (78 tipo test + 36 verdadero/falso + 26 de desarrollo + 22 ejercicios prácticos).</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th style="text-align:right">Total</th>
+<th style="text-align:right">Aciertos</th>
+<th style="text-align:right">Errores</th>
+<th style="text-align:right">Pendientes de repetir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tipo test</td>
+<td style="text-align:right">78</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>Verdadero/falso</td>
+<td style="text-align:right">36</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>Desarrollo</td>
+<td style="text-align:right">26</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>Prácticos</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align:right"><strong>162</strong></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+</tbody>
+</table>
+<h3>Lista de repaso final</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Puedo distinguir una <strong>etiqueta</strong>, un <strong>atributo</strong> y un <strong>elemento</strong>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Identifico <code>href</code>, <code>target</code> y <code>_blank</code> en un enlace.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Recuerdo la diferencia entre <strong>HTML</strong> y <strong>XML</strong> según los apuntes.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Sé enumerar <strong>los cuatro grupos</strong> de atributos comunes.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distingo <code>title</code>, <code>id</code>, <code>style</code> y <code>class</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Sé utilizar <code>lang=&quot;es&quot;</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Explico qué son <strong>evento</strong> y <strong>foco</strong>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Comprendo qué hace <code>onclick=&quot;saludar()&quot;</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Reconozco los siete <strong>eventos del ratón</strong> de la tabla del profesor.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Identifico <code>onload</code>, <code>onunload</code>, <code>onresize</code> y los eventos de teclado.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distingo <code>onfocus</code> y <code>onblur</code>, así como <code>accesskey</code> y <code>tabindex</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Sé diferenciar elementos en línea y en bloque, y usar <code>span</code> y <code>div</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Conozco las funciones de <code>html</code>, <code>head</code> y <code>body</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Identifico los elementos de formato: <code>p</code>, encabezados, <code>br</code>, <code>b</code>, <code>em</code>, <code>u</code>, <code>sup</code>, <code>sub</code>, <code>strong</code>, <code>blockquote</code> y <code>hr</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distingo <code>sup</code> de <code>sub</code> y puedo reproducir las fórmulas del ejemplo.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distingo <code>head</code>, <code>header</code> y <code>hgroup</code> según el material.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Conozco las tres clases de listas y los elementos <code>ul</code>, <code>ol</code>, <code>li</code>, <code>dl</code>, <code>dt</code> y <code>dd</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Sé utilizar <code>type</code> y <code>start</code> en una lista ordenada.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Sé programar una lista ordenada, una desordenada y una de descripción en WebStorm.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Puedo reproducir los ejemplos 2 y 3 del material de clase.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Siguiente paso</div><p>Ampliación basada en las <strong>cuatro capturas adicionales</strong> del 23-11-2026: la tabla B.3 completa, los atributos <code>type</code> y <code>start</code>, el Ejemplo 3 de listas y el código fuente visible del Ejemplo 2. El Ejemplo 3 se reconstruye a partir del resultado mostrado por el profesor; las soluciones prácticas son orientativas, no plantillas oficiales.</p>
+</aside>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

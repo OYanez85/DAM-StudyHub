@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Campus personal de estudio de DAM y otras formaciones.">
+  <title>DAM StudyHub | Mis asignaturas</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <nav aria-label="Navegación"><a href="index.html">Página principal</a></nav>
+    <a class="marca" href="index.html"><span>DAM</span> StudyHub <small>Mis apuntes</small></a>
+    <span class="identidad">Mi campus</span>
+  </header>
+  <main class="campus">
+    <p class="sobrelinea">MI ESPACIO DE APRENDIZAJE</p>
+    <h1>Mis asignaturas</h1>
+    <p class="introduccion">Un espacio para mis apuntes, prácticas y preparación de exámenes.</p>
+    <div class="filtros" aria-label="Filtrar asignaturas" hidden>
+      <label for="buscar">Buscar asignatura</label>
+      <input id="buscar" type="search" placeholder="Ej.: Programación, SQL...">
+      <label for="grupo">Formación</label>
+      <select id="grupo"><option value="todas">Todas</option><option value="dam">DAM</option><option value="otros">Otras formaciones</option></select>
+      <label for="ordenar">Orden</label>
+      <select id="ordenar"><option value="original">Mis asignaturas</option><option value="az">A → Z</option><option value="za">Z → A</option></select>
+    </div>
+    <p id="estado" class="estado" role="status" aria-live="polite">6 asignaturas · 88 apuntes disponibles</p>
+    <section id="tarjetas" class="cuadricula" aria-label="Mis asignaturas">
+      <article class="tarjeta" data-grupo="dam" data-apuntes="37">
+        <a class="portada portada-marcas" href="temario/marcas/index.html" tabindex="-1" aria-hidden="true">&lt;/&gt;</a>
+        <div class="contenido">
+          <h2><a href="temario/marcas/index.html">Lenguajes de Marcas</a></h2>
+          <p class="etiqueta">HTML5 · CSS3 · XML</p>
+          <p class="descripcion">Estructura, presentación y tratamiento de documentos web.</p>
+          <p class="pie-tarjeta"><span>37 apuntes</span><a href="temario/marcas/index.html" aria-label="Consultar temario: Lenguajes de Marcas">Consultar temario <span aria-hidden="true">→</span></a></p>
+        </div>
+      </article>
+      <article class="tarjeta" data-grupo="dam" data-apuntes="18">
+        <a class="portada portada-programacion" href="temario/programacion/index.html" tabindex="-1" aria-hidden="true">{ Java }</a>
+        <div class="contenido">
+          <h2><a href="temario/programacion/index.html">Programación</a></h2>
+          <p class="etiqueta">Java · Python</p>
+          <p class="descripcion">Algoritmos, estructuras de control y programación orientada a objetos.</p>
+          <p class="pie-tarjeta"><span>18 apuntes</span><a href="temario/programacion/index.html" aria-label="Consultar temario: Programación">Consultar temario <span aria-hidden="true">→</span></a></p>
+        </div>
+      </article>
+      <article class="tarjeta" data-grupo="dam" data-apuntes="10">
+        <a class="portada portada-entornos" href="temario/entornos/index.html" tabindex="-1" aria-hidden="true">git &gt;_</a>
+        <div class="contenido">
+          <h2><a href="temario/entornos/index.html">Entornos de Desarrollo</a></h2>
+          <p class="etiqueta">Git · IDE · UML</p>
+          <p class="descripcion">Herramientas de desarrollo, control de versiones y modelado.</p>
+          <p class="pie-tarjeta"><span>10 apuntes</span><a href="temario/entornos/index.html" aria-label="Consultar temario: Entornos de Desarrollo">Consultar temario <span aria-hidden="true">→</span></a></p>
+        </div>
+      </article>
+      <article class="tarjeta" data-grupo="dam" data-apuntes="4">
+        <a class="portada portada-sql" href="temario/sql/index.html" tabindex="-1" aria-hidden="true">SQL</a>
+        <div class="contenido">
+          <h2><a href="temario/sql/index.html">Bases de Datos</a></h2>
+          <p class="etiqueta">SQL · Consultas</p>
+          <p class="descripcion">Diseño de bases de datos relacionales y consultas SQL.</p>
+          <p class="pie-tarjeta"><span>4 apuntes</span><a href="temario/sql/index.html" aria-label="Consultar temario: Bases de Datos">Consultar temario <span aria-hidden="true">→</span></a></p>
+        </div>
+      </article>
+      <article class="tarjeta" data-grupo="dam" data-apuntes="1">
+        <a class="portada portada-linux" href="temario/linux/index.html" tabindex="-1" aria-hidden="true">Linux_</a>
+        <div class="contenido">
+          <h2><a href="temario/linux/index.html">Sistemas Informáticos</a></h2>
+          <p class="etiqueta">Linux · Sistemas</p>
+          <p class="descripcion">Sistemas operativos, terminal y administración de equipos.</p>
+          <p class="pie-tarjeta"><span>1 apunte</span><a href="temario/linux/index.html" aria-label="Consultar temario: Sistemas Informáticos">Consultar temario <span aria-hidden="true">→</span></a></p>
+        </div>
+      </article>
+      <article class="tarjeta" data-grupo="otros" data-apuntes="18">
+        <a class="portada portada-ccst_networking" href="temario/ccst_networking/index.html" tabindex="-1" aria-hidden="true">CCST</a>
+        <div class="contenido">
+          <h2><a href="temario/ccst_networking/index.html">Cisco CCST Networking</a></h2>
+          <p class="etiqueta">Cisco · TCP/IP · Redes</p>
+          <p class="descripcion">Fundamentos de redes, conectividad y diagnóstico.</p>
+          <p class="pie-tarjeta"><span>18 apuntes</span><a href="temario/ccst_networking/index.html" aria-label="Consultar temario: Cisco CCST Networking">Consultar temario <span aria-hidden="true">→</span></a></p>
+        </div>
+      </article>
+    </section>
+    <p id="vacio" class="aviso" hidden>No hay asignaturas que coincidan con la búsqueda.</p>
+  </main>
+  <footer>DAM StudyHub · Campus personal de aprendizaje · HTML5, CSS3 y JavaScript</footer>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tema 09.1 - Repaso - Switch avanzado y clasificacion de notas | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Tema 09.1 - Repaso - Switch avanzado y clasificacion de notas</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/programacion/Tema%2009.1%20-%20Repaso%20-%20Switch%20avanzado%20y%20clasificacion%20de%20notas.md">Archivo Markdown original exportado</a></p>
+<hr />
+<p>modulo: Programación
+curso: 1º DAM
+tema: 5
+tipo: repaso
+estado: parcial
+tags:</p>
+<ul>
+<li>java</li>
+<li>dam/programacion</li>
+<li>switch</li>
+<li>examen</li>
+</ul>
+<hr />
+<h1>Switch avanzado, agrupación de casos y clasificación de notas</h1>
+<p>[[Inicio - Programación]] · [[Tema 05 - Uso de estructuras de control]] · [[Repaso - Condicionales switch y caracteres aleatorios]]</p>
+<aside class="study-callout"><div class="study-callout-title">Resumen de la sesión</div><p>El profesor consolida las estructuras condicionales, agrupa casos con comas, comenta la utilidad de <code>default</code> cuando todos los resultados de Random están cubiertos, compara Java con Python y anuncia los bucles.</p>
+</aside>
+<h2>1. Agrupación de casos</h2>
+<pre><code class="language-java">switch (nota) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        System.out.println(&quot;Insuficiente&quot;);
+        break;
+    case 5:
+        System.out.println(&quot;Suficiente&quot;);
+        break;
+}
+</code></pre>
+<p>Sintaxis moderna (Java 14 en adelante como característica definitiva):</p>
+<pre><code class="language-java">switch (nota) {
+    case 0, 1, 2, 3, 4 -&gt; System.out.println(&quot;Insuficiente&quot;);
+    case 5 -&gt; System.out.println(&quot;Suficiente&quot;);
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Tradicional</th>
+<th>Moderno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Separador</td>
+<td><code>:</code></td>
+<td><code>-&gt;</code></td>
+</tr>
+<tr>
+<td>Agrupación</td>
+<td>Varios case</td>
+<td>Comas</td>
+</tr>
+<tr>
+<td>break</td>
+<td>Habitualmente necesario</td>
+<td>No necesario</td>
+</tr>
+<tr>
+<td>Fall-through</td>
+<td>Posible</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Examen</div><p>Una sintaxis más breve no garantiza mayor rendimiento ni claridad. Con flechas no se continúa al siguiente caso.</p>
+</aside>
+<h2>2. Clasificación de notas aleatorias</h2>
+<p>Ejemplo reconstruido: la transcripción no contiene el código completo ni todas las etiquetas de calificación.</p>
+<pre><code class="language-java">import java.util.Random;
+
+public class ClasificarNotas {
+    public static void main(String[] args) {
+        Random azar = new Random();
+        int nota = azar.nextInt(11);
+        System.out.println(&quot;Nota: &quot; + nota);
+        switch (nota) {
+            case 0, 1, 2, 3, 4 -&gt; System.out.println(&quot;Insuficiente&quot;);
+            case 5 -&gt; System.out.println(&quot;Suficiente&quot;);
+            case 6 -&gt; System.out.println(&quot;Bien&quot;);
+            case 7, 8 -&gt; System.out.println(&quot;Notable&quot;);
+            case 9, 10 -&gt; System.out.println(&quot;Sobresaliente&quot;);
+            default -&gt; System.out.println(&quot;Nota no reconocida&quot;);
+        }
+    }
+}
+</code></pre>
+<p><code>nextInt(11)</code> genera enteros de 0 a 10. El límite superior es exclusivo. <code>nextInt(10)</code> excluiría el 10.</p>
+<pre><code class="language-mermaid">flowchart TD
+    A([Inicio]) --&gt; B[Generar nota 0 a 10]
+    B --&gt; C{switch nota}
+    C --&gt;|0 a 4| D[Insuficiente]
+    C --&gt;|5| E[Suficiente]
+    C --&gt;|6| F[Bien]
+    C --&gt;|7 u 8| G[Notable]
+    C --&gt;|9 o 10| H[Sobresaliente]
+    C -.-&gt;|Otro valor no alcanzable| I[Default]
+    D --&gt; J([Fin])
+    E --&gt; J
+    F --&gt; J
+    G --&gt; J
+    H --&gt; J
+    I --&gt; J
+</code></pre>
+<h2>3. Default</h2>
+<p>Se ejecuta si ningún caso coincide. Si todos los enteros de 0 a 10 están contemplados, <code>default</code> no se ejecutará con <code>nextInt(11)</code>. No es una cuestión de probabilidad: el contrato del método excluye el 11.</p>
+<aside class="study-callout"><div class="study-callout-title">Ampliación técnica</div><p>En una sentencia switch ordinaria sobre un entero, default es opcional. Una expresión switch debe ser exhaustiva; en este ejemplo necesita default. Incluirlo puede ayudar si cambia el origen de los datos.</p>
+</aside>
+<h2>4. Errores frecuentes</h2>
+<ul>
+<li>Olvidar las comillas dobles de un literal String.</li>
+<li>Duplicar o escribir mal la flecha <code>-&gt;</code>.</li>
+<li>Confundir <code>System.out.println()</code> con otras instrucciones.</li>
+<li>Confundir el límite exclusivo de <code>nextInt()</code>.</li>
+<li>Omitir break en un switch tradicional cuando no se desea fall-through.</li>
+</ul>
+<p>NetBeans ofrece autocompletado y advertencias, pero el programador debe comprobar el código.</p>
+<h2>5. Comparación con Python</h2>
+<pre><code class="language-python">match nota:
+    case 0 | 1 | 2 | 3 | 4:
+        print(&quot;Insuficiente&quot;)
+    case 5:
+        print(&quot;Suficiente&quot;)
+    case _:
+        print(&quot;Otra nota&quot;)
+</code></pre>
+<p>Python 3.10 introdujo match-case. La barra vertical expresa patrones alternativos; no equivale de forma general al operador lógico <code>||</code> de Java. La sintaxis varía, pero el fundamento de selección es transferible. Consultar el manual al cambiar de lenguaje.</p>
+<h2>6. Próximo bloque: bucles</h2>
+<p>El profesor anuncia los bucles y destaca su importancia. Como adelanto: <code>for</code>, <code>while</code> y <code>do-while</code> permiten repetir instrucciones. No se desarrollan en esta transcripción.</p>
+<h2>7. Preguntas de autoevaluación</h2>
+<details class="study-question"><summary>1. ¿Qué valores devuelve nextInt(11)?</summary><div class="study-answer"><p>Enteros de 0 a 10, ambos incluidos.</p>
+</div></details>
+<details class="study-question"><summary>2. ¿Puede devolver 11?</summary><div class="study-answer"><p>No, el límite superior es exclusivo.</p>
+</div></details>
+<details class="study-question"><summary>3. ¿Cómo se agrupan 7 y 8 en un switch moderno?</summary><div class="study-answer"><p><code>case 7, 8 -&gt;</code> seguido de una instrucción, bloque o expresión según corresponda.</p>
+</div></details>
+<details class="study-question"><summary>4. ¿Qué función tiene default?</summary><div class="study-answer"><p>Gestionar los valores que no coinciden con ningún case.</p>
+</div></details>
+<details class="study-question"><summary>5. ¿Se ejecuta default si todas las notas posibles están cubiertas?</summary><div class="study-answer"><p>No, en el ejercicio descrito.</p>
+</div></details>
+<details class="study-question"><summary>6. ¿Se necesita break con flechas?</summary><div class="study-answer"><p>No, no hay fall-through.</p>
+</div></details>
+<details class="study-question"><summary>7. ¿Qué sucede si se escribe System.out.println(Suficiente) sin declarar esa variable?</summary><div class="study-answer"><p>Error de compilación. Para imprimir el literal se necesitan comillas dobles.</p>
+</div></details>
+<details class="study-question"><summary>8. ¿Qué símbolo agrupa patrones alternativos en Python match-case?</summary><div class="study-answer"><p>La barra vertical <code>|</code>.</p>
+</div></details>
+<details class="study-question"><summary>9. ¿Qué diferencia hay entre sentencia switch y expresión switch?</summary><div class="study-answer"><p>Una expresión produce un valor y debe ser exhaustiva; una sentencia ordinaria sobre un entero no necesariamente lo es.</p>
+</div></details>
+<details class="study-question"><summary>10. ¿Qué devuelve nextInt(10) como máximo?</summary><div class="study-answer"><ol start="9">
+<li></li>
+</ol>
+</div></details>
+<h2>8. Checklist de examen</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Interpretar switch tradicional y moderno.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Agrupar casos con comas.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Comprender break y default.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Calcular el intervalo de nextInt(n).</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Detectar errores de sintaxis.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Resolver la clasificación de notas.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distinguir sentencia y expresión switch.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Reconocer diferencias básicas con Python.</li>
+</ul>
+<h2>9. Fuentes y alcance</h2>
+<p>Fuente principal: transcripción facilitada del profesor Carlos Ramírez. Los ejemplos completos, las etiquetas de notas no explícitas, las precisiones de versiones y las preguntas son ampliaciones didácticas. La asignación al Tema 05 es provisional hasta revisar el PDF oficial. Las fechas y anécdotas se omiten por no ser relevantes para el examen.</p>
+<p>Material oficial: <a href="https://www.campussinergiafp.es/mod/resource/view.php?id=77859">PDF Tema 5</a> · <a href="https://www.campussinergiafp.es/mod/scorm/view.php?id=77881">SCORM Tema 5</a></p>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

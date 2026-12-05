@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>15 Documentacion CDP y troubleshooting | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>15 Documentacion CDP y troubleshooting</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/ccst_networking/15_Documentacion_CDP_y_troubleshooting.md">Archivo Markdown original exportado</a></p>
+<h1>Documentación, topología y resolución de incidencias</h1>
+<blockquote>
+<p>Sistemas Informáticos · CCST Networking · DAM StudyHub</p>
+</blockquote>
+<h2>Apuntes de estudio complementarios</h2>
+<p>Documenta topología física y lógica, interfaces, cableado, IP/prefijos, gateway y estado. CDP es un protocolo Cisco de descubrimiento de vecinos directamente conectados; LLDP es una alternativa interoperable.</p>
+<pre><code class="language-text">show cdp neighbors
+show cdp neighbors detail
+show ip interface brief
+show interfaces status
+show ip route
+</code></pre>
+<p>Procedimiento: identifica síntoma, recopila evidencias, formula hipótesis, prueba, corrige, verifica y documenta.</p>
+<table>
+<thead>
+<tr>
+<th>Equipo</th>
+<th>Interfaz</th>
+<th>IP/prefijo</th>
+<th>Vecino/puerto</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>G0/0</td>
+<td>192.168.10.1/24</td>
+<td>S1</td>
+<td>Por comprobar</td>
+</tr>
+</tbody>
+</table>
+<p>No confundas conectividad local con conectividad extremo a extremo.</p>
+<h2>Prácticas del material Cisco Networking Essentials 3.0</h2>
+<p>Los objetivos y preguntas siguientes proceden de las guías del ZIP del proyecto. Los apuntes anteriores son explicaciones complementarias, no transcripciones oficiales.</p>
+<h3>37.2.7 — Packet Tracer: Conecte una red según un diagrama de red</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>En esta actividad, completará una topología física según un diagrama de red proporcionado.</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿De qué color son los cables directos de Ethernet en Packet Tracer?</li>
+</ul>
+<p>Fuente: <code>37.2.7 Packet Tracer - Connect a Network Based on a Network Diagram.docx</code>.</p>
+<h3>37.2.12 — Packet Tracer - Use CDP para mapear una red</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Trace una red usando CDP y acceso remoto SSH.</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Existe un dispositivo de red vecino? ¿Qué tipo de dispositivo es? ¿Cuál es su nombre? ¿En qué interfaz está conectado? ¿Figura la dirección IP del dispositivo? Registre la información en la tabla de direcciones.</li>
+<li>¿Cuál es la dirección IP del dispositivo vecino?</li>
+<li>¿Qué tipos de dispositivos de red son los vecinos de este dispositivo? Registre los dispositivos recién detectados en la tabla de direcciones. Incluya el nombre de host, las interfaces y las direcciones IP.</li>
+<li>¿Cuál es el nombre del switch que no tiene dirección IP en la red?</li>
+</ul>
+<p>Fuente: <code>37.2.12 Packet Tracer - Use CDP to Map a Network.docx</code>.</p>
+<h3>37.2.13 — Packet Tracer - Desafío de solución de problemas: Documentar la Red</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>En este laboratorio, documentará una red desconocida para usted.</li>
+<li>Probar la conectividad de red.</li>
+<li>Compilar la información de direccionamiento del host.</li>
+<li>Acceda de forma remota a los dispositivos de puerta de enlace predeterminados.</li>
+<li>Documentar las configuraciones de dispositivos de puerta de enlace predeterminadas.</li>
+<li>Descubra dispositivos en la red.</li>
+<li>Dibuje la topología de la red.</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Qué herramientas o comandos encontró más útiles para documentar la red?</li>
+</ul>
+<p>Fuente: <code>37.2.13 Packet Tracer - Troubleshooting Challenge - Document the Network.docx</code>.</p>
+<h3>37.5.6 — Packet Tracer - Desafío de resolución de problemas - Uso de la documentación para resolver problemas</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>En este laboratorio, utiliza documentación de red para identificar y solucionar problemas de comunicaciones de red.</li>
+<li>Usar varias técnicas y herramientas para identificar los problemas de conectividad.</li>
+<li>Usar la documentación para guiar las iniciativas de solución de problemas.</li>
+<li>Identificar problemas de red específicos.</li>
+<li>Implementar soluciones al los problemas de la red de comunicación.</li>
+<li>Verificar el funcionamiento.</li>
+</ul>
+<p>Fuente: <code>37.5.6 Packet Tracer - Troubleshooting Challenge - Use Documentation to Solve Issues.docx</code>.</p>
+<h2>Registro de aprendizaje</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Leer y comprender los conceptos.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizar las prácticas disponibles.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Registrar comandos, resultados y errores.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Responder las preguntas sin consultar los apuntes.</li>
+</ul>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

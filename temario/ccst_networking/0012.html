@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>11 Configuracion router switch SSH | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>11 Configuracion router switch SSH</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/ccst_networking/11_Configuracion_router_switch_SSH.md">Archivo Markdown original exportado</a></p>
+<h1>Configuración de routers, switches y SSH</h1>
+<blockquote>
+<p>Sistemas Informáticos · CCST Networking · DAM StudyHub</p>
+</blockquote>
+<h2>Apuntes de estudio complementarios</h2>
+<p>Ejemplo didáctico de router (ajusta nombres de interfaz y direcciones a la topología):</p>
+<pre><code class="language-text">enable
+configure terminal
+hostname R1
+enable secret CLAVE_DE_LABORATORIO
+interface gigabitEthernet 0/0
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+exit
+ip domain-name lab.example
+username admin privilege 15 secret CLAVE_UNICA_DE_LABORATORIO
+crypto key generate rsa modulus 2048
+ip ssh version 2
+line vty 0 4
+ login local
+ transport input ssh
+end
+copy running-config startup-config
+</code></pre>
+<p>En switches de capa 2, una SVI permite gestión IP y <code>ip default-gateway</code> configura su salida a otras redes. La SVI requiere condiciones operativas de VLAN. La sintaxis RSA y los rangos VTY varían según IOS.</p>
+<p>Verifica con <code>show ip interface brief</code>, <code>show ip ssh</code> y una sesión SSH. No uses las claves de ejemplo en producción.</p>
+<h2>Prácticas del material Cisco Networking Essentials 3.0</h2>
+<p>Los objetivos y preguntas siguientes proceden de las guías del ZIP del proyecto. Los apuntes anteriores son explicaciones complementarias, no transcripciones oficiales.</p>
+<h3>28.1.4 — Packet Tracer: Implementación de conectividad básica</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Parte 1: Realizar una configuración básica en S1 y S2</li>
+<li>Parte 2: Configurar las PC</li>
+<li>Parte 3: Configurar la interfaz de administración de switches</li>
+</ul>
+<p><strong>Secuencia de trabajo indicada:</strong></p>
+<ul>
+<li>Parte 1: Realizar una configuración básica en S1 y S2</li>
+<li>Parte 2: Configurar las PC</li>
+<li>Parte 3: Configurar la interfaz de administración de switches</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Por qué necesita un switch una dirección IP?</li>
+<li>¿Qué hace el comando no shutdown?</li>
+<li>¿Tuvo éxito? Explique.</li>
+</ul>
+<p>Fuente: <code>28.1.4 Packet Tracer - Implement Basic Connectivity.docx</code>.</p>
+<h3>28.2.4 — Packet Tracer: Configuración inicial del enrutador</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Parte 1: Verificar la configuración predeterminada del enrutador</li>
+<li>Parte 2: Configurar y verificar la configuración inicial del enrutador</li>
+<li>Parte 3: Guardar el archivo de configuración en ejecución</li>
+</ul>
+<p><strong>Secuencia de trabajo indicada:</strong></p>
+<ul>
+<li>Parte 1: Verificar la configuración predeterminada del enrutador</li>
+<li>Parte 2: Configurar y verificar la configuración inicial del enrutador</li>
+<li>Parte 3: Guardar el archivo de configuración en ejecución</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Cuál es el nombre de host del enrutador?</li>
+<li>¿Cuántas interfaces Fast Ethernet tiene el enrutador?</li>
+<li>¿Cuántas interfaces Gigabit Ethernet tiene el enrutador?</li>
+<li>¿Cuántas interfaces seriales tiene el enrutador?</li>
+<li>¿Cuál es el rango de valores que se muestra para las líneas vty?</li>
+</ul>
+<p>Fuente: <code>28.2.4 Packet Tracer - Configure Initial Router Settings.docx</code>.</p>
+<h3>28.3.6 — Packet Tracer - Configure SSH</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Parte 1: Proteger las contraseñas</li>
+<li>Parte 2: Cifrar las comunicaciones</li>
+<li>Parte 3: Verificar la implementación de SSH</li>
+</ul>
+<p><strong>Secuencia de trabajo indicada:</strong></p>
+<ul>
+<li>Parte 1: Proteger las contraseñas</li>
+<li>Parte 2: Cifrar las comunicaciones</li>
+<li>Parte 3: Verificar la implementación de SSH</li>
+</ul>
+<p>Fuente: <code>28.3.6 Packet Tracer - Configure SSH.docx</code>.</p>
+<h2>Registro de aprendizaje</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Leer y comprender los conceptos.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizar las prácticas disponibles.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Registrar comandos, resultados y errores.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Responder las preguntas sin consultar los apuntes.</li>
+</ul>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

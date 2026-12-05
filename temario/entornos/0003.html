@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tema 1.2 - Paradigmas de programacion y arquitectura cliente-servidor | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Tema 1.2 - Paradigmas de programacion y arquitectura cliente-servidor</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/entornos/Tema%201.2%20-%20Paradigmas%20de%20programacion%20y%20arquitectura%20cliente-servidor.md">Archivo Markdown original exportado</a></p>
+<hr />
+<p>title: &quot;Paradigmas de programación y arquitectura cliente-servidor&quot;
+modulo: Entornos de Desarrollo
+curso: 1.º DAM
+tema: 1
+tags:</p>
+<ul>
+<li>DAM/EntornosDesarrollo/Tema1</li>
+<li>paradigmas</li>
+<li>cliente-servidor</li>
+<li>SQL</li>
+<li>codigo-fuente</li>
+</ul>
+<hr />
+<h1>Tema 1 — Paradigmas de programación y arquitectura cliente-servidor</h1>
+<aside class="study-callout"><div class="study-callout-title">Resumen</div><p>Los lenguajes se pueden clasificar según su paradigma y el lugar donde se ejecutan. La tutoría explica la programación declarativa mediante SQL y la resolución de un laberinto, distingue cliente y servidor e introduce la ejecución de programas.</p>
+</aside>
+<h2>1. Clasificación según el paradigma</h2>
+<h3>Programación declarativa</h3>
+<p>Se especifica <strong>qué resultado se desea obtener</strong>, sin detallar necesariamente el procedimiento para conseguirlo.</p>
+<p>El profesor recuerda un ejercicio de resolución de un laberinto mediante instrucciones lógicas: se establecen los movimientos permitidos (arriba, abajo, izquierda y derecha), los obstáculos y el objetivo. El sistema busca una solución y puede retroceder cuando encuentra un camino sin salida.</p>
+<h3>Programación imperativa</h3>
+<p>Como contraste didáctico, en la programación imperativa se expresa <strong>cómo resolver el problema</strong>, mediante una secuencia de instrucciones, condiciones y bucles.</p>
+<table>
+<thead>
+<tr>
+<th>Paradigma</th>
+<th>Pregunta principal</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Declarativo</td>
+<td>¿Qué quiero obtener?</td>
+<td>SQL, Prolog</td>
+</tr>
+<tr>
+<td>Imperativo</td>
+<td>¿Cómo lo consigo?</td>
+<td>Java en su uso imperativo</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Precisión complementaria</div><p>Lisp se menciona junto a Prolog en el contexto histórico de la inteligencia artificial. Lisp se asocia especialmente con la programación funcional y admite otros paradigmas; Prolog es un lenguaje de programación lógica. Java y Python también admiten múltiples paradigmas.</p>
+</aside>
+<h2>2. SQL y bases de datos</h2>
+<p><strong>SQL (Structured Query Language)</strong> permite consultar y manipular datos en bases de datos relacionales. En una consulta declarativa se especifican los datos que se desean recuperar; el gestor decide cómo ejecutar la consulta.</p>
+<h3>Ejemplo complementario basado en la explicación</h3>
+<pre><code class="language-sql">SELECT *
+FROM proveedores
+WHERE provincia IN ('Barcelona', 'Girona', 'Lleida', 'Tarragona');
+</code></pre>
+<ul>
+<li><code>SELECT</code>: información que se desea recuperar.</li>
+<li><code>FROM</code>: tabla de origen.</li>
+<li><code>WHERE</code>: condición que deben cumplir los registros.</li>
+<li><code>IN</code>: conjunto de valores admitidos.</li>
+<li><code>SUM()</code>: función de agregación que permite sumar valores numéricos.</li>
+</ul>
+<pre><code class="language-sql">SELECT SUM(importe) AS total
+FROM proveedores
+WHERE provincia = 'Barcelona';
+</code></pre>
+<p>Los nombres de tablas y columnas son ilustrativos. La tutoría menciona Oracle y MySQL como gestores de bases de datos.</p>
+<aside class="study-callout"><div class="study-callout-title">Idea de examen</div><p>SQL indica qué información obtener. El optimizador del gestor selecciona un plan de ejecución; esto no garantiza que siempre encuentre el plan óptimo absoluto.</p>
+</aside>
+<h2>3. Clasificación según el lugar de ejecución</h2>
+<h3>Lado del cliente (client-side)</h3>
+<p>El navegador recibe los recursos enviados por el servidor y los interpreta o ejecuta localmente.</p>
+<table>
+<thead>
+<tr>
+<th>Tecnología</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTML</td>
+<td>Estructura y contenido de la página</td>
+</tr>
+<tr>
+<td>CSS</td>
+<td>Presentación y estilos</td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td>Comportamiento e interactividad</td>
+</tr>
+</tbody>
+</table>
+<p>HTML es un lenguaje de marcado, CSS un lenguaje de estilos y JavaScript un lenguaje de programación.</p>
+<h3>Lado del servidor (server-side)</h3>
+<p>El servidor procesa solicitudes, puede consultar bases de datos y genera una respuesta para el cliente.</p>
+<p>Tecnologías mencionadas en la clase:</p>
+<ul>
+<li><strong>PHP:</strong> lenguaje de programación de código abierto, utilizado habitualmente en aplicaciones web.</li>
+<li><strong>ASP:</strong> tecnología de Microsoft para páginas dinámicas.</li>
+<li><strong>JSP (JavaServer Pages):</strong> tecnología Java para generar contenido web dinámico.</li>
+</ul>
+<p>El código PHP ejecutado en el servidor no se entrega normalmente al navegador. Este recibe el resultado, por ejemplo, HTML.</p>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Cliente</th>
+<th>Servidor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lugar de procesamiento</td>
+<td>Navegador</td>
+<td>Entorno del servidor</td>
+</tr>
+<tr>
+<td>Tecnologías del ejemplo</td>
+<td>HTML, CSS, JavaScript</td>
+<td>PHP, ASP, JSP</td>
+</tr>
+<tr>
+<td>Función</td>
+<td>Presentar contenido e interactividad</td>
+<td>Procesar solicitudes y datos</td>
+</tr>
+<tr>
+<td>Código fuente</td>
+<td>Recursos enviados al navegador inspeccionables</td>
+<td>Código interno no enviado normalmente</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Precisión complementaria</div><p>JavaScript también puede ejecutarse en el servidor, por ejemplo mediante Node.js. La clasificación depende del entorno de ejecución, no exclusivamente del lenguaje.</p>
+</aside>
+<h2>4. Arquitectura cliente-servidor</h2>
+<p>El ejemplo del profesor consiste en buscar una película en una tienda online. El navegador envía la búsqueda; el servidor procesa la petición, consulta los datos y devuelve los resultados, que el navegador presenta.</p>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant C as Navegador (cliente)
+    participant S as Servidor web
+    participant A as Aplicación del servidor
+    participant B as Base de datos
+    C-&gt;&gt;S: Solicitud de búsqueda
+    S-&gt;&gt;A: Procesar petición
+    A-&gt;&gt;B: Consulta de datos
+    B--&gt;&gt;A: Resultados
+    A--&gt;&gt;S: Respuesta generada
+    S--&gt;&gt;C: HTML y otros recursos
+    Note over C: Interpretación y presentación
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Ejemplo complementario en PHP</div><p>El siguiente fragmento ilustra la generación de HTML en el servidor; no reproduce el código de ninguna tienda real.</p>
+</aside>
+<pre><code class="language-php">&lt;?php
+$pelicula = &quot;Spider-Man&quot;;
+echo &quot;&lt;h1&gt;Resultados para $pelicula&lt;/h1&gt;&quot;;
+?&gt;
+</code></pre>
+<p>El navegador recibe el HTML generado, no necesariamente el código PHP original.</p>
+<h2>5. Servidores web y desarrollo local</h2>
+<table>
+<thead>
+<tr>
+<th>Servidor</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apache HTTP Server</td>
+<td>Servidor web de código abierto</td>
+</tr>
+<tr>
+<td>Nginx</td>
+<td>Servidor web y proxy inverso</td>
+</tr>
+<tr>
+<td>IIS</td>
+<td>Servidor web de Microsoft</td>
+</tr>
+</tbody>
+</table>
+<p>Un entorno web local permite desarrollar y probar aplicaciones sin contratar un alojamiento remoto. El servidor y el navegador pueden ejecutarse en el mismo ordenador, conservando sus funciones diferenciadas.</p>
+<aside class="study-callout"><div class="study-callout-title">Precisión complementaria</div><p>El servidor web y el motor que ejecuta PHP son componentes distintos, aunque pueden estar integrados. La tecnología interna de la tienda mostrada por el profesor no queda confirmada en la transcripción.</p>
+</aside>
+<h2>6. Del código fuente al ejecutable</h2>
+<p>El <strong>código fuente</strong> se escribe utilizando una sintaxis comprensible para el programador. El procesador ejecuta instrucciones en código máquina. La tutoría anuncia este apartado para su posterior explicación.</p>
+<h3>Ampliación didáctica</h3>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Definición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Código fuente</td>
+<td>Instrucciones escritas en un lenguaje de programación</td>
+</tr>
+<tr>
+<td>Compilador</td>
+<td>Traduce código a otra representación, como código máquina o bytecode</td>
+</tr>
+<tr>
+<td>Intérprete</td>
+<td>Ejecuta un programa mediante un entorno de interpretación</td>
+</tr>
+<tr>
+<td>Bytecode</td>
+<td>Representación intermedia ejecutable por una máquina virtual</td>
+</tr>
+<tr>
+<td>Código máquina</td>
+<td>Instrucciones nativas del procesador</td>
+</tr>
+</tbody>
+</table>
+<p>Ejemplo de Java:</p>
+<pre><code class="language-mermaid">flowchart TD
+    A[Codigo fuente .java] --&gt; B[Compilador javac]
+    B --&gt; C[Bytecode .class]
+    C --&gt; D[JVM]
+    D --&gt; E[Ejecucion en el procesador]
+</code></pre>
+<p>Java utiliza una máquina virtual que puede interpretar y compilar bytecode durante la ejecución. Python presenta un modelo distinto; sus detalles dependen de la implementación.</p>
+<h2>7. Conceptos clave para el examen</h2>
+<ul>
+<li><strong>Declarativo:</strong> qué resultado obtener.</li>
+<li><strong>Imperativo:</strong> cómo obtenerlo.</li>
+<li><strong>SQL:</strong> lenguaje de consulta y manipulación de datos.</li>
+<li><strong>Cliente:</strong> solicita recursos y procesa los que recibe.</li>
+<li><strong>Servidor:</strong> atiende solicitudes y genera respuestas.</li>
+<li><strong>HTML / CSS / JavaScript:</strong> estructura, presentación y comportamiento.</li>
+<li><strong>PHP:</strong> ejemplo de programación del lado del servidor.</li>
+<li><strong>Código máquina:</strong> instrucciones que ejecuta directamente el procesador.</li>
+</ul>
+<h2>8. Autoevaluación</h2>
+<details class="study-question"><summary>1. ¿Qué diferencia existe entre programación declarativa e imperativa?</summary><div class="study-answer"><p>La declarativa especifica el resultado; la imperativa describe el procedimiento.</p>
+</div></details>
+<details class="study-question"><summary>2. ¿Por qué SQL se considera declarativo en sus consultas?</summary><div class="study-answer"><p>Porque se indican los datos deseados y el gestor decide cómo recuperarlos.</p>
+</div></details>
+<details class="study-question"><summary>3. ¿Qué función desempeñan SELECT, FROM y WHERE?</summary><div class="study-answer"><p>Seleccionar información, identificar la tabla de origen y establecer condiciones, respectivamente.</p>
+</div></details>
+<details class="study-question"><summary>4. ¿Dónde se interpretan HTML y CSS en el ejemplo de la tutoría?</summary><div class="study-answer"><p>En el navegador del cliente.</p>
+</div></details>
+<details class="study-question"><summary>5. ¿Por qué no se ve normalmente el código PHP al inspeccionar una página?</summary><div class="study-answer"><p>Porque se ejecuta en el servidor, que devuelve el resultado generado.</p>
+</div></details>
+<details class="study-question"><summary>6. ¿Qué ocurre cuando se realiza una búsqueda en una tienda online?</summary><div class="study-answer"><p>El cliente envía una petición, el servidor procesa la búsqueda y devuelve los resultados.</p>
+</div></details>
+<details class="study-question"><summary>7. ¿Qué diferencia hay entre un servidor web local y uno remoto?</summary><div class="study-answer"><p>Su ubicación respecto al usuario; ambos pueden desempeñar la función de servidor.</p>
+</div></details>
+<details class="study-question"><summary>8. ¿Qué servidores web se mencionan o identifican en la explicación?</summary><div class="study-answer"><p>Apache, Nginx y el servidor de Microsoft (IIS).</p>
+</div></details>
+<details class="study-question"><summary>9. ¿Qué código ejecuta directamente el procesador?</summary><div class="study-answer"><p>Código máquina.</p>
+</div></details>
+<details class="study-question"><summary>10. ¿Qué genera javac al compilar un archivo Java?</summary><div class="study-answer"><p>Bytecode en archivos .class, que ejecuta la JVM. Esta pregunta pertenece a la ampliación didáctica.</p>
+</div></details>
+<h2>9. Indicaciones del profesor</h2>
+<ul>
+<li>Revisar la clasificación y los ejemplos de lenguajes de programación.</li>
+<li>Leer el apartado sobre ejecución de programas antes de la tutoría.</li>
+<li>Utilizar la tutoría para resolver dudas sobre las tipologías de lenguajes.</li>
+</ul>
+<h2>10. Apuntes relacionados</h2>
+<ul>
+<li>[[ED - T1 - Lenguajes informaticos, YAML y Netplan]]</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Conclusión</div><p>Comprender los paradigmas, el lugar de ejecución y la transformación del código fuente permite entender cómo se desarrolla y ejecuta una aplicación. En una aplicación web, cliente y servidor colaboran para presentar información y procesar datos.</p>
+</aside>
+<hr />
+<p><strong>Fuente:</strong> transcripción de la tutoría facilitada por el estudiante. Se han eliminado digresiones, normalizado términos técnicos y marcado las ampliaciones y precisiones complementarias. La adscripción al Tema 1 se basa en el índice del módulo y la continuidad temática.</p>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

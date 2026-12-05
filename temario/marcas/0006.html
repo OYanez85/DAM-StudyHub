@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tema 03 - Evolucion de los lenguajes de marcas | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Tema 03 - Evolucion de los lenguajes de marcas</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/marcas/01%20-%20Fundamentos/Tema%2003%20-%20Evolucion%20de%20los%20lenguajes%20de%20marcas.md">Archivo Markdown original exportado</a></p>
+<hr />
+<h2>tags: [examen, tema-03, material-profesor]
+estado: pendiente
+fuente: Capturas de los apuntes aportadas el 21-11-2026
+unidad: 1</h2>
+<h1>Tema 03 · Evolución de los lenguajes de marcas</h1>
+<p>[[Inicio]] · [[Tema 02 - Conceptos basicos]] · [[Registro de errores]]</p>
+<aside class="study-callout"><div class="study-callout-title">Fuente y alcance</div><p>Unidad 1, apartado 3 (A–E). Versión ampliada con las seis nuevas capturas. Preguntas orientativas, no preguntas confirmadas de examen. Se conserva la terminología del material; las simplificaciones técnicas se señalan expresamente.</p>
+</aside>
+<h2>A. SGML</h2>
+<p><strong>SGML (Standard Generalized Markup Language)</strong> es un estándar de lenguaje de marcado generalizado. Surgió en <strong>1986</strong>, como mejora y ampliación de GML, siguiendo la norma <strong>ISO 8879</strong>.</p>
+<aside class="study-callout"><div class="study-callout-title">Concepto clave de examen</div><p>SGML es un <strong>metalenguaje</strong>: permite definir otros lenguajes de marcas específicos.</p>
+</aside>
+<h3>Características</h3>
+<ul>
+<li>Estándar internacional y no propietario.</li>
+<li>Facilita la gestión, publicación e intercambio de documentos digitales.</li>
+<li>Independiente del hardware y del software empleados.</li>
+<li>Permite transferir documentación entre diferentes sistemas operativos, programas de edición y presentación y soportes físicos, sin pérdida de información.</li>
+<li>No incluye instrucciones que determinen por sí mismas cómo se verá el documento en pantalla o impreso: requiere información de estilo adicional.</li>
+<li>Es un marco general abierto que no impone un conjunto concreto de etiquetas.</li>
+<li>Su potencia y flexibilidad van acompañadas de complejidad, lo que explica su desuso general según los apuntes.</li>
+<li>Ha servido de base histórica a lenguajes como HTML, XML y HTML5, según el material.</li>
+</ul>
+<h3>Tres propiedades fundamentales</h3>
+<ol>
+<li>Codificación descriptiva.</li>
+<li>Introducción del concepto de tipo de documento.</li>
+<li>Independencia del sistema que representa el documento.</li>
+</ol>
+<h3>Objetos SGML</h3>
+<table>
+<thead>
+<tr>
+<th>Objeto</th>
+<th>Función</th>
+<th>Declaración</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elementos</td>
+<td>Etiquetas y atributos locales</td>
+<td><code>&lt;!ELEMENT ...&gt;</code></td>
+</tr>
+<tr>
+<td>Referencias a entidades</td>
+<td>Unidades de contenido; conjuntos de caracteres referibles como una unidad</td>
+<td><code>&lt;!ENTITY ...&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Componentes de un documento SGML</h3>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Declaración SGML</td>
+<td>Define los caracteres, delimitadores, sintaxis y normativa aplicable. Si no se explicita, se recurre a la configuración por defecto descrita en el material.</td>
+</tr>
+<tr>
+<td>Declaración de tipo de documento (DTD)</td>
+<td>Establece la gramática: los nombres de las marcas, el contenido permitido y la estructura. Debe respetar la declaración SGML.</td>
+</tr>
+<tr>
+<td>Instancia del documento</td>
+<td>Documento concreto con texto y marcado, organizado conforme a la DTD.</td>
+</tr>
+</tbody>
+</table>
+<p>La DTD suele estar en un archivo separado con extensión <code>.dtd</code>, referenciado desde el documento. Según los apuntes, el parser comprueba las reglas, interpreta etiquetas, resuelve referencias a archivos y ejecuta instrucciones de procesamiento. Si una DTD exige un título y el documento carece de él, no se valida.</p>
+<h3>Ejemplo DocBook del material</h3>
+<pre><code class="language-sgml">&lt;!DOCTYPE book PUBLIC &quot;-//OASIS//DTD DocBook V3.1//EN&quot; []&gt;
+</code></pre>
+<ul>
+<li><code>book</code>: tipo de documento.</li>
+<li><code>PUBLIC</code>: identificación pública de la DTD DocBook.</li>
+<li>La DTD establece la gramática que se debe respetar.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Precisión terminológica</div><p>Los apuntes presentan este ejemplo en la explicación de la declaración SGML. La construcción mostrada es una declaración de tipo de documento (<code>DOCTYPE</code>), que no es lo mismo que la declaración SGML propiamente dicha. El ejemplo largo de DocBook muestra una instancia que referencia una DTD, no el contenido de la DTD.</p>
+</aside>
+<p>Ejemplo abreviado de instancia, adaptado del código mostrado:</p>
+<pre><code class="language-sgml">&lt;!DOCTYPE book PUBLIC &quot;-//OASIS//DTD DocBook V4.1//EN&quot;&gt;
+&lt;book lang=&quot;es&quot;&gt;
+  &lt;bookinfo&gt;
+    &lt;date&gt;Abril 2021&lt;/date&gt;
+    &lt;title&gt;Lenguaje de marcas&lt;/title&gt;
+    &lt;author&gt;
+      &lt;firstname&gt;Nombre&lt;/firstname&gt;
+      &lt;surname&gt;Apellido1 Apellido2&lt;/surname&gt;
+    &lt;/author&gt;
+  &lt;/bookinfo&gt;
+  &lt;chapter id=&quot;capitulo1&quot;&gt;
+    &lt;title&gt;Evolución de los lenguajes de marcas&lt;/title&gt;
+    &lt;para&gt;Texto...&lt;/para&gt;
+    &lt;sect1 id=&quot;seccion1&quot;&gt;
+      &lt;title&gt;SGML&lt;/title&gt;
+      &lt;para&gt;Introducción&lt;/para&gt;
+    &lt;/sect1&gt;
+  &lt;/chapter&gt;
+&lt;/book&gt;
+</code></pre>
+<p>Para distribuir un documento en varios archivos, el material muestra la declaración de una entidad externa dentro del <code>DOCTYPE</code>:</p>
+<pre><code class="language-sgml">&lt;!DOCTYPE book PUBLIC &quot;-//OASIS//DTD DocBook V4.1//EN&quot; [
+  &lt;!ENTITY capitulo2.sgml SYSTEM &quot;capitulo2.sgml&quot;&gt;
+]&gt;
+</code></pre>
+<p>La entidad identifica el archivo externo <code>capitulo2.sgml</code>; su declaración no inserta por sí sola el contenido. Los apuntes enumeran Vim, Emacs, Bloc de notas, Notepad++, Gedit y Visual Studio Code como editores posibles, y recomiendan VS Code.</p>
+<h3>Jerarquía según los apuntes</h3>
+<pre><code class="language-mermaid">graph TD
+    GML --&gt;|1986 · ISO 8879| SGML
+    SGML --&gt; HTML
+    SGML --&gt; XML
+    XML --&gt; XHTML
+</code></pre>
+<p>La figura original coloca a HTML y XML como ramas de SGML, y a XHTML bajo XML. Se añade GML para representar el antecedente indicado en el texto.</p>
+<h2>B. HTML</h2>
+<p><strong>HTML (HyperText Markup Language)</strong>: lenguaje de marcas hipertextual. En su origen histórico sigue el estándar SGML, tal como se explica en los apuntes.</p>
+<ul>
+<li>La World Wide Web (WWW) fue un proyecto desarrollado por <strong>Tim Berners-Lee</strong> a principios de los años noventa.</li>
+<li>Su objetivo era enlazar grandes volúmenes de información ubicados en distintos sistemas.</li>
+<li>En entornos científicos se buscaba compartir datos, noticias y documentación.</li>
+<li>Para describir esos documentos se creó HTML.</li>
+</ul>
+<h3>Dos estándares de partida</h3>
+<ul>
+<li><strong>ASCII</strong>: representación binaria de caracteres del alfabeto latino, caracteres de control y símbolos; facilita el intercambio de texto entre ordenadores.</li>
+<li><strong>SGML</strong>: aporta la estructura documental.</li>
+</ul>
+<p>HTML es más sencillo que SGML porque incorpora los elementos imprescindibles, lo que favoreció su uso en páginas web.</p>
+<h3>Inconvenientes según el material</h3>
+<ul>
+<li>Conjunto limitado de etiquetas.</li>
+<li>El documento reúne estructura y diseño.</li>
+<li>Limitaciones históricas para mostrar contenido dinámico; las versiones posteriores empiezan a incorporarlo, según el texto.</li>
+<li>Mantenimiento costoso de páginas.</li>
+<li>Adecuado para presentar información, menos orientado a su procesamiento o almacenamiento.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Nota de clase</div><p>El material recomienda Visual Studio Code como editor. La explicación de HTML corresponde a su origen histórico; no debe extrapolarse automáticamente a todas sus versiones.</p>
+</aside>
+<h2>C. XML</h2>
+<p><strong>XML (Extensible Markup Language)</strong>, lenguaje de marcas extensible, aparece en <strong>1996 según los apuntes</strong>. Deriva de SGML y es un metalenguaje que permite definir lenguajes adaptados a diferentes usos. Contiene un subconjunto de la funcionalidad de SGML, con menor complejidad.</p>
+<p>Es descriptivo o semántico. Su objetivo es estructurar la información mediante etiquetas propias y una gramática que puede determinar la jerarquía mediante una DTD. El material cita MathML (fórmulas matemáticas), XSL (hojas de estilo) y RDF (descripción de recursos).</p>
+<h3>Siete características de XML</h3>
+<ol>
+<li>Permite definir etiquetas propias y asignarles atributos.</li>
+<li>Los metadatos integrados favorecen la descripción e indexación de información, según el material.</li>
+<li>Separa la estructura del documento y su diseño.</li>
+<li>Facilita la exportación a otros formatos, como HTML, PDF y RTF. La figura incluye también DOCX, XLSX y PPTX.</li>
+<li>Permite compartir documentos entre sistemas operativos y plataformas, incluidas aplicaciones web y bases de datos.</li>
+<li>Permite utilizar distintos juegos de caracteres, favoreciendo la internacionalización.</li>
+<li>Es un estándar abierto, de uso libre según los apuntes.</li>
+</ol>
+<p>Las recomendaciones XML están disponibles en el W3C (World Wide Web Consortium).</p>
+<h2>D. Comparativa XML y HTML</h2>
+<table>
+<thead>
+<tr>
+<th>XML</th>
+<th>HTML</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Metalenguaje</td>
+<td>Lenguaje de marcas</td>
+</tr>
+<tr>
+<td>Subconjunto funcional de SGML</td>
+<td>Derivado históricamente de SGML</td>
+</tr>
+<tr>
+<td>No es un lenguaje de presentación</td>
+<td>Orientado a la presentación</td>
+</tr>
+<tr>
+<td>Describe información</td>
+<td>Da formato y muestra información</td>
+</tr>
+<tr>
+<td>Dinámico, destinado a transferir datos</td>
+<td>Estático, destinado a mostrar datos (según la tabla)</td>
+</tr>
+<tr>
+<td>Permite nuevas marcas</td>
+<td>Marcas predefinidas en su estándar</td>
+</tr>
+<tr>
+<td>Obliga a cerrar etiquetas</td>
+<td>Algunas etiquetas pueden omitirse</td>
+</tr>
+<tr>
+<td>Conserva espacios en blanco según la tabla</td>
+<td>Normalmente no conserva todos los espacios al presentar texto</td>
+</tr>
+<tr>
+<td>Navegador como plataforma de aplicaciones según la tabla</td>
+<td>Navegador para mostrar información según la tabla</td>
+</tr>
+<tr>
+<td>Exige orden estructural</td>
+<td>Más tolerante en el procesamiento</td>
+</tr>
+<tr>
+<td>Interoperabilidad con SGML y HTML</td>
+<td>Facilita transferencia de información web</td>
+</tr>
+<tr>
+<td><strong>Almacenar y transferir datos</strong></td>
+<td><strong>Presentar datos</strong></td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Para el examen y para la práctica</div><p>Esta tabla reproduce el enfoque didáctico del profesor. No significa que HTML moderno sea necesariamente estático, que acepte cualquier desorden, ni que XML sea dinámico por sí mismo. Tampoco todos los espacios se conservan en todas las operaciones XML. La separación de estructura y estilo también es posible en HTML moderno. Se distingue la fecha de aparición que indican los apuntes de la fecha de recomendación formal; aquí se pregunta la primera. Un elemento vacío XML puede escribirse como <code>&lt;elemento/&gt;</code>.</p>
+</aside>
+<h2>E. Comparativa XML y SGML</h2>
+<table>
+<thead>
+<tr>
+<th>XML</th>
+<th>SGML</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subconjunto funcional de SGML, más sencillo</td>
+<td>Muy complejo</td>
+</tr>
+<tr>
+<td>Documento bien formado sin requerir validación</td>
+<td>Requiere validación según el material</td>
+</tr>
+<tr>
+<td>Uso extendido en diferentes áreas</td>
+<td>Uso restringido por su complejidad</td>
+</tr>
+<tr>
+<td>Compatible con HTML según los apuntes</td>
+<td>Sin compatibilidad específica con HTML según la tabla</td>
+</tr>
+<tr>
+<td>Formato y estilo relativamente fáciles de aplicar</td>
+<td>Formato y estilo relativamente difíciles de aplicar</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Bien formado no equivale a válido</div><p>Según la comparación, XML introduce la posibilidad de un documento bien formado sin requerir validación. Estar bien formado se refiere a respetar la sintaxis; validar significa comprobar que además se respeta la gramática correspondiente. La afirmación de compatibilidad con HTML en la tabla no implica que cualquier documento HTML sea un documento XML bien formado.</p>
+</aside>
+<p>El material utiliza «marca» y «etiqueta» indistintamente a lo largo de las unidades.</p>
+<h2>Resumen para memorizar</h2>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Dato clave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GML</td>
+<td>Antecedente de SGML</td>
+</tr>
+<tr>
+<td>SGML</td>
+<td>Metalenguaje, 1986</td>
+</tr>
+<tr>
+<td>ISO 8879</td>
+<td>Norma asociada a SGML</td>
+</tr>
+<tr>
+<td>SGML y presentación</td>
+<td>Requiere información de estilo adicional</td>
+</tr>
+<tr>
+<td>SGML y etiquetas</td>
+<td>No impone un conjunto concreto</td>
+</tr>
+<tr>
+<td>HTML</td>
+<td>HyperText Markup Language</td>
+</tr>
+<tr>
+<td>WWW</td>
+<td>World Wide Web</td>
+</tr>
+<tr>
+<td>Tim Berners-Lee</td>
+<td>Desarrollo del proyecto WWW</td>
+</tr>
+<tr>
+<td>XML y HTML</td>
+<td>Ramas de SGML en la figura</td>
+</tr>
+<tr>
+<td>XHTML</td>
+<td>Aparece bajo XML en la figura</td>
+</tr>
+<tr>
+<td>Tres propiedades SGML</td>
+<td>Codificación descriptiva, tipo de documento, independencia del sistema</td>
+</tr>
+<tr>
+<td>Tres componentes SGML</td>
+<td>Declaración SGML, DTD, instancia</td>
+</tr>
+<tr>
+<td><code>&lt;!ELEMENT</code> / <code>&lt;!ENTITY</code></td>
+<td>Declaraciones de elementos / entidades</td>
+</tr>
+<tr>
+<td>Parser</td>
+<td>Comprueba reglas, interpreta etiquetas y resuelve referencias</td>
+</tr>
+<tr>
+<td>HTML: bases</td>
+<td>ASCII y SGML</td>
+</tr>
+<tr>
+<td>XML</td>
+<td>Extensible Markup Language; 1996 según los apuntes</td>
+</tr>
+<tr>
+<td>XML: tipo</td>
+<td>Metalenguaje descriptivo o semántico</td>
+</tr>
+<tr>
+<td>W3C</td>
+<td>World Wide Web Consortium</td>
+</tr>
+<tr>
+<td>XML vs HTML</td>
+<td>Almacenar y transferir / presentar</td>
+</tr>
+<tr>
+<td>XML vs SGML</td>
+<td>Menor complejidad; bien formado sin validación obligatoria</td>
+</tr>
+</tbody>
+</table>
+<h2>Banco de preguntas</h2>
+<p>Responde antes de desplegar las soluciones. Marca la casilla cuando domines la pregunta.</p>
+<h3>Preguntas tipo test (46)</h3>
+<h4>LM-03-MP-01</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿En qué año apareció SGML según los apuntes?</p>
+<ul>
+<li>A) 1980</li>
+<li>B) 1986</li>
+<li>C) 1990</li>
+<li>D) 1996</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>B.</strong> En 1986, como mejora y ampliación de GML.</p>
+</div></details>
+<h4>LM-03-MP-02</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué norma se asocia a SGML?</p>
+<ul>
+<li>A) ISO 9001</li>
+<li>B) ISO 27001</li>
+<li>C) ISO 8879</li>
+<li>D) ISO 8601</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>C.</strong> ISO 8879.</p>
+</div></details>
+<h4>LM-03-MP-03</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué lenguaje fue mejorado y ampliado para dar lugar a SGML?</p>
+<ul>
+<li>A) GML</li>
+<li>B) HTML</li>
+<li>C) XML</li>
+<li>D) XHTML</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>A.</strong> GML.</p>
+</div></details>
+<h4>LM-03-MP-04</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué significan las siglas SGML?</p>
+<ul>
+<li>A) Simple General Markup Language</li>
+<li>B) Standard Generalized Machine Language</li>
+<li>C) Structured General Markup Language</li>
+<li>D) Standard Generalized Markup Language</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>D.</strong> Standard Generalized Markup Language.</p>
+</div></details>
+<h4>LM-03-MP-05</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Cómo se define SGML con mayor precisión en el material?</p>
+<ul>
+<li>A) Un sistema operativo</li>
+<li>B) Un metalenguaje</li>
+<li>C) Un editor de texto</li>
+<li>D) Un lenguaje de programación</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>B.</strong> Un metalenguaje que permite definir otros lenguajes de marcas.</p>
+</div></details>
+<h4>LM-03-MP-06</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Cuál es un objetivo común de los lenguajes definidos mediante SGML?</p>
+<ul>
+<li>A) Impedir el intercambio de documentos</li>
+<li>B) Depender de un fabricante</li>
+<li>C) Facilitar la gestión, publicación e intercambio documental</li>
+<li>D) Obligar al uso de un sistema operativo</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>C.</strong> Facilitar la gestión, publicación y el intercambio de documentos digitales.</p>
+</div></details>
+<h4>LM-03-MP-07</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué caracteriza a SGML como estándar?</p>
+<ul>
+<li>A) Internacional y no propietario</li>
+<li>B) Propietario y exclusivo de un fabricante</li>
+<li>C) Dependiente de un único sistema operativo</li>
+<li>D) Exclusivo de impresoras</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>A.</strong> Es internacional y no propietario.</p>
+</div></details>
+<h4>LM-03-MP-08</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué permite el sistema de codificación de SGML?</p>
+<ul>
+<li>A) Transferir solo imágenes</li>
+<li>B) Transferir solo dentro del mismo sistema operativo</li>
+<li>C) Transferir documentos perdiendo información</li>
+<li>D) Transferir documentación entre distintos sistemas sin pérdida de información</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>D.</strong> Permite intercambiar documentación con diferentes sistemas, software y soportes.</p>
+</div></details>
+<h4>LM-03-MP-09</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué necesita un documento SGML para especificar su aspecto visual?</p>
+<ul>
+<li>A) Una contraseña</li>
+<li>B) Información adicional relativa al estilo</li>
+<li>C) Otro sistema operativo</li>
+<li>D) Un conjunto obligatorio de imágenes</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>B.</strong> SGML no determina por sí mismo la presentación.</p>
+</div></details>
+<h4>LM-03-MP-10</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Impone SGML un conjunto concreto de etiquetas?</p>
+<ul>
+<li>A) Sí, siempre</li>
+<li>B) Solo para imprimir</li>
+<li>C) No</li>
+<li>D) Solo para HTML</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>C.</strong> Es un marco abierto que no obliga a utilizar etiquetas concretas.</p>
+</div></details>
+<h4>LM-03-MP-11</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué factor explica su desuso general según el texto?</p>
+<ul>
+<li>A) Su complejidad</li>
+<li>B) Su incapacidad de transmitir documentos</li>
+<li>C) La falta de flexibilidad</li>
+<li>D) Su carácter propietario</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>A.</strong> Su carácter abierto aporta complejidad, a pesar de su potencia y flexibilidad.</p>
+</div></details>
+<h4>LM-03-MP-12</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué lenguajes aparecen directamente bajo SGML en la figura?</p>
+<ul>
+<li>A) XHTML y GML</li>
+<li>B) HTML y XHTML</li>
+<li>C) GML y XML</li>
+<li>D) HTML y XML</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>D.</strong> HTML y XML.</p>
+</div></details>
+<h4>LM-03-MP-13</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Bajo qué lenguaje aparece XHTML en el esquema?</p>
+<ul>
+<li>A) HTML</li>
+<li>B) XML</li>
+<li>C) GML</li>
+<li>D) Ninguno</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>B.</strong> La figura coloca XHTML bajo XML.</p>
+</div></details>
+<h4>LM-03-MP-14</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué significan las siglas HTML?</p>
+<ul>
+<li>A) HyperText Machine Language</li>
+<li>B) HyperTransfer Markup Language</li>
+<li>C) HyperText Markup Language</li>
+<li>D) HighText Markup Language</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>C.</strong> HyperText Markup Language.</p>
+</div></details>
+<h4>LM-03-MP-15</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Quién desarrolló el proyecto WWW según los apuntes?</p>
+<ul>
+<li>A) Tim Berners-Lee</li>
+<li>B) Un fabricante de impresoras</li>
+<li>C) El equipo de Visual Studio Code</li>
+<li>D) No se identifica en el texto</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>A.</strong> Tim Berners-Lee.</p>
+</div></details>
+<h4>LM-03-MP-16</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿En qué periodo sitúan los apuntes el desarrollo del proyecto WWW?</p>
+<ul>
+<li>A) Finales de los años setenta</li>
+<li>B) Principios de los años ochenta</li>
+<li>C) Finales de los años noventa</li>
+<li>D) Principios de los años noventa</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>D.</strong> A principios de los años noventa.</p>
+</div></details>
+<h4>LM-03-MP-17</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Cuál era el objetivo del proyecto WWW descrito?</p>
+<ul>
+<li>A) Crear documentos independientes sin enlaces</li>
+<li>B) Enlazar información de diferentes sistemas para compartirla</li>
+<li>C) Diseñar exclusivamente documentos impresos</li>
+<li>D) Sustituir los sistemas operativos</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>B.</strong> Enlazar grandes volúmenes de información distribuidos en diferentes sistemas.</p>
+</div></details>
+<h4>LM-03-MP-18</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué editor recomienda el material?</p>
+<ul>
+<li>A) Word</li>
+<li>B) LibreOffice Writer</li>
+<li>C) Visual Studio Code</li>
+<li>D) Ningún editor</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>C.</strong> Visual Studio Code.</p>
+</div></details>
+<h4>LM-03-MP-19</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Cuáles son las tres propiedades de SGML?</p>
+<ul>
+<li>A) Codificación descriptiva, tipo de documento e independencia del sistema</li>
+<li>B) Diseño fijo, código binario y dependencia del hardware</li>
+<li>C) Etiquetas predefinidas, compilación y ejecución</li>
+<li>D) Estilo, imágenes y bases de datos</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>A.</strong> Son las tres enumeradas en el apartado A.</p>
+</div></details>
+<h4>LM-03-MP-20</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué declaración se utiliza para declarar un elemento SGML?</p>
+<ul>
+<li>A) <code>&lt;!ENTITY</code></li>
+<li>B) <code>&lt;!DOCTYPE</code></li>
+<li>C) <code>&lt;!ELEMENT</code></li>
+<li>D) <code>&lt;meta&gt;</code></li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>C.</strong> <code>&lt;!ELEMENT</code> declara un elemento.</p>
+</div></details>
+<h4>LM-03-MP-21</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué declaración se utiliza para declarar una entidad?</p>
+<ul>
+<li>A) <code>&lt;!ELEMENT</code></li>
+<li>B) <code>&lt;!ENTITY</code></li>
+<li>C) <code>&lt;body&gt;</code></li>
+<li>D) <code>&lt;html&gt;</code></li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>B.</strong> <code>&lt;!ENTITY</code> declara una entidad.</p>
+</div></details>
+<h4>LM-03-MP-22</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Cuáles son los tres componentes de un documento SGML?</p>
+<ul>
+<li>A) HTML, CSS y JavaScript</li>
+<li>B) ASCII, XML y XHTML</li>
+<li>C) Etiquetas, atributos y metadatos</li>
+<li>D) Declaración SGML, DTD e instancia</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>D.</strong> Son los tres componentes descritos.</p>
+</div></details>
+<h4>LM-03-MP-23</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué especifica la declaración SGML?</p>
+<ul>
+<li>A) Caracteres, delimitadores y sintaxis</li>
+<li>B) Solamente el título</li>
+<li>C) Únicamente los colores</li>
+<li>D) Solo el texto visible</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>A.</strong> Define el marco formal del documento.</p>
+</div></details>
+<h4>LM-03-MP-24</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué debe respetar la DTD en SGML?</p>
+<ul>
+<li>A) El tamaño de la pantalla</li>
+<li>B) La normalización de la declaración SGML</li>
+<li>C) La versión del editor</li>
+<li>D) La hoja de estilo exclusivamente</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>B.</strong> La DTD debe ajustarse a la declaración SGML.</p>
+</div></details>
+<h4>LM-03-MP-25</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué establece la DTD?</p>
+<ul>
+<li>A) La resolución de pantalla</li>
+<li>B) El hardware obligatorio</li>
+<li>C) La gramática del documento</li>
+<li>D) La velocidad de red</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>C.</strong> Define las marcas, contenidos y estructura permitidos.</p>
+</div></details>
+<h4>LM-03-MP-26</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué extensión suele tener el archivo separado de una DTD?</p>
+<ul>
+<li>A) .css</li>
+<li>B) .txt</li>
+<li>C) .html</li>
+<li>D) .dtd</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>D.</strong> El material señala <code>.dtd</code>.</p>
+</div></details>
+<h4>LM-03-MP-27</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Cuál es la función del parser?</p>
+<ul>
+<li>A) Comprobar reglas, interpretar etiquetas y resolver referencias</li>
+<li>B) Diseñar únicamente el estilo</li>
+<li>C) Crear una red física</li>
+<li>D) Traducir el texto a otro idioma</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>A.</strong> Es la herramienta de procesamiento y comprobación descrita.</p>
+</div></details>
+<h4>LM-03-MP-28</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Si la DTD exige un título y el documento no lo contiene, ¿qué sucede?</p>
+<ul>
+<li>A) Se valida siempre</li>
+<li>B) No será validado</li>
+<li>C) Se cambia automáticamente el idioma</li>
+<li>D) Se ignora toda la DTD</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>B.</strong> Incumple la gramática requerida.</p>
+</div></details>
+<h4>LM-03-MP-29</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué representa la instancia del documento?</p>
+<ul>
+<li>A) El editor empleado</li>
+<li>B) La norma ISO aislada</li>
+<li>C) El documento concreto con marcado y texto</li>
+<li>D) Una hoja de estilo</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>C.</strong> Es el documento organizado según la estructura establecida.</p>
+</div></details>
+<h4>LM-03-MP-30</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué palabra aparece en el ejemplo de entidad externa de DocBook?</p>
+<ul>
+<li>A) CLASS</li>
+<li>B) STYLE</li>
+<li>C) PRIVATE</li>
+<li>D) SYSTEM</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>D.</strong> <code>SYSTEM</code> identifica el archivo externo en la declaración mostrada.</p>
+</div></details>
+<h4>LM-03-MP-31</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿En qué dos estándares se basó HTML según los apuntes?</p>
+<ul>
+<li>A) ASCII y SGML</li>
+<li>B) XML y XHTML</li>
+<li>C) DTD y CSS</li>
+<li>D) JSON y RDF</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>A.</strong> ASCII representa caracteres y SGML aporta estructura.</p>
+</div></details>
+<h4>LM-03-MP-32</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué aporta ASCII en el origen de HTML?</p>
+<ul>
+<li>A) Una gramática documental</li>
+<li>B) Representación de caracteres y símbolos</li>
+<li>C) Estilos de impresión</li>
+<li>D) Etiquetas extensibles</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>B.</strong> Permite representar caracteres e intercambiar texto.</p>
+</div></details>
+<h4>LM-03-MP-33</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Por qué se extendió HTML frente a SGML según el texto?</p>
+<ul>
+<li>A) Porque era más complejo</li>
+<li>B) Porque exigía software propietario</li>
+<li>C) Porque era más sencillo e incorporaba elementos imprescindibles</li>
+<li>D) Porque no permitía enlaces</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>C.</strong> La sencillez favoreció su difusión.</p>
+</div></details>
+<h4>LM-03-MP-34</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Cuál es un inconveniente de HTML según el material?</p>
+<ul>
+<li>A) Permite definir cualquier gramática propia</li>
+<li>B) No puede mostrar texto</li>
+<li>C) Es un metalenguaje</li>
+<li>D) Tiene un conjunto limitado de etiquetas</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>D.</strong> El texto destaca el conjunto limitado de marcas.</p>
+</div></details>
+<h4>LM-03-MP-35</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué significan las siglas XML?</p>
+<ul>
+<li>A) Extensible Markup Language</li>
+<li>B) Extended Machine Language</li>
+<li>C) External Markup Link</li>
+<li>D) Executable Markup Language</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>A.</strong> Extensible Markup Language.</p>
+</div></details>
+<h4>LM-03-MP-36</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿En qué año aparece XML según los apuntes?</p>
+<ul>
+<li>A) 1986</li>
+<li>B) 1996</li>
+<li>C) 1990</li>
+<li>D) 2006</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>B.</strong> 1996 es la fecha indicada en el material.</p>
+</div></details>
+<h4>LM-03-MP-37</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Cuál es la relación entre XML y SGML?</p>
+<ul>
+<li>A) Son idénticos en complejidad</li>
+<li>B) XML no guarda relación con SGML</li>
+<li>C) XML contiene un subconjunto de la funcionalidad de SGML</li>
+<li>D) SGML deriva de XML</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>C.</strong> XML conserva parte de sus capacidades con menor complejidad.</p>
+</div></details>
+<h4>LM-03-MP-38</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué tipo de lenguaje es XML según el texto?</p>
+<ul>
+<li>A) Exclusivamente de presentación</li>
+<li>B) De programación binaria</li>
+<li>C) Propietario</li>
+<li>D) Descriptivo o semántico y metalenguaje</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>D.</strong> Describe y estructura información y permite crear lenguajes propios.</p>
+</div></details>
+<h4>LM-03-MP-39</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué permite la extensibilidad de XML?</p>
+<ul>
+<li>A) Crear etiquetas propias y asignarles atributos</li>
+<li>B) Utilizar solamente etiquetas HTML</li>
+<li>C) Eliminar todos los atributos</li>
+<li>D) Impedir nuevas gramáticas</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>A.</strong> Es una característica principal.</p>
+</div></details>
+<h4>LM-03-MP-40</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué relación existe entre estructura y diseño en XML?</p>
+<ul>
+<li>A) Son siempre inseparables</li>
+<li>B) Están separados</li>
+<li>C) Solo existe diseño</li>
+<li>D) XML no tiene estructura</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>B.</strong> El material destaca su separación.</p>
+</div></details>
+<h4>LM-03-MP-41</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué organización publica recomendaciones sobre XML?</p>
+<ul>
+<li>A) OASIS exclusivamente</li>
+<li>B) ISO exclusivamente</li>
+<li>C) W3C</li>
+<li>D) IEEE exclusivamente</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>C.</strong> World Wide Web Consortium.</p>
+</div></details>
+<h4>LM-03-MP-42</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿A qué favorece la utilización de distintos juegos de caracteres?</p>
+<ul>
+<li>A) La dependencia del hardware</li>
+<li>B) La reducción del número de etiquetas</li>
+<li>C) El bloqueo de exportaciones</li>
+<li>D) La internacionalización</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>D.</strong> Es una de las siete características indicadas.</p>
+</div></details>
+<h4>LM-03-MP-43</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Cuál es el objetivo principal de XML frente a HTML?</p>
+<ul>
+<li>A) Almacenar y transferir datos</li>
+<li>B) Diseñar físicamente la pantalla</li>
+<li>C) Ejecutar sistemas operativos</li>
+<li>D) Mostrar exclusivamente imágenes</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>A.</strong> HTML se orienta a presentar datos según la comparación.</p>
+</div></details>
+<h4>LM-03-MP-44</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué distingue a XML respecto a la validación en la tabla frente a SGML?</p>
+<ul>
+<li>A) Siempre obliga a validar para estar bien formado</li>
+<li>B) Puede estar bien formado sin estar validado</li>
+<li>C) No tiene reglas sintácticas</li>
+<li>D) No admite documentos estructurados</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>B.</strong> Bien formado y validado son conceptos distintos.</p>
+</div></details>
+<h4>LM-03-MP-45</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Cuál es más sencillo según la comparativa XML–SGML?</p>
+<ul>
+<li>A) SGML</li>
+<li>B) Ambos idénticos</li>
+<li>C) XML</li>
+<li>D) Ninguno</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>C.</strong> XML reduce la complejidad de SGML.</p>
+</div></details>
+<h4>LM-03-MP-46</h4>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> ¿Qué conjunto de ejemplos se cita en el apartado XML?</p>
+<ul>
+<li>A) Vim, Emacs y Gedit</li>
+<li>B) ASCII, ISO y GML</li>
+<li>C) Word, LibreOffice y OnlyOffice</li>
+<li>D) MathML, XSL y RDF</li>
+</ul>
+</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>D.</strong> Se mencionan fórmulas matemáticas, hojas de estilo y descripción de recursos.</p>
+</div></details>
+<h3>Preguntas de desarrollo (17)</h3>
+<h4>LM-03-D-01</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Define SGML e indica su origen.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>SGML (Standard Generalized Markup Language) es un metalenguaje surgido en 1986 siguiendo ISO 8879, como mejora y ampliación de GML.</p>
+</div></details>
+<h4>LM-03-D-02</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Explica por qué SGML es un metalenguaje.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Porque permite definir otros lenguajes de marcas específicos.</p>
+</div></details>
+<h4>LM-03-D-03</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Explica la independencia de SGML respecto al hardware y al software.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Permite intercambiar documentación entre distintos sistemas operativos, programas y soportes sin pérdida de información.</p>
+</div></details>
+<h4>LM-03-D-04</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Cómo se determina la presentación de un documento SGML?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Se añade información relativa al estilo, puesto que SGML no determina por sí mismo cómo se verá en pantalla o impreso.</p>
+</div></details>
+<h4>LM-03-D-05</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Relaciona la flexibilidad y la complejidad de SGML.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>No impone un conjunto concreto de etiquetas, lo que le da potencia y flexibilidad, pero también complejidad. El texto vincula esta complejidad a su desuso general.</p>
+</div></details>
+<h4>LM-03-D-06</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Describe el origen y objetivo de HTML según el fragmento visible.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Tim Berners-Lee desarrolló el proyecto WWW a principios de los noventa para enlazar información de distintos sistemas y facilitar su intercambio. HTML permitió describir esos documentos.</p>
+</div></details>
+<h4>LM-03-D-07</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Enumera y explica las tres propiedades fundamentales de SGML.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Codificación descriptiva; tipo de documento que establece una gramática; independencia del sistema empleado en la representación.</p>
+</div></details>
+<h4>LM-03-D-08</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Diferencia declaración SGML, DTD e instancia.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>La declaración establece el marco formal y sintáctico; la DTD la gramática y estructura; la instancia contiene los datos y marcas concretos.</p>
+</div></details>
+<h4>LM-03-D-09</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Explica la función de los elementos y las entidades, incluyendo sus declaraciones.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Los elementos representan estructuras con etiquetas y atributos; se declaran con <code>&lt;!ELEMENT ...&gt;</code>. Las entidades representan unidades referibles de contenido y se declaran con <code>&lt;!ENTITY ...&gt;</code>.</p>
+</div></details>
+<h4>LM-03-D-10</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Define parser y explica el ejemplo del título obligatorio.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Comprueba reglas, interpreta marcas y resuelve referencias, entre otras funciones. Si la DTD requiere un título, una instancia sin él incumple la gramática.</p>
+</div></details>
+<h4>LM-03-D-11</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Explica los dos estándares que sirvieron de base a HTML.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>ASCII representa caracteres; SGML aporta estructura documental.</p>
+</div></details>
+<h4>LM-03-D-12</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Enumera cinco inconvenientes de HTML según los apuntes.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Conjunto limitado de marcas, unión de estructura y diseño, limitaciones históricas de contenido dinámico, mantenimiento costoso y menor orientación al procesamiento o almacenamiento.</p>
+</div></details>
+<h4>LM-03-D-13</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Define XML e indica su origen, naturaleza y finalidad.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Extensible Markup Language; aparece en 1996 según el material; deriva de SGML; metalenguaje descriptivo o semántico para estructurar información con marcas propias.</p>
+</div></details>
+<h4>LM-03-D-14</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Enumera las siete características principales de XML.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Marcas y atributos propios; metadatos; separación estructura/diseño; exportación a otros formatos; intercambio entre sistemas y plataformas; internacionalización; estándar abierto.</p>
+</div></details>
+<h4>LM-03-D-15</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Compara XML y HTML en cinco aspectos.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>XML es metalenguaje, extensible, descriptivo, exige cierre de elementos y se orienta a almacenar/transferir. HTML es lenguaje de marcas con vocabulario definido, orientado a mostrar información, admite omisiones de determinadas etiquetas y presenta datos.</p>
+</div></details>
+<h4>LM-03-D-16</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Compara XML y SGML en cinco aspectos.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>XML es más sencillo, puede estar bien formado sin validación, tiene uso más extendido y, según la tabla, compatibilidad con HTML y aplicación de estilo más fácil. SGML es más complejo y de uso más restringido; la tabla destaca la validación.</p>
+</div></details>
+<h4>LM-03-D-17</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distingue un documento bien formado de uno validado.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Bien formado significa que respeta la sintaxis; validado significa que se ha comprobado además su ajuste a la gramática correspondiente.</p>
+</div></details>
+<h3>Verdadero o falso (18)</h3>
+<h4>LM-03-VF-01</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> SGML es un estándar propietario.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> Es internacional y no propietario.</p>
+</div></details>
+<h4>LM-03-VF-02</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> SGML establece por sí mismo el aspecto visual final del documento.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> Requiere información de estilo adicional.</p>
+</div></details>
+<h4>LM-03-VF-03</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> SGML permite definir otros lenguajes de marcas.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Es un metalenguaje.</p>
+</div></details>
+<h4>LM-03-VF-04</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> SGML obliga a utilizar un conjunto fijo de etiquetas.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>Falso.</strong> Es un marco abierto.</p>
+</div></details>
+<h4>LM-03-VF-05</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> El esquema sitúa XHTML bajo XML.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Así aparece en la figura del material.</p>
+</div></details>
+<h4>LM-03-VF-06</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> El proyecto WWW buscaba facilitar el intercambio de información entre sistemas diferentes.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p><strong>Verdadero.</strong> Ese es el objetivo descrito en el texto.</p>
+</div></details>
+<h4>LM-03-VF-07</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> SGML incorpora tres componentes: declaración, DTD e instancia.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Verdadero. Son los componentes enumerados.</p>
+</div></details>
+<h4>LM-03-VF-08</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> La declaración de una entidad se realiza mediante <code>&lt;!ELEMENT</code>.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Falso. Se usa <code>&lt;!ENTITY</code>.</p>
+</div></details>
+<h4>LM-03-VF-09</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> La DTD establece la gramática del documento.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Verdadero.</p>
+</div></details>
+<h4>LM-03-VF-10</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> El parser valida un documento sin título aunque su DTD lo exija.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Falso. Incumple la DTD.</p>
+</div></details>
+<h4>LM-03-VF-11</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> HTML se basó en ASCII y SGML según el texto.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Verdadero.</p>
+</div></details>
+<h4>LM-03-VF-12</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> XML obliga a utilizar solamente etiquetas predefinidas.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Falso. Permite marcas propias.</p>
+</div></details>
+<h4>LM-03-VF-13</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> XML es más complejo que SGML según la comparación.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Falso. Es un subconjunto funcional más sencillo.</p>
+</div></details>
+<h4>LM-03-VF-14</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> XML permite la internacionalización mediante distintos juegos de caracteres.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Verdadero.</p>
+</div></details>
+<h4>LM-03-VF-15</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Un documento XML bien formado necesita siempre haber sido validado.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Falso. Son requisitos distintos.</p>
+</div></details>
+<h4>LM-03-VF-16</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> El objetivo principal de XML según la tabla es presentar datos.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Falso. Almacenar y transferir datos.</p>
+</div></details>
+<h4>LM-03-VF-17</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> W3C significa World Wide Web Consortium.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Verdadero.</p>
+</div></details>
+<h4>LM-03-VF-18</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> XML es un estándar abierto según los apuntes.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Verdadero.</p>
+</div></details>
+<h3>Ejercicios de aplicación (9)</h3>
+<h4>LM-03-P-01</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Completa la secuencia histórica: GML → ___ (año ___, norma ___).</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>GML → SGML (1986, ISO 8879).</p>
+</div></details>
+<h4>LM-03-P-02</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Reconstruye la jerarquía de SGML, HTML, XML y XHTML, siguiendo la figura.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>SGML tiene dos ramas: HTML y XML. De XML sale XHTML.</p>
+</div></details>
+<h4>LM-03-P-03</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Un equipo necesita intercambiar documentos entre sistemas diferentes, manteniendo la información y definiendo el estilo por separado. ¿Qué estándar de estas capturas encaja y por qué?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>SGML: permite la transferencia independiente del software y hardware sin pérdida de información y separa la información de estilo.</p>
+</div></details>
+<h4>LM-03-P-04</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Identifica el tipo de documento y la referencia a la DTD en <code>&lt;!DOCTYPE book PUBLIC &quot;-//OASIS//DTD DocBook V3.1//EN&quot; []&gt;</code>.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>El tipo es <code>book</code>; el identificador público de la DTD es <code>-//OASIS//DTD DocBook V3.1//EN</code>.</p>
+</div></details>
+<h4>LM-03-P-05</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Una DTD establece que todo libro debe incluir un título. La instancia omite ese elemento. ¿Cuál es el resultado esperado?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>El parser detectará el incumplimiento cuando valide el documento contra la DTD.</p>
+</div></details>
+<h4>LM-03-P-06</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Identifica la entidad y el archivo externo en <code>&lt;!ENTITY capitulo2.sgml SYSTEM &quot;capitulo2.sgml&quot;&gt;</code>.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>La entidad se llama <code>capitulo2.sgml</code> y hace referencia al archivo externo del mismo nombre.</p>
+</div></details>
+<h4>LM-03-P-07</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Se requiere intercambiar información entre una página web y una base de datos utilizando nombres de etiquetas propios. ¿XML o HTML? Justifica.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>XML, porque permite etiquetas propias, estructura de datos e intercambio entre plataformas.</p>
+</div></details>
+<h4>LM-03-P-08</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Un sistema necesita presentar información al usuario en una página web. ¿Cuál es la opción de la tabla XML–HTML?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>HTML, por su objetivo de presentar datos.</p>
+</div></details>
+<h4>LM-03-P-09</h4>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Relaciona MathML, XSL y RDF con sus funciones.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>MathML: fórmulas matemáticas; XSL: hojas de estilo; RDF: descripción de recursos.</p>
+</div></details>
+<h2>Trampas de examen</h2>
+<ul>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> No confundir GML con SGML.</p>
+</li>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Recordar 1986 e ISO 8879.</p>
+</li>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Distinguir metalenguaje de lenguaje de marcas específico.</p>
+</li>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> No confundir estructura documental y presentación.</p>
+</li>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Recordar la jerarquía de la figura.</p>
+</li>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Memorizar las tres propiedades y los tres componentes de SGML.</p>
+</li>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Distinguir <code>&lt;!ELEMENT</code>, <code>&lt;!ENTITY</code> y <code>DOCTYPE</code>.</p>
+</li>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Recordar ASCII y SGML como bases de HTML.</p>
+</li>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Recordar 1996 como fecha indicada para XML en los apuntes.</p>
+</li>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> No confundir documento bien formado y documento validado.</p>
+</li>
+<li class="study-task">
+<p><input type="checkbox" aria-label="Marcar tarea"> Aprender las dos tablas comparativas sin extrapolar sus simplificaciones a todas las tecnologías modernas.</p>
+</li>
+</ul>
+<h2>Repaso final</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> A. SGML</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> B. HTML</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> C. XML</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> D. Comparativa XML y HTML</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> E. Comparativa XML y SGML</li>
+</ul>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

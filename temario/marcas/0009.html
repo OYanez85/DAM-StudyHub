@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unidad 02 - Tema 01 - Introduccion, estandares web y versiones | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Unidad 02 - Tema 01 - Introduccion, estandares web y versiones</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/marcas/02%20-%20HTML5/Unidad%2002%20-%20Tema%2001%20-%20Introduccion%2C%20estandares%20web%20y%20versiones.md">Archivo Markdown original exportado</a></p>
+<hr />
+<h2>tags: [examen, unidad-02, tema-01, html5, material-profesor]
+estado: pendiente
+fuente: Capturas del material de la Unidad 2 aportadas por el alumno
+unidad: 2
+tema: 1</h2>
+<h1>Unidad 02 · Tema 01 — Introducción. Estándares web. Versiones</h1>
+<p>[[Inicio]] · [[Registro de errores]]</p>
+<aside class="study-callout"><div class="study-callout-title">Fuente y alcance</div><p>Nota creada a partir de las capturas del <strong>Tema 1 de la Unidad 2</strong>. Las preguntas son orientativas, <strong>no preguntas reales de examen confirmadas</strong>. El título del tema incluye <em>Versiones</em>, pero las capturas aportadas <strong>aún no presentan la evolución de versiones ni un listado de versiones de HTML</strong>; por eso no se inventa ese contenido.</p>
+<p>Las imágenes sobre <strong>RGB y sintaxis CSS</strong> son material complementario, y la de <strong>Estructura de un documento HTML5</strong> inicia el siguiente apartado del índice. Esos contenidos se reservan para sus propias notas.</p>
+</aside>
+<h2>1. Índice de la Unidad 2 (según el material)</h2>
+<ol>
+<li><strong>Introducción. Estándares web. Versiones.</strong> ← <em>Esta nota</em></li>
+<li>Estructura de un documento HTML5.</li>
+<li>Identificación de etiquetas y atributos de HTML5.</li>
+<li>Etiquetas semánticas.</li>
+<li>Hojas de estilo o CSS.</li>
+<li>Validación de código HTML y CSS.</li>
+</ol>
+<h3>Objetivos de aprendizaje de la unidad</h3>
+<ol>
+<li>Identificar los lenguajes de marcas utilizados en entornos web.</li>
+<li>Analizar la estructura de un documento HTML e identificar las partes que lo componen.</li>
+<li>Aplicar las etiquetas y atributos de HTML5.</li>
+<li>Aplicar las etiquetas semánticas.</li>
+<li>Aplicar hojas de estilo CSS.</li>
+<li>Aplicar herramientas de validación.</li>
+</ol>
+<aside class="study-callout"><div class="study-callout-title">Diferencia entre objetivos y contenidos ya explicados</div><p>Estos seis puntos son <strong>objetivos de toda la Unidad 2</strong>. No significa que las capturas del Tema 1 ya expliquen todos los aspectos de HTML5, CSS o validación.</p>
+</aside>
+<h2>2. Introducción a los estándares web</h2>
+<h3>La necesidad de establecer estándares</h3>
+<p>Según los apuntes, al hablar de <strong>estándares web</strong> no basta con fijarse en cómo se muestra una página (su <strong>apariencia</strong>); también importa <strong>cómo está estructurado el backend</strong>, al que el material se refiere como la <strong>capa de acceso a datos</strong>. Señala que ambos objetivos son igual de importantes.</p>
+<p>En los inicios de la publicación en Internet, la falta de criterios comunes hacía que publicar contenidos fuera una actividad <strong>caótica</strong>. La aparición de organizaciones que establecen <strong>normas o estándares</strong> ayudó a ordenar:</p>
+<ul>
+<li>La <strong>creación</strong> de contenidos.</li>
+<li>La <strong>estructuración</strong> de contenidos.</li>
+<li>La <strong>difusión</strong> de contenidos.</li>
+<li>La <strong>transformación</strong> de contenidos.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Idea clave para examen</div><p><strong>Estándares web → normas comunes → orden y compatibilidad en la web.</strong></p>
+</aside>
+<h3>Interoperabilidad web</h3>
+<p>El material relaciona la <strong>interoperabilidad web</strong> con el objetivo de conseguir que las principales tecnologías web <strong>sean compatibles entre sí</strong> y que los programas utilizados para acceder a la web <strong>puedan funcionar con ellas</strong>.</p>
+<p><strong>Organización destacada:</strong> <strong>W3C</strong> (<em>World Wide Web Consortium</em>), citada como una de las más importantes de este ámbito.</p>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Idea que debes recordar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estándares web</td>
+<td>Normas que ordenan la creación y utilización de contenidos en la web.</td>
+</tr>
+<tr>
+<td>Apariencia</td>
+<td>Cómo se muestra visualmente un sitio.</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>En el texto, capa de acceso a datos.</td>
+</tr>
+<tr>
+<td>Interoperabilidad</td>
+<td>Compatibilidad entre tecnologías web y software de acceso a la web.</td>
+</tr>
+<tr>
+<td>W3C</td>
+<td>World Wide Web Consortium.</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Caso práctico 1 — Reflexión sobre la venta online</h2>
+<p><strong>Situación descrita en los apuntes:</strong> la pandemia de COVID-19 impulsó la necesidad de que pequeñas empresas tuvieran <strong>presencia en Internet</strong> para continuar vendiendo y obteniendo ingresos.</p>
+<p>Pasar de una tienda física a una virtual implica:</p>
+<ul>
+<li>Tener conocimientos sobre la web.</li>
+<li>Adaptar procesos manuales de venta presencial a otros procesos nuevos.</li>
+<li>Crear, como punto de partida técnico, una <strong>página web para ofrecer productos</strong>.</li>
+<li>Conocer lenguajes de marcas orientados a entornos web como <strong>HTML</strong>.</li>
+<li>Acompañar el código del <strong>estilo</strong> necesario para hacer la página atractiva.</li>
+</ul>
+<p>La unidad anuncia que abordará <strong>dos aspectos: el código y el aspecto de la página</strong>.</p>
+<h3>Preguntas de reflexión del caso</h3>
+<ol>
+<li>¿Crees que la venta online aumenta la visibilidad de la empresa? Justifica tu opinión.</li>
+<li>¿Qué sitios de venta online conoces?</li>
+<li>¿Qué opinas de su diseño, accesibilidad y organización de contenidos?</li>
+<li>¿Qué valoración haces de las grandes plataformas de venta online?</li>
+</ol>
+<aside class="study-callout"><div class="study-callout-title">Naturaleza de esta actividad</div><p>Es un <strong>caso de reflexión</strong>: las respuestas deben argumentarse. El material no aporta una solución oficial única.</p>
+</aside>
+<h2>4. Apartado «Versiones» — pendiente de material</h2>
+<p>El índice identifica este Tema 1 como «Introducción. Estándares web. Versiones», pero las capturas recibidas solo desarrollan la <strong>introducción a los estándares web</strong> y el <strong>caso práctico 1</strong>. La explicación de versiones se completará cuando se proporcionen esas páginas.</p>
+<hr />
+<h1>Banco de posibles preguntas de examen</h1>
+<aside class="study-callout"><div class="study-callout-title">Cómo estudiar en Obsidian</div><p>Marca la casilla de cada pregunta después de contestarla <strong>sin mirar la solución</strong>. Despliega «Respuesta y explicación» para corregirte. Las preguntas están basadas en las capturas, no en un examen real confirmado.</p>
+</aside>
+<h2>A. Preguntas tipo test</h2>
+<h3>TEST-01 — ¿Qué dos aspectos de un sitio web deben considerarse al hablar de estándares web, según los apuntes?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<p>A. Solo la apariencia y los colores.<br />
+B. La presentación y la estructuración del backend.<br />
+C. Solo el diseño de los logotipos.<br />
+D. Solo los navegadores utilizados.</p>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Opción B.</strong> El material insiste en que tanto la apariencia como la estructura del backend (capa de acceso a datos) son importantes.</p>
+</div></details>
+<h3>TEST-02 — Según el texto, ¿qué situación contribuyeron a ordenar los estándares web?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<p>A. El tamaño de las pantallas.<br />
+B. La publicación caótica de contenidos en Internet.<br />
+C. Los precios de los equipos.<br />
+D. El desarrollo de sistemas operativos.</p>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Opción B.</strong> La creación de normas ayudó a que publicar información en Internet no fuera una tarea caótica.</p>
+</div></details>
+<h3>TEST-03 — ¿Qué significa la sigla W3C?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<p>A. World Wide Web Consortium.<br />
+B. Web 3 Coding Committee.<br />
+C. World Web Code Center.<br />
+D. Worldwide Wireless Consortium.</p>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Opción A.</strong> W3C son las siglas de World Wide Web Consortium.</p>
+</div></details>
+<h3>TEST-04 — ¿Qué objetivo relacionan los apuntes con la interoperabilidad web?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<p>A. Que todos los sitios tengan el mismo aspecto.<br />
+B. Que se utilice un único sistema operativo.<br />
+C. Que las tecnologías web sean compatibles entre sí.<br />
+D. Que una página funcione solo en un navegador.</p>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Opción C.</strong> La interoperabilidad busca compatibilidad entre las tecnologías web y entre los programas que acceden a la web.</p>
+</div></details>
+<h3>TEST-05 — ¿Qué organización se menciona expresamente como una de las más importantes para los estándares web?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<p>A. W3C.<br />
+B. FIFA.<br />
+C. UNESCO.<br />
+D. OPEP.</p>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Opción A.</strong> El material cita el W3C.</p>
+</div></details>
+<h3>TEST-06 — ¿Qué procesos cubren las normas descritas en el apartado?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<p>A. Solo la impresión.<br />
+B. Creación, estructuración, difusión y transformación de contenidos.<br />
+C. Solo la edición de imágenes.<br />
+D. Únicamente el almacenamiento.</p>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Opción B.</strong> Es la enumeración expresada en los apuntes.</p>
+</div></details>
+<h3>TEST-07 — Según el material, ¿qué es el backend?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<p>A. La apariencia visual.<br />
+B. La capa de acceso a datos.<br />
+C. La tipografía utilizada.<br />
+D. El diseño del menú.</p>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Opción B.</strong> Los apuntes describen el backend, en este contexto, como «capa de acceso a datos».</p>
+</div></details>
+<h3>TEST-08 — ¿Cuál de estas afirmaciones coincide con el texto sobre apariencia y backend?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<p>A. La apariencia es lo único importante.<br />
+B. El backend es el único aspecto relevante.<br />
+C. Ambos objetivos son igual de importantes.<br />
+D. Ninguno debe estandarizarse.</p>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Opción C.</strong> El texto afirma expresamente que ambos objetivos tienen igual importancia.</p>
+</div></details>
+<h3>TEST-09 — ¿Qué debería permitir la interoperabilidad a los programas de acceso a la web?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<p>A. Funcionar con las principales tecnologías web.<br />
+B. Ignorar los estándares.<br />
+C. Acceder únicamente a páginas creadas por ellos.<br />
+D. Mostrar todos los sitios sin imágenes.</p>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Opción A.</strong> El objetivo expresado es que el software de acceso a la web funcione con las tecnologías web relevantes.</p>
+</div></details>
+<h3>TEST-10 — ¿Qué necesidad motivó a pequeñas empresas a tener presencia en Internet durante la pandemia?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<p>A. Dejar de ofrecer productos.<br />
+B. Mantener las ventas y los ingresos.<br />
+C. Eliminar el trato con clientes.<br />
+D. Evitar publicar información.</p>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Opción B.</strong> El caso práctico relaciona la presencia en Internet con la continuidad de ventas e ingresos.</p>
+</div></details>
+<h3>TEST-11 — ¿Qué se plantea inicialmente como suficiente para la parte técnica de la pequeña empresa del caso?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<p>A. Crear una página web en la que ofrecer sus productos.<br />
+B. Desarrollar un sistema operativo.<br />
+C. Reemplazar todo el equipamiento de la empresa.<br />
+D. Programar un navegador desde cero.</p>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Opción A.</strong> El supuesto indica que probablemente bastaría, en la parte técnica, con crear una página web de productos.</p>
+</div></details>
+<h3>TEST-12 — ¿Qué dos aspectos anuncia que abordará la unidad?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<p>A. El hardware y las redes.<br />
+B. La base de datos y el servidor.<br />
+C. El código y el aspecto de la página.<br />
+D. El correo y las contraseñas.</p>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Opción C.</strong> El caso práctico concluye que la unidad abordará el código y el aspecto de la página.</p>
+</div></details>
+<h3>TEST-13 — Según el caso práctico, ¿qué lenguaje se menciona para definir la página web?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<p>A. HTML.<br />
+B. Java.<br />
+C. SQL.<br />
+D. Bash.</p>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Opción A.</strong> El texto habla de lenguajes de marcas orientados a la web, como HTML.</p>
+</div></details>
+<h3>TEST-14 — ¿Por qué no basta con preocuparse solo del código HTML en el caso descrito?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<p>A. Porque también importa el estilo de la página para hacerla atractiva.<br />
+B. Porque HTML no funciona en la web.<br />
+C. Porque los navegadores no muestran texto.<br />
+D. Porque el diseño no afecta a las páginas.</p>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Opción A.</strong> Los apuntes indican que a HTML se añade el estilo necesario para que la página resulte atractiva.</p>
+</div></details>
+<h3>TEST-15 — ¿Qué cuestión del caso práctico está relacionada con la accesibilidad?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<p>A. La organización y facilidad de uso del sitio para diferentes personas.<br />
+B. El salario del desarrollador.<br />
+C. El número de cables de la tienda.<br />
+D. La temperatura del local.</p>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Opción A.</strong> El caso invita a evaluar expresamente la accesibilidad, junto al diseño y la organización de los contenidos.</p>
+</div></details>
+<h3>TEST-16 — ¿Qué parte del índice corresponde al Tema 1 de esta unidad?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<p>A. Identificación de etiquetas HTML5.<br />
+B. Introducción, estándares web y versiones.<br />
+C. Validación de código HTML y CSS.<br />
+D. Hojas de estilo CSS.</p>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Opción B.</strong> El índice señala «1. Introducción. Estándares web. Versiones».</p>
+</div></details>
+<h2>B. Verdadero o falso</h2>
+<h3>VF-01 — Los estándares web, según los apuntes, se ocupan únicamente de los colores y la apariencia.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Falso.</strong> El texto destaca también la estructuración del backend.</p>
+</div></details>
+<h3>VF-02 — La aparición de organizaciones de normalización contribuyó a ordenar la publicación de contenidos en Internet.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Verdadero.</strong> Se relacionan los estándares con el fin de la publicación caótica.</p>
+</div></details>
+<h3>VF-03 — W3C son las siglas de World Wide Web Consortium.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Verdadero.</strong> Así aparece en el material.</p>
+</div></details>
+<h3>VF-04 — La interoperabilidad web busca que las tecnologías más importantes sean compatibles entre sí.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Verdadero.</strong> Ese es el objetivo descrito por el material.</p>
+</div></details>
+<h3>VF-05 — El caso práctico sostiene que vender por Internet no requiere adaptar ningún proceso de venta.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Falso.</strong> Advierte de que procesos manuales de venta directa pasarán a ser sustituidos por otros desconocidos inicialmente.</p>
+</div></details>
+<h3>VF-06 — El caso práctico propone reflexionar sobre diseño, accesibilidad y organización de contenidos de sitios de venta online.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Verdadero.</strong> Son criterios que aparecen expresamente en las preguntas de reflexión.</p>
+</div></details>
+<h3>VF-07 — En la captura del Tema 1 se explica detalladamente la cronología de versiones de HTML.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Falso.</strong> El título menciona «Versiones», pero las capturas aún no desarrollan esa sección.</p>
+</div></details>
+<h3>VF-08 — El material afirma que los dos aspectos de la unidad serán el código y la apariencia de la página.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<details class="study-callout"><summary>Respuesta y explicación</summary><div class="study-answer"><p><strong>Verdadero.</strong> Es la frase final del planteamiento del caso práctico.</p>
+</div></details>
+<h2>C. Preguntas de desarrollo corto</h2>
+<h3>DES-01 — Define «estándar web» en el contexto de las capturas.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<details class="study-callout"><summary>Respuesta orientativa</summary><div class="study-answer"><p>Conjunto de normas o criterios que contribuyen a ordenar cómo se crean, estructuran, difunden y transforman los contenidos en la web. Los apuntes no ofrecen una definición formal de una sola frase; esta es una síntesis de lo que explican.</p>
+</div></details>
+<h3>DES-02 — Explica qué entiende el material por interoperabilidad web.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<details class="study-callout"><summary>Respuesta orientativa</summary><div class="study-answer"><p>Compatibilidad entre las principales tecnologías web para que el software de acceso a la web pueda trabajar con ellas.</p>
+</div></details>
+<h3>DES-03 — ¿Qué es el W3C? Escribe su nombre completo y su relación con este tema.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<details class="study-callout"><summary>Respuesta orientativa</summary><div class="study-answer"><p>World Wide Web Consortium. Es una de las principales organizaciones mencionadas en la labor de establecer normas o estándares web.</p>
+</div></details>
+<h3>DES-04 — ¿Por qué fueron necesarios los estándares web?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<details class="study-callout"><summary>Respuesta orientativa</summary><div class="study-answer"><p>Porque la publicación en Internet resultaba caótica. La aparición de organismos y normas ayudó a ordenar la creación, estructuración, difusión y transformación de los contenidos.</p>
+</div></details>
+<h3>DES-05 — ¿Qué dos aspectos de una página web considera fundamentales el material?</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<details class="study-callout"><summary>Respuesta orientativa</summary><div class="study-answer"><p>La apariencia o forma de mostrar el sitio y la estructura de su backend, descrito como capa de acceso a datos.</p>
+</div></details>
+<h3>DES-06 — Resume el supuesto de la pequeña empresa y la venta online.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<details class="study-callout"><summary>Respuesta orientativa</summary><div class="study-answer"><p>Tras la pandemia, una pequeña empresa necesita presencia en Internet para mantener ventas e ingresos. Para dar el paso a la venta virtual debe conocer la web y adaptar procesos manuales. La parte técnica comienza con una página para ofrecer productos, utilizando HTML y estilos.</p>
+</div></details>
+<h3>DES-07 — Cita al menos cuatro criterios o preguntas de análisis que propone el caso práctico.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Respondida y corregida</li>
+</ul>
+<details class="study-callout"><summary>Respuesta orientativa</summary><div class="study-answer"><p>Visibilidad de la empresa en Internet; diseño del sitio; accesibilidad; organización de contenidos; valoración de las grandes plataformas de venta online.</p>
+</div></details>
+<h2>D. Ejercicios y casos de aplicación</h2>
+<h3>PRAC-01 — Caso práctico: una pequeña tienda decide vender por Internet. Explica qué necesitaría preparar según el material.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizado y revisado</li>
+</ul>
+<details class="study-callout"><summary>Pauta de respuesta</summary><div class="study-answer"><p><strong>Respuesta orientativa:</strong> crear una página web para ofrecer sus productos; adquirir conocimientos de los lenguajes de marcas orientados a web, como HTML; acompañarla de estilos que hagan la página atractiva; y tener en cuenta que procesos manuales de la venta presencial habrán de adaptarse a la venta virtual. El caso es de reflexión y no da una única solución técnica cerrada.</p>
+</div></details>
+<h3>PRAC-02 — Evalúa una tienda online que conozcas teniendo en cuenta visibilidad, diseño, accesibilidad y organización del contenido.</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizado y revisado</li>
+</ul>
+<details class="study-callout"><summary>Pauta de respuesta</summary><div class="study-answer"><p><strong>Guion orientativo:</strong> (1) identifica la tienda; (2) valora si es fácil encontrarla en Internet; (3) describe la claridad visual; (4) indica si su navegación y lectura resultan accesibles; (5) evalúa cómo están organizados productos y categorías; (6) concluye con dos mejoras. Es una respuesta personal, no un test de solución única.</p>
+</div></details>
+<hr />
+<h2>5. Repaso final</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distingo apariencia y backend según el texto.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Explico por qué hacen falta estándares web.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Defino interoperabilidad con mis palabras.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Identifico el W3C y su nombre completo.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Relaciono creación, estructuración, difusión y transformación de contenidos con las normas web.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Sé comentar el caso práctico de la pequeña tienda y sus retos al vender online.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Reconozco qué contenidos aún no están desarrollados en las capturas.</li>
+</ul>
+<h3>Registro personal</h3>
+<table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th style="text-align:right">Preguntas correctas</th>
+<th style="text-align:right">Preguntas falladas</th>
+<th>Conceptos a repasar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Siguiente apartado de la unidad:</strong> Estructura de un documento HTML5 (material recibido parcialmente, pendiente de preparar por separado).</p>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

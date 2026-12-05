@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>14 Wireshark y analisis | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>14 Wireshark y analisis</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/ccst_networking/14_Wireshark_y_analisis.md">Archivo Markdown original exportado</a></p>
+<h1>Wireshark y análisis de tráfico</h1>
+<blockquote>
+<p>Sistemas Informáticos · CCST Networking · DAM StudyHub</p>
+</blockquote>
+<h2>Apuntes de estudio complementarios</h2>
+<p>Wireshark captura y decodifica protocolos. Selecciona la interfaz correcta, inicia captura, genera tráfico de laboratorio y detén la captura. Distingue filtro de captura (antes de capturar) y filtro de visualización (después).</p>
+<table>
+<thead>
+<tr>
+<th>Filtro de visualización</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>arp</code></td>
+<td>Resolución IPv4/MAC</td>
+</tr>
+<tr>
+<td><code>icmp or icmpv6</code></td>
+<td>Control y diagnóstico</td>
+</tr>
+<tr>
+<td><code>dns</code></td>
+<td>Consultas y respuestas</td>
+</tr>
+<tr>
+<td><code>tcp</code></td>
+<td>Transporte TCP</td>
+</tr>
+<tr>
+<td><code>ip.addr == 192.168.1.10</code></td>
+<td>Tráfico de una IPv4</td>
+</tr>
+<tr>
+<td><code>eth.addr == 00:11:22:33:44:55</code></td>
+<td>Tráfico de una MAC</td>
+</tr>
+</tbody>
+</table>
+<p>Nmap puede inventariar hosts de una red propia o autorizada; por ejemplo <code>nmap -sn 192.168.1.0/24</code>. No captures ni explores redes ajenas sin autorización. Las capturas pueden contener datos sensibles.</p>
+<h2>Prácticas del material Cisco Networking Essentials 3.0</h2>
+<p>Los objetivos y preguntas siguientes proceden de las guías del ZIP del proyecto. Los apuntes anteriores son explicaciones complementarias, no transcripciones oficiales.</p>
+<h3>21.2.6 — Laboratorio: Ver tráfico capturado en Wireshark</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Parte 1: Descargar e instalar Wireshark</li>
+<li>Parte 2: Capturar y analizar datos de ARP en Wireshark</li>
+<li>Inicie y detenga la captura de datos del tráfico de ping a los hosts remotos.</li>
+<li>Localice la información de las direcciones IPv4 y MAC en las PDU capturadas.</li>
+<li>Analice el contenido de los mensajes ARP intercambiados entre los dispositivos en la LAN.</li>
+<li>Parte 3: Ver las entradas de caché ARP en la PC</li>
+<li>Acceder a la línea de comandos de Windows.</li>
+<li>Use el comando arp de Windows para ver la caché de la tabla ARP local en la PC.</li>
+</ul>
+<p><strong>Secuencia de trabajo indicada:</strong></p>
+<ul>
+<li>Parte 1: Descargar e instalar Wireshark</li>
+<li>Parte 2: Capturar y analizar datos de ARP en Wireshark</li>
+<li>Parte 3: Ver las entradas de caché ARP en la PC</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿La dirección MAC de origen coincide con la interfaz de su PC?</li>
+<li>¿Cuál es la dirección IPv4 del dispositivo de destino de su solicitud ARP?</li>
+<li>¿La trama de respuesta ARP es una trama de difusión?</li>
+<li>¿Cuál es la dirección MAC de destino de la trama?</li>
+<li>¿Es la dirección MAC de su PC?</li>
+</ul>
+<p>Fuente: <code>21.2.6 Lab - View Captured Traffic in Wireshark.docx</code>.</p>
+<h3>37.5.3 — Práctica de Laboratorio: Instalación de Wireshark</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Descargar e instalar Wireshark</li>
+</ul>
+<p>Fuente: <code>37.5.3 Lab - Install Wireshark.docx</code>.</p>
+<h3>37.5.4 — Práctica de laboratorio: Usar herramientas de red para obtener información sobre una red</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Parte 1: Usar Nmap (opcional)</li>
+<li>Parte 2: Capturar y analizar datos ICMP locales en Wireshark</li>
+<li>Parte 3: Capturar y analizar datos ICMP remotos en Wireshark</li>
+</ul>
+<p><strong>Secuencia de trabajo indicada:</strong></p>
+<ul>
+<li>Parte 1: Usar Nmap (opcional)</li>
+<li>Parte 2: Capturar y analizar datos ICMP locales en Wireshark</li>
+<li>Parte 3: Capturar y analizar datos ICMP remotos en Wireshark</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Cuál es el sistema operativo identificado para el servidor scanme.nmap.org?</li>
+<li>¿Cuál es la dirección IP de scanme.nmap.org?</li>
+<li>¿Cuál es el sistema operativo? ¿El sistema operativo enumerado coincide con el sistema operativo en uso en el host local?</li>
+<li>¿Cuántos hosts se descubrieron? ¿Te sorprendió este número?</li>
+<li>¿La dirección MAC de origen coincide con la interfaz de su PC?</li>
+</ul>
+<p>Fuente: <code>37.5.4 Lab - Use Network Tools to Learn About a Network.docx</code>.</p>
+<h2>Registro de aprendizaje</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Leer y comprender los conceptos.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizar las prácticas disponibles.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Registrar comandos, resultados y errores.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Responder las preguntas sin consultar los apuntes.</li>
+</ul>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

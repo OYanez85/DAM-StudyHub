@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tema 3.1 - RCS y control de versiones local | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Tema 3.1 - RCS y control de versiones local</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/entornos/Tema%203.1%20-%20RCS%20y%20control%20de%20versiones%20local.md">Archivo Markdown original exportado</a></p>
+<hr />
+<p>title: &quot;RCS y control de versiones local&quot;
+asignatura: Entornos de Desarrollo
+curso: &quot;1.º DAM&quot;
+tema: 3
+tags:</p>
+<ul>
+<li>DAM</li>
+<li>entornos-de-desarrollo</li>
+<li>control-de-versiones</li>
+<li>RCS</li>
+<li>Linux</li>
+</ul>
+<hr />
+<h1>Tema 3 — RCS y control de versiones local</h1>
+<aside class="study-callout"><div class="study-callout-title">Resumen</div><p>RCS permite conservar revisiones de archivos, consultar su historial, recuperar contenidos anteriores y comparar modificaciones. La tutoría se centra en <code>rlog</code>, <code>co -p</code> y <code>rcsdiff</code>.</p>
+</aside>
+<h2>1. Revisiones y almacenamiento</h2>
+<p>RCS (Revision Control System) es un sistema de control de versiones local que conserva el historial de archivos individuales. Cada revisión tiene un identificador, como <code>1.1</code>, <code>1.2</code> o <code>1.3</code>, y puede incluir fecha, autor y comentario de check-in.</p>
+<p>El archivo de historial suele tener el sufijo <code>,v</code>, por ejemplo <code>fichero.md,v</code>. RCS almacena las revisiones de forma eficiente mediante diferencias entre contenidos.</p>
+<aside class="study-callout"><div class="study-callout-title">Ampliación técnica</div><p>En el tronco principal de RCS se conserva normalmente la revisión más reciente completa y diferencias inversas para reconstruir las anteriores. No es necesario guardar una copia completa independiente por cada revisión.</p>
+</aside>
+<h2>2. Archivos log</h2>
+<p>Un log registra eventos o actividades. En administración de sistemas permite investigar fallos de servicios, reinicios, problemas de conectividad y otros incidentes. Windows y Linux ofrecen herramientas para consultar estos registros.</p>
+<p>En RCS, el historial está centrado en las revisiones del archivo, no en los eventos generales del sistema.</p>
+<pre><code class="language-bash">rlog fichero.md
+</code></pre>
+<p>La salida permite consultar la cabecera del archivo RCS, las revisiones, sus fechas, autores y comentarios.</p>
+<h2>3. Consultar una revisión concreta</h2>
+<pre><code class="language-bash">co -p1.1 fichero.md,v
+co -p1.2 fichero.md,v
+</code></pre>
+<ul>
+<li><code>co</code>: check-out.</li>
+<li><code>-p</code>: imprime el contenido de la revisión en la salida estándar.</li>
+<li><code>1.1</code>: identificador de revisión solicitado, unido a <code>-p</code>.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Examen</div><p><code>co -p1.1 fichero.md,v</code> permite consultar el contenido de la revisión 1.1 sin sustituir el archivo de trabajo.</p>
+</aside>
+<p>El profesor observa que al solicitar una revisión superior a las existentes obtiene la última disponible. No debe interpretarse como una regla universal para cualquier identificador inexistente: conviene consultar <code>rlog</code> para conocer las revisiones reales.</p>
+<h2>4. Comparar revisiones</h2>
+<pre><code class="language-bash">rcsdiff -r1.1 -r1.2 fichero.md
+</code></pre>
+<p>El parámetro <code>-r</code> selecciona una revisión. El comando anterior compara dos revisiones del archivo.</p>
+<aside class="study-callout"><div class="study-callout-title">Ampliación práctica</div><p><code>diff</code> compara archivos, mientras que <code>rcsdiff</code> permite comparar revisiones almacenadas en RCS. Se puede utilizar <code>rcsdiff -u -r1.1 -r1.2 fichero.md</code> para obtener un formato unificado de diferencias.</p>
+</aside>
+<h2>5. Rutas y ayuda en Linux</h2>
+<table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.</code></td>
+<td>Directorio actual</td>
+</tr>
+<tr>
+<td><code>./fichero.md</code></td>
+<td>Archivo del directorio actual</td>
+</tr>
+<tr>
+<td><code>fichero.md</code></td>
+<td>Ruta relativa equivalente en este contexto</td>
+</tr>
+<tr>
+<td><code>clear</code></td>
+<td>Limpia la pantalla de la terminal</td>
+</tr>
+<tr>
+<td><code>man rcsdiff</code></td>
+<td>Consulta el manual del comando</td>
+</tr>
+<tr>
+<td><code>man co</code></td>
+<td>Consulta las opciones de check-out</td>
+</tr>
+</tbody>
+</table>
+<p>Para salir del visor habitual de páginas de manual (<code>less</code>), se pulsa <code>q</code>.</p>
+<h2>6. Resumen de comandos</h2>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rlog fichero.md</code></td>
+<td>Consultar historial</td>
+</tr>
+<tr>
+<td><code>co -p1.1 fichero.md,v</code></td>
+<td>Mostrar revisión 1.1</td>
+</tr>
+<tr>
+<td><code>rcsdiff -r1.1 -r1.2 fichero.md</code></td>
+<td>Comparar revisiones</td>
+</tr>
+<tr>
+<td><code>diff archivo1.md archivo2.md</code></td>
+<td>Comparar dos archivos</td>
+</tr>
+<tr>
+<td><code>man rcsdiff</code></td>
+<td>Consultar documentación</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-mermaid">flowchart TD
+    A[Archivo de trabajo] --&gt; B[Check-in: registrar cambios]
+    B --&gt; C[Historial RCS: fichero.md,v]
+    C --&gt; D[rlog: historial]
+    C --&gt; E[co -p: consultar revision]
+    C --&gt; F[rcsdiff: comparar revisiones]
+</code></pre>
+<h2>7. Ejercicio complementario: crear un historial RCS</h2>
+<aside class="study-callout"><div class="study-callout-title">Ampliación didáctica</div><p>Estos comandos reconstruyen una práctica sencilla; no son una reproducción literal de la demostración, que comienza con un historial ya existente. Se presupone RCS instalado en Linux.</p>
+</aside>
+<pre><code class="language-bash">mkdir -p ~/practica-rcs
+cd ~/practica-rcs
+printf '# Proyecto\n' &gt; fichero.md
+ci -u -t-'Practica RCS' -m'Version inicial' fichero.md
+co -l fichero.md
+printf '\nNueva linea\n' &gt;&gt; fichero.md
+ci -u -m'Segunda revision' fichero.md
+rlog fichero.md
+co -p1.1 fichero.md,v
+rcsdiff -r1.1 -r1.2 fichero.md
+</code></pre>
+<p><code>ci</code> registra una revisión; <code>-u</code> conserva una copia de trabajo desbloqueada, mientras que <code>co -l</code> obtiene una copia bloqueada para editarla. Utiliza un directorio nuevo para evitar interferir con historiales existentes.</p>
+<h2>8. Tipos de control de versiones</h2>
+<p>La tutoría anticipa los sistemas centralizados y distribuidos. Como ampliación introductoria:</p>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Característica</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local</td>
+<td>Historial almacenado localmente</td>
+<td>RCS</td>
+</tr>
+<tr>
+<td>Centralizado</td>
+<td>Repositorio central compartido</td>
+<td>Subversion (SVN)</td>
+</tr>
+<tr>
+<td>Distribuido</td>
+<td>Cada clon ordinario conserva el historial del repositorio</td>
+<td>Git</td>
+</tr>
+</tbody>
+</table>
+<h2>9. Lista de comprobación de la práctica</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Preparar un entorno Linux con RCS.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Crear un archivo y registrar al menos dos revisiones.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Añadir comentarios descriptivos a cada check-in.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Mostrar el historial mediante <code>rlog</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Consultar una revisión anterior mediante <code>co -p</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Comparar revisiones mediante <code>rcsdiff</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Demostrar también el funcionamiento de <code>diff</code>.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Documentar los comandos y sus resultados con capturas o vídeo.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Comprobar el límite de subida indicado por el profesor: 500 MB.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Entrega</div><p>El profesor acepta capturas de pantalla o una grabación demostrativa. El objetivo es acreditar el funcionamiento de los comandos. La transcripción no contiene el enunciado completo de la actividad.</p>
+</aside>
+<h2>10. Autoevaluación</h2>
+<details class="study-question"><summary>1. ¿Qué significa RCS?</summary><div class="study-answer"><p>Revision Control System.</p>
+</div></details>
+<details class="study-question"><summary>2. ¿Qué identifica la revisión 1.2?</summary><div class="study-answer"><p>Una revisión concreta del historial del archivo.</p>
+</div></details>
+<details class="study-question"><summary>3. ¿Qué comando muestra el historial?</summary><div class="study-answer"><p><code>rlog fichero.md</code>.</p>
+</div></details>
+<details class="study-question"><summary>4. ¿Qué hace <code>co -p1.1 fichero.md,v</code>?</summary><div class="study-answer"><p>Imprime el contenido de la revisión 1.1 en la salida estándar.</p>
+</div></details>
+<details class="study-question"><summary>5. ¿Cómo se comparan las revisiones 1.1 y 1.2?</summary><div class="study-answer"><p><code>rcsdiff -r1.1 -r1.2 fichero.md</code>.</p>
+</div></details>
+<details class="study-question"><summary>6. ¿Qué significa <code>-r</code> en rcsdiff?</summary><div class="study-answer"><p>Selecciona una revisión.</p>
+</div></details>
+<details class="study-question"><summary>7. ¿Cuál es la diferencia entre diff y rcsdiff?</summary><div class="study-answer"><p>diff compara archivos; rcsdiff permite comparar revisiones gestionadas por RCS.</p>
+</div></details>
+<details class="study-question"><summary>8. ¿Qué representa el sufijo ,v?</summary><div class="study-answer"><p>El archivo de historial gestionado por RCS.</p>
+</div></details>
+<details class="study-question"><summary>9. ¿Para qué sirven los logs del sistema?</summary><div class="study-answer"><p>Para registrar eventos y facilitar el diagnóstico de incidencias.</p>
+</div></details>
+<details class="study-question"><summary>10. ¿Qué modelos se estudiarán después del control local?</summary><div class="study-answer"><p>El centralizado y el distribuido.</p>
+</div></details>
+<h2>11. Apuntes relacionados</h2>
+<ul>
+<li>[[ED - T3 - Compresion, copias de seguridad y archivos ISO]]</li>
+<li>[[ED - T2 - Java en Linux, IDE, Docker y Kubernetes]]</li>
+</ul>
+<h2>12. Conclusiones</h2>
+<p>RCS permite entender los principios básicos del control de versiones: registrar modificaciones, consultar el historial, recuperar revisiones y comparar cambios. El profesor recomienda practicar los comandos en Linux y advierte que su sintaxis puede aparecer en el examen tipo test.</p>
+<p><strong>Criterio de elaboración:</strong> se han corregido errores de reconocimiento de voz en los nombres de comandos. Las explicaciones adicionales sobre almacenamiento, check-in, bloqueo, manuales y modelos de control de versiones se incluyen como ampliación didáctica, no como reproducción literal de la clase. Los comandos del ejercicio complementario no se han ejecutado en esta sesión.</p>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

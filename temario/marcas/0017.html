@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Preguntas - XML y JSON | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Preguntas - XML y JSON</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/marcas/04%20-%20XML%20y%20JSON/Preguntas%20-%20XML%20y%20JSON.md">Archivo Markdown original exportado</a></p>
+<hr />
+<h2>tags: [examen, tema-04]
+estado: pendiente</h2>
+<h1>Preguntas - XML y JSON</h1>
+<p>[[Inicio]] · [[Registro de errores]]</p>
+<p>Responde sin desplegar la solución. Marca la casilla cuando puedas contestar correctamente sin ayuda.</p>
+<h2>LM-04-01</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Es correcto <code>&lt;a&gt;&lt;b&gt;&lt;/a&gt;&lt;/b&gt;</code> en XML?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>No. El anidamiento debe cerrarse en orden inverso: <code>&lt;a&gt;&lt;b&gt;&lt;/b&gt;&lt;/a&gt;</code>.</p>
+</div></details>
+<h2>LM-04-02</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Cuántos elementos raíz puede tener un documento XML bien formado?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Uno.</p>
+</div></details>
+<h2>LM-04-03</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Son iguales <code>&lt;Nombre&gt;</code> y <code>&lt;nombre&gt;</code> en XML?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>No. XML distingue mayúsculas y minúsculas.</p>
+</div></details>
+<h2>LM-04-04</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Corrige <code>&lt;producto id=5&gt;Pan &amp; leche&lt;/producto&gt;</code>.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><pre><code class="language-xml">&lt;producto id=&quot;5&quot;&gt;Pan &amp;amp; leche&lt;/producto&gt;
+</code></pre>
+</div></details>
+<h2>LM-04-05</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Qué diferencia hay entre bien formado y válido?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Bien formado cumple la sintaxis XML; válido cumple, además, las restricciones de una DTD o esquema aplicable.</p>
+</div></details>
+<h2>LM-04-06</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Para qué sirven los namespaces XML?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Distinguen vocabularios que pueden tener nombres locales iguales, usando identificadores de espacio de nombres.</p>
+</div></details>
+<h2>LM-04-07</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Es JSON un lenguaje de marcas?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>No en sentido estricto: es un formato textual de intercambio de datos sin etiquetas de marcado.</p>
+</div></details>
+<h2>LM-04-08</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Es JSON válido <code>{&quot;edad&quot;: 20,}</code>?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>No. JSON estándar no admite coma final.</p>
+</div></details>
+<h2>LM-04-09</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> ¿Qué tipos de valores admite JSON?</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><p>Objeto, array, cadena, número, booleano y null.</p>
+</div></details>
+<h2>LM-04-10</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Convierte <code>&lt;persona&gt;&lt;nombre&gt;Ana&lt;/nombre&gt;&lt;/persona&gt;</code> a una representación JSON equivalente.</li>
+</ul>
+<details class="study-callout"><summary>Ver respuesta</summary><div class="study-answer"><pre><code class="language-json">{&quot;persona&quot;: {&quot;nombre&quot;: &quot;Ana&quot;}}
+</code></pre>
+<p>Es una posible convención; no existe una única conversión universal.</p>
+</div></details>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

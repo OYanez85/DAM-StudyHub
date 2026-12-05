@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tema 05 - String, Random y estructuras de control | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Tema 05 - String, Random y estructuras de control</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/programacion/Tema%2005%20-%20String%2C%20Random%20y%20estructuras%20de%20control.md">Archivo Markdown original exportado</a></p>
+<hr />
+<h2>asignatura: Programación
+curso: 1º DAM
+tipo: repaso
+estado: parcial
+temas: [1, 4, 5, 7, 11]
+tags: [DAM, Java, examen, String, Random, estructuras-de-control]</h2>
+<h1>Repaso - String, Random y estructuras de control</h1>
+<aside class="study-callout"><div class="study-callout-title">Alcance</div><p>La grabación es principalmente un avance de próximas sesiones. Los ejemplos, métodos y preguntas siguientes son ampliaciones didácticas, no explicaciones literales del profesor. La asignación a temas es provisional.</p>
+</aside>
+<h2>1. Ideas principales de la grabación</h2>
+<ul>
+<li>NetBeans y Maven: se resolvió un problema de configuración eliminando una línea de <code>pom.xml</code>, cuya identidad no consta en la transcripción.</li>
+<li><code>String</code>: preparación del ejercicio 2 de validación de correo con reglas específicas; las expresiones regulares son una opción permitida.</li>
+<li>Aleatoriedad: se anuncian <code>Math.random()</code> y la clase <code>Random</code>, con especial atención a esta última. Ejercicios: dados, secuencias numéricas y letras A-Z.</li>
+<li>Próximos contenidos: condicionales, bucles, vectores, matrices y ficheros.</li>
+<li>IA: utilizarla como apoyo, comprobando que sus resultados cumplen los requisitos.</li>
+</ul>
+<h2>2. Maven y NetBeans</h2>
+<p><code>pom.xml</code> configura un proyecto Maven: identificación, dependencias, plugins y compilación. No eliminar líneas sin conocer su función. La causa exacta de la incompatibilidad no se puede determinar a partir de la grabación.</p>
+<h2>3. String (ampliación)</h2>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>length()</code></td>
+<td>Longitud</td>
+</tr>
+<tr>
+<td><code>charAt(i)</code></td>
+<td>Carácter en índice i</td>
+</tr>
+<tr>
+<td><code>indexOf()</code></td>
+<td>Primera aparición, -1 si no existe</td>
+</tr>
+<tr>
+<td><code>lastIndexOf()</code></td>
+<td>Última aparición</td>
+</tr>
+<tr>
+<td><code>substring()</code></td>
+<td>Subcadena</td>
+</tr>
+<tr>
+<td><code>equals()</code></td>
+<td>Comparación de contenido</td>
+</tr>
+<tr>
+<td><code>contains()</code></td>
+<td>Comprueba presencia</td>
+</tr>
+<tr>
+<td><code>split()</code></td>
+<td>Divide según una expresión regular</td>
+</tr>
+<tr>
+<td><code>matches()</code></td>
+<td>Comprueba coincidencia completa con un patrón</td>
+</tr>
+<tr>
+<td><code>toLowerCase()</code> / <code>toUpperCase()</code></td>
+<td>Cambia mayúsculas/minúsculas</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-java">String texto = &quot;Java&quot;;
+System.out.println(texto.length()); // 4
+System.out.println(texto.charAt(0)); // J
+System.out.println(texto.substring(1)); // ava
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Examen</div><p>Los índices empiezan en cero. Usar <code>equals()</code> para comparar contenido, no <code>==</code>.</p>
+</aside>
+<h2>4. Expresiones regulares (ampliación)</h2>
+<p>Una regex describe un patrón. <code>[A-Za-z]+</code> acepta una o más letras ASCII. <code>+</code> significa una o más; <code>*</code>, cero o más; <code>^</code> y <code>$</code>, inicio y final. Un punto literal se escribe <code>\\.</code> dentro de una cadena Java.</p>
+<pre><code class="language-java">boolean valido = &quot;Carlos&quot;.matches(&quot;[A-Za-z]+&quot;); // true
+</code></pre>
+<p>El ejercicio del correo debe cumplir las reglas particulares del enunciado; la grabación no enumera todas ellas.</p>
+<h2>5. Aleatoriedad (ampliación)</h2>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Math.random()</th>
+<th>Random</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uso</td>
+<td>Método estático</td>
+<td>Instancia habitual</td>
+</tr>
+<tr>
+<td>Paquete</td>
+<td>java.lang</td>
+<td>java.util</td>
+</tr>
+<tr>
+<td>Resultado</td>
+<td>double en [0,1)</td>
+<td>Depende del método</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-java">int dado = (int) (Math.random() * 6) + 1;
+</code></pre>
+<pre><code class="language-java">import java.util.Random;
+// Dentro de un método:
+Random azar = new Random();
+int dado = azar.nextInt(6) + 1;
+char letra = (char) ('A' + azar.nextInt(26));
+</code></pre>
+<p><code>nextInt(6)</code> devuelve 0..5; al sumar 1 devuelve 1..6. Las letras A-Z corresponden a valores 65..90. Math.random() no está obsoleto; la preferencia del profesor por Random no implica que el método esté deprecated.</p>
+<h2>6. Estructuras de control (avance)</h2>
+<h3>Condicionales</h3>
+<p>Permiten ejecutar código según una condición.</p>
+<pre><code class="language-java">if (edad &gt;= 18) {
+    System.out.println(&quot;Mayor de edad&quot;);
+} else {
+    System.out.println(&quot;Menor de edad&quot;);
+}
+</code></pre>
+<pre><code class="language-mermaid">flowchart TD
+ A([Inicio]) --&gt; B{Condición}
+ B --&gt;|Verdadera| C[Ejecutar bloque if]
+ B --&gt;|Falsa| D[Ejecutar bloque else]
+ C --&gt; E([Continuar])
+ D --&gt; E
+</code></pre>
+<h3>Bucles</h3>
+<p>Permiten repetir una secuencia. Ejemplo complementario:</p>
+<pre><code class="language-java">for (int i = 0; i &lt; 6; i++) {
+    System.out.println(i);
+}
+</code></pre>
+<p>Imprime 0..5. El profesor anuncia su aplicación al recorrido de cadenas y vectores.</p>
+<h2>7. Próximos contenidos</h2>
+<p>Vectores (arrays unidimensionales), matrices (arrays de arrays en Java) y ficheros (lectura/escritura). Todavía no se desarrollan en esta grabación.</p>
+<h2>8. Preguntas de autoevaluación</h2>
+<details class="study-question"><summary>¿Qué fichero configura Maven?</summary><div class="study-answer"><p><code>pom.xml</code>.</p>
+</div></details>
+<details class="study-question"><summary>¿Qué devuelve <code>&quot;Java&quot;.charAt(0)</code>?</summary><div class="study-answer"><p><code>J</code>.</p>
+</div></details>
+<details class="study-question"><summary>¿Qué devuelve <code>Math.random()</code>?</summary><div class="study-answer"><p>Un double pseudoaleatorio en [0,1).</p>
+</div></details>
+<details class="study-question"><summary>¿Qué intervalo produce <code>nextInt(6)</code>?</summary><div class="study-answer"><p>0 a 5 inclusive.</p>
+</div></details>
+<details class="study-question"><summary>¿Cómo simular un dado con Random?</summary><div class="study-answer"><p><code>azar.nextInt(6) + 1</code>.</p>
+</div></details>
+<details class="study-question"><summary>¿Qué diferencia hay entre una condición y un bucle?</summary><div class="study-answer"><p>La condición selecciona un camino; el bucle repite instrucciones mientras se satisfacen sus criterios de continuación.</p>
+</div></details>
+<details class="study-question"><summary>¿Qué es una regex?</summary><div class="study-answer"><p>Un patrón para comprobar o localizar texto.</p>
+</div></details>
+<details class="study-question"><summary>¿Se debe aceptar automáticamente código generado por IA?</summary><div class="study-answer"><p>No. Hay que verificarlo mediante razonamiento, compilación y pruebas.</p>
+</div></details>
+<h2>9. Checklist de examen</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Identificar el propósito de pom.xml.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Interpretar métodos básicos de String.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Comprender patrones regex básicos.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distinguir Math.random() de Random.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Calcular los límites de un intervalo aleatorio.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Comprender el casting a char.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Diferenciar condicionales y bucles.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Revisar el enunciado oficial de validación de correo.</li>
+</ul>
+<h2>10. Enlaces internos</h2>
+<ul>
+<li>[[Inicio - Programación]]</li>
+<li>[[Repaso - Casting y entrada de datos en Java]]</li>
+<li>[[Repaso - Vectores, casting y JOptionPane]]</li>
+</ul>
+<p>Fuente: transcripción facilitada por el estudiante. Ejemplos y autoevaluación añadidos como preparación; no constituyen preguntas oficiales de examen.</p>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

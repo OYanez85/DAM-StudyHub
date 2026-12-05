@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SQL 20- 20Fundamentos 20y 20consultas | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>SQL 20- 20Fundamentos 20y 20consultas</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/sql/SQL_20-_20Fundamentos_20y_20consultas.md">Archivo Markdown original exportado</a></p>
+<hr />
+<p>title: &quot;SQL — Fundamentos y consultas&quot;
+asignatura: &quot;Entornos de Desarrollo&quot;
+tema: 1
+tags:</p>
+<ul>
+<li>DAM</li>
+<li>SQL</li>
+<li>bases-de-datos</li>
+<li>entornos-de-desarrollo
+aliases:</li>
+<li>SQL</li>
+<li>Structured Query Language</li>
+</ul>
+<hr />
+<h1>SQL — Fundamentos y consultas</h1>
+<aside class="study-callout"><div class="study-callout-title">Objetivos</div><p>Comprender el modelo relacional, diseñar tablas sencillas y utilizar SQL para consultar, insertar, modificar y eliminar datos de forma segura.</p>
+</aside>
+<h2>1. Conceptos fundamentales</h2>
+<p>SQL (Structured Query Language) es un lenguaje declarativo: especificamos <strong>qué resultado queremos</strong>, no el algoritmo que debe ejecutarse para obtenerlo.</p>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Definición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base de datos</td>
+<td>Conjunto organizado de datos.</td>
+</tr>
+<tr>
+<td>SGBD</td>
+<td>Sistema gestor de bases de datos, como PostgreSQL, MySQL o SQLite.</td>
+</tr>
+<tr>
+<td>Tabla</td>
+<td>Conjunto de filas y columnas.</td>
+</tr>
+<tr>
+<td>Registro</td>
+<td>Fila que representa una entidad o hecho.</td>
+</tr>
+<tr>
+<td>Campo</td>
+<td>Columna que representa un atributo.</td>
+</tr>
+<tr>
+<td>Clave primaria (PK)</td>
+<td>Identifica de forma única cada fila; no admite NULL.</td>
+</tr>
+<tr>
+<td>Clave foránea (FK)</td>
+<td>Referencia una clave de otra tabla o de la misma tabla.</td>
+</tr>
+<tr>
+<td>NULL</td>
+<td>Ausencia de valor conocido o aplicable; no equivale a cero ni a una cadena vacía.</td>
+</tr>
+</tbody>
+</table>
+<h3>Arquitectura cliente-servidor</h3>
+<pre><code class="language-mermaid">graph LR
+    A[Cliente / aplicación Java] --&gt;|Consulta SQL| B[SGBD]
+    B --&gt; C[(Base de datos)]
+    C --&gt; B
+    B --&gt;|Resultado| A
+</code></pre>
+<p>SQLite, a diferencia de PostgreSQL o MySQL, normalmente funciona como motor integrado sin servidor independiente.</p>
+<h2>2. Familias de instrucciones SQL</h2>
+<table>
+<thead>
+<tr>
+<th>Familia</th>
+<th>Finalidad</th>
+<th>Instrucciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DDL</td>
+<td>Definir estructuras</td>
+<td>CREATE, ALTER, DROP</td>
+</tr>
+<tr>
+<td>DML</td>
+<td>Manipular datos</td>
+<td>INSERT, UPDATE, DELETE</td>
+</tr>
+<tr>
+<td>DQL</td>
+<td>Consultar datos</td>
+<td>SELECT</td>
+</tr>
+<tr>
+<td>DCL</td>
+<td>Controlar permisos</td>
+<td>GRANT, REVOKE</td>
+</tr>
+<tr>
+<td>TCL</td>
+<td>Gestionar transacciones</td>
+<td>COMMIT, ROLLBACK, SAVEPOINT</td>
+</tr>
+</tbody>
+</table>
+<p>La clasificación DQL es habitual en enseñanza; algunas clasificaciones incluyen SELECT dentro de DML.</p>
+<h2>3. Tipos de datos</h2>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Ejemplo</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INTEGER</td>
+<td>25</td>
+<td>Enteros</td>
+</tr>
+<tr>
+<td>DECIMAL(10,2)</td>
+<td>125.50</td>
+<td>Importes exactos en motores con soporte decimal</td>
+</tr>
+<tr>
+<td>VARCHAR(100)</td>
+<td>'Ana'</td>
+<td>Texto variable</td>
+</tr>
+<tr>
+<td>DATE</td>
+<td>'2026-12-05'</td>
+<td>Fecha</td>
+</tr>
+<tr>
+<td>BOOLEAN</td>
+<td>TRUE</td>
+<td>Valor lógico</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Dialectos</div><p>Los ejemplos principales utilizan SQL común a PostgreSQL y MySQL. SQLite tiene reglas de tipos distintas; BOOLEAN, DATE y DECIMAL no se comportan necesariamente igual. La sintaxis de autoincremento, permisos y algunas funciones depende del SGBD.</p>
+</aside>
+<h2>4. Base de datos de prácticas</h2>
+<p>Utilizaremos alumnos, asignaturas y matrículas. Una asignatura puede tener muchos alumnos y un alumno puede cursar muchas asignaturas.</p>
+<pre><code class="language-mermaid">erDiagram
+    ALUMNOS ||--o{ MATRICULAS : realiza
+    ASIGNATURAS ||--o{ MATRICULAS : incluye
+    ALUMNOS {
+        int id_alumno PK
+        string nombre
+        string email
+        string ciudad
+    }
+    ASIGNATURAS {
+        int id_asignatura PK
+        string nombre
+    }
+    MATRICULAS {
+        int id_alumno PK, FK
+        int id_asignatura PK, FK
+        decimal nota
+    }
+</code></pre>
+<h3>Crear tablas (DDL)</h3>
+<pre><code class="language-sql">CREATE TABLE alumnos (
+    id_alumno INTEGER PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    ciudad VARCHAR(100)
+);
+
+CREATE TABLE asignaturas (
+    id_asignatura INTEGER PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE matriculas (
+    id_alumno INTEGER NOT NULL,
+    id_asignatura INTEGER NOT NULL,
+    nota DECIMAL(4,2) CHECK (nota BETWEEN 0 AND 10),
+    PRIMARY KEY (id_alumno, id_asignatura),
+    FOREIGN KEY (id_alumno) REFERENCES alumnos(id_alumno),
+    FOREIGN KEY (id_asignatura) REFERENCES asignaturas(id_asignatura)
+);
+</code></pre>
+<h3>Insertar datos (DML)</h3>
+<pre><code class="language-sql">INSERT INTO alumnos (id_alumno, nombre, email, ciudad) VALUES
+    (1, 'Ana', 'ana@example.com', 'Mataró'),
+    (2, 'Marc', 'marc@example.com', 'Barcelona'),
+    (3, 'Laura', 'laura@example.com', 'Mataró'),
+    (4, 'Pau', 'pau@example.com', NULL);
+
+INSERT INTO asignaturas VALUES
+    (1, 'Programación'),
+    (2, 'Bases de datos'),
+    (3, 'Entornos de Desarrollo');
+
+INSERT INTO matriculas VALUES
+    (1, 1, 8.50), (1, 2, 9.00),
+    (2, 1, 4.50), (2, 2, 7.00),
+    (3, 2, NULL);
+</code></pre>
+<h2>5. SELECT: consultar datos</h2>
+<pre><code class="language-sql">SELECT * FROM alumnos;
+SELECT nombre, ciudad FROM alumnos;
+SELECT DISTINCT ciudad FROM alumnos;
+SELECT nombre AS alumno FROM alumnos;
+</code></pre>
+<h3>WHERE: filtrar resultados</h3>
+<pre><code class="language-sql">SELECT * FROM matriculas WHERE nota &gt;= 5;
+SELECT * FROM alumnos WHERE ciudad = 'Mataró';
+SELECT * FROM matriculas WHERE nota BETWEEN 5 AND 9;
+SELECT * FROM alumnos WHERE ciudad IN ('Mataró', 'Barcelona');
+SELECT * FROM alumnos WHERE nombre LIKE 'A%';
+SELECT * FROM alumnos WHERE ciudad IS NULL;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>=, &lt;&gt;</td>
+<td>Igual, distinto</td>
+</tr>
+<tr>
+<td>&gt;, &gt;=, &lt;, &lt;=</td>
+<td>Comparaciones</td>
+</tr>
+<tr>
+<td>AND, OR, NOT</td>
+<td>Operadores lógicos</td>
+</tr>
+<tr>
+<td>BETWEEN</td>
+<td>Intervalo inclusivo</td>
+</tr>
+<tr>
+<td>IN</td>
+<td>Pertenencia a un conjunto</td>
+</tr>
+<tr>
+<td>LIKE</td>
+<td>Patrón: <code>%</code> varios caracteres, <code>_</code> uno</td>
+</tr>
+<tr>
+<td>IS NULL</td>
+<td>Comprueba la ausencia de valor</td>
+</tr>
+</tbody>
+</table>
+<p>AND tiene mayor precedencia que OR. Utiliza paréntesis para evitar ambigüedades.</p>
+<pre><code class="language-sql">SELECT * FROM matriculas
+WHERE id_asignatura = 2 AND (nota &gt;= 7 OR nota IS NULL);
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Error frecuente</div><p><code>nota = NULL</code> no comprueba correctamente los valores nulos. Utiliza <code>nota IS NULL</code> o <code>nota IS NOT NULL</code>. Las comparaciones ordinarias con NULL producen UNKNOWN.</p>
+</aside>
+<h3>Ordenación y límite</h3>
+<pre><code class="language-sql">SELECT * FROM matriculas
+WHERE nota IS NOT NULL
+ORDER BY nota DESC, id_alumno ASC
+LIMIT 3;
+</code></pre>
+<p>LIMIT funciona en PostgreSQL, MySQL y SQLite; otros motores pueden utilizar FETCH FIRST o TOP.</p>
+<h2>6. Funciones de agregación</h2>
+<pre><code class="language-sql">SELECT COUNT(*) AS total_alumnos FROM alumnos;
+SELECT COUNT(nota) AS notas_registradas FROM matriculas;
+SELECT AVG(nota) AS media, MIN(nota) AS minima,
+       MAX(nota) AS maxima, SUM(nota) AS suma
+FROM matriculas;
+</code></pre>
+<p>COUNT(*) cuenta filas, mientras que COUNT(columna) excluye valores NULL. AVG, MIN, MAX y SUM también ignoran NULL.</p>
+<h3>GROUP BY y HAVING</h3>
+<pre><code class="language-sql">SELECT id_asignatura, AVG(nota) AS media
+FROM matriculas
+GROUP BY id_asignatura
+HAVING AVG(nota) &gt;= 5
+ORDER BY media DESC;
+</code></pre>
+<ul>
+<li>WHERE filtra filas antes de agrupar.</li>
+<li>GROUP BY forma grupos.</li>
+<li>HAVING filtra grupos después de la agregación.</li>
+</ul>
+<h2>7. JOIN: relacionar tablas</h2>
+<pre><code class="language-sql">SELECT a.nombre AS alumno, s.nombre AS asignatura, m.nota
+FROM matriculas AS m
+INNER JOIN alumnos AS a ON a.id_alumno = m.id_alumno
+INNER JOIN asignaturas AS s ON s.id_asignatura = m.id_asignatura;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>JOIN</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INNER JOIN</td>
+<td>Solo coincidencias</td>
+</tr>
+<tr>
+<td>LEFT JOIN</td>
+<td>Todas las filas de la izquierda y sus coincidencias</td>
+</tr>
+<tr>
+<td>RIGHT JOIN</td>
+<td>Todas las filas de la derecha y sus coincidencias</td>
+</tr>
+<tr>
+<td>FULL OUTER JOIN</td>
+<td>Filas coincidentes y no coincidentes de ambos lados</td>
+</tr>
+<tr>
+<td>CROSS JOIN</td>
+<td>Producto cartesiano</td>
+</tr>
+</tbody>
+</table>
+<p>No todos los motores admiten todos los tipos de JOIN directamente (por ejemplo, MySQL no admite FULL OUTER JOIN nativo).</p>
+<h3>Alumnos sin matrícula</h3>
+<pre><code class="language-sql">SELECT a.nombre
+FROM alumnos AS a
+LEFT JOIN matriculas AS m ON a.id_alumno = m.id_alumno
+WHERE m.id_alumno IS NULL;
+</code></pre>
+<p>Resultado: Pau.</p>
+<h2>8. Subconsultas y EXISTS</h2>
+<pre><code class="language-sql">SELECT * FROM matriculas
+WHERE nota &gt; (SELECT AVG(nota) FROM matriculas);
+
+SELECT a.nombre FROM alumnos AS a
+WHERE EXISTS (
+    SELECT 1 FROM matriculas AS m
+    WHERE m.id_alumno = a.id_alumno AND m.nota &gt;= 5
+);
+</code></pre>
+<h2>9. UPDATE y DELETE</h2>
+<pre><code class="language-sql">UPDATE matriculas
+SET nota = 5.00
+WHERE id_alumno = 2 AND id_asignatura = 1;
+
+DELETE FROM matriculas
+WHERE id_alumno = 3 AND id_asignatura = 2;
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Precaución</div><p>UPDATE o DELETE sin WHERE puede modificar o eliminar todas las filas. Comprueba primero el filtro con SELECT. Ejecuta estos ejemplos después de los ejercicios o deshaz los cambios con una transacción.</p>
+</aside>
+<h2>10. ALTER, DROP y restricciones</h2>
+<pre><code class="language-sql">ALTER TABLE alumnos ADD COLUMN telefono VARCHAR(20);
+</code></pre>
+<ul>
+<li>PRIMARY KEY: unicidad e identificación.</li>
+<li>FOREIGN KEY: integridad referencial.</li>
+<li>UNIQUE: evita duplicados según las reglas de NULL del motor.</li>
+<li>NOT NULL: exige valor.</li>
+<li>CHECK: restringe valores aceptables.</li>
+<li>DEFAULT: establece un valor por defecto.</li>
+</ul>
+<p>DROP TABLE elimina la tabla y su estructura. DELETE elimina filas. TRUNCATE elimina todas las filas en motores que lo admiten; sus efectos transaccionales dependen del SGBD.</p>
+<h2>11. Transacciones y ACID</h2>
+<pre><code class="language-sql">START TRANSACTION;
+UPDATE matriculas SET nota = 10
+WHERE id_alumno = 1 AND id_asignatura = 2;
+ROLLBACK;
+</code></pre>
+<p>Para confirmar los cambios se utiliza COMMIT. En SQLite se utiliza BEGIN en lugar de START TRANSACTION. En MySQL se requiere un motor transaccional, como InnoDB.</p>
+<table>
+<thead>
+<tr>
+<th>ACID</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atomicidad</td>
+<td>Todas las operaciones de una transacción se confirman o se deshacen juntas.</td>
+</tr>
+<tr>
+<td>Consistencia</td>
+<td>Una transacción correcta conserva las restricciones de integridad.</td>
+</tr>
+<tr>
+<td>Aislamiento</td>
+<td>Controla la interferencia entre transacciones concurrentes.</td>
+</tr>
+<tr>
+<td>Durabilidad</td>
+<td>Los cambios confirmados sobreviven a los fallos previstos por el sistema.</td>
+</tr>
+</tbody>
+</table>
+<h2>12. Normalización</h2>
+<ul>
+<li><strong>1FN:</strong> valores atómicos y ausencia de grupos repetidos.</li>
+<li><strong>2FN:</strong> 1FN y ausencia de dependencias parciales de atributos no clave respecto de claves candidatas compuestas.</li>
+<li><strong>3FN:</strong> evita dependencias transitivas problemáticas de atributos no clave; formalmente, para cada dependencia funcional no trivial X → A, X es superclave o A es atributo primo.</li>
+</ul>
+<p>Separar alumnos, asignaturas y matrículas evita repetir los nombres de las asignaturas en cada matrícula.</p>
+<h2>13. Índices y vistas</h2>
+<pre><code class="language-sql">CREATE INDEX idx_matriculas_asignatura
+ON matriculas(id_asignatura);
+
+CREATE VIEW alumnos_aprobados AS
+SELECT id_alumno, id_asignatura, nota
+FROM matriculas WHERE nota &gt;= 5;
+
+SELECT * FROM alumnos_aprobados;
+</code></pre>
+<p>Un índice puede acelerar búsquedas y JOIN, pero ocupa espacio y puede ralentizar escrituras. Una vista ordinaria representa una consulta guardada, no necesariamente datos almacenados por separado.</p>
+<h2>14. SQL desde Java: JDBC</h2>
+<pre><code class="language-java">String sql = &quot;SELECT nombre FROM alumnos WHERE id_alumno = ?&quot;;
+try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+    ps.setInt(1, 1);
+    try (ResultSet rs = ps.executeQuery()) {
+        while (rs.next()) {
+            System.out.println(rs.getString(&quot;nombre&quot;));
+        }
+    }
+}
+</code></pre>
+<p>El fragmento presupone una conexión JDBC abierta (<code>conexion</code>), el driver correspondiente y la gestión de SQLException. PreparedStatement permite parametrizar valores y evita la concatenación insegura de entradas en la consulta.</p>
+<h2>15. Orden lógico de una consulta</h2>
+<pre><code class="language-text">FROM / JOIN → WHERE → GROUP BY → HAVING → SELECT
+→ DISTINCT → ORDER BY → LIMIT
+</code></pre>
+<p>Es un modelo lógico simplificado, no una descripción del plan físico de ejecución del optimizador.</p>
+<h2>16. Ejercicios de autoevaluación</h2>
+<p>Realiza los ejercicios sobre los datos iniciales, antes de UPDATE y DELETE.</p>
+<ol>
+<li>Mostrar todos los alumnos de Mataró.</li>
+<li>Mostrar las matrículas aprobadas, ordenadas por nota descendente.</li>
+<li>Contar alumnos y notas registradas.</li>
+<li>Calcular la nota media de cada asignatura con notas registradas.</li>
+<li>Mostrar los nombres de alumnos y asignaturas matriculadas.</li>
+<li>Encontrar alumnos sin matrícula.</li>
+<li>Mostrar las asignaturas sin alumnos matriculados.</li>
+<li>Identificar matrículas con nota pendiente.</li>
+<li>Mostrar alumnos con alguna nota superior a la media global.</li>
+<li>Modificar la nota de Marc en Programación dentro de una transacción y deshacerla.</li>
+</ol>
+<h3>Soluciones</h3>
+<pre><code class="language-sql">-- 1
+SELECT * FROM alumnos WHERE ciudad = 'Mataró';
+-- 2
+SELECT * FROM matriculas WHERE nota &gt;= 5 ORDER BY nota DESC;
+-- 3
+SELECT COUNT(*) FROM alumnos;
+SELECT COUNT(nota) FROM matriculas;
+-- 4
+SELECT s.nombre, AVG(m.nota) AS media
+FROM asignaturas s JOIN matriculas m ON s.id_asignatura = m.id_asignatura
+WHERE m.nota IS NOT NULL
+GROUP BY s.id_asignatura, s.nombre;
+-- 5
+SELECT a.nombre, s.nombre AS asignatura
+FROM matriculas m JOIN alumnos a ON m.id_alumno = a.id_alumno
+JOIN asignaturas s ON m.id_asignatura = s.id_asignatura;
+-- 6
+SELECT a.nombre FROM alumnos a LEFT JOIN matriculas m
+ON a.id_alumno = m.id_alumno WHERE m.id_alumno IS NULL;
+-- 7
+SELECT s.nombre FROM asignaturas s LEFT JOIN matriculas m
+ON s.id_asignatura = m.id_asignatura WHERE m.id_asignatura IS NULL;
+-- 8
+SELECT * FROM matriculas WHERE nota IS NULL;
+-- 9
+SELECT DISTINCT a.nombre FROM alumnos a JOIN matriculas m
+ON a.id_alumno = m.id_alumno
+WHERE m.nota &gt; (SELECT AVG(nota) FROM matriculas);
+-- 10
+START TRANSACTION;
+UPDATE matriculas SET nota = 6
+WHERE id_alumno = 2 AND id_asignatura = 1;
+ROLLBACK;
+</code></pre>
+<p>Resultados de control: 4 alumnos, 5 matrículas, 4 notas registradas, media global 7.25, Programación 6.50, Bases de datos 8.00. Pau no está matriculado y Entornos de Desarrollo no tiene matrículas.</p>
+<h2>17. Preguntas de examen</h2>
+<table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Qué diferencia hay entre SQL y Java?</td>
+<td>SQL es principalmente declarativo; Java es un lenguaje de propósito general.</td>
+</tr>
+<tr>
+<td>¿Qué diferencia hay entre PK y FK?</td>
+<td>La PK identifica filas; la FK garantiza referencias válidas.</td>
+</tr>
+<tr>
+<td>¿WHERE o HAVING para filtrar una media?</td>
+<td>HAVING cuando la media es una agregación del grupo.</td>
+</tr>
+<tr>
+<td>¿INNER JOIN o LEFT JOIN para conservar alumnos sin matrícula?</td>
+<td>LEFT JOIN desde alumnos.</td>
+</tr>
+<tr>
+<td>¿Cómo se comprueba NULL?</td>
+<td>IS NULL.</td>
+</tr>
+<tr>
+<td>¿Cómo se deshace una transacción no confirmada?</td>
+<td>ROLLBACK.</td>
+</tr>
+<tr>
+<td>¿Cómo se evita concatenar entradas externas en JDBC?</td>
+<td>PreparedStatement con parámetros.</td>
+</tr>
+</tbody>
+</table>
+<h2>18. Lista de comprobación</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distingo DDL, DML, DQL, DCL y TCL.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Puedo crear tablas con claves primarias y foráneas.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Utilizo SELECT, WHERE y ORDER BY.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Distingo WHERE de HAVING.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Comprendo INNER JOIN y LEFT JOIN.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Sé tratar valores NULL.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Comprendo transacciones y ACID.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Puedo escribir consultas parametrizadas desde Java.</li>
+</ul>
+<h2>19. Recursos de referencia</h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/">Documentación de PostgreSQL</a></li>
+<li><a href="https://dev.mysql.com/doc/">Documentación de MySQL</a></li>
+<li><a href="https://www.sqlite.org/lang.html">Documentación de SQLite</a></li>
+<li><a href="https://docs.oracle.com/javase/tutorial/jdbc/">Tutorial JDBC de Oracle</a></li>
+</ul>
+<p><strong>Notas relacionadas:</strong> arquitectura cliente-servidor, SGBD, Java y JDBC, modelo entidad-relación.</p>
+<hr />
+<p><em>Material complementario de estudio DAM. No constituye una transcripción ni una reproducción del temario oficial del centro.</em></p>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tema 01 - Introducción a la programación | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Tema 01 - Introducción a la programación</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/programacion/Tema%2001%20-%20Introducci%C3%B3n%20a%20la%20programaci%C3%B3n.md">Archivo Markdown original exportado</a></p>
+<hr />
+<p>titulo: Introducción a la programación
+asignatura: Programación
+curso: 1.º DAM
+tema: 1
+sesion: 1
+estado: en-desarrollo
+tags:</p>
+<ul>
+<li>DAM/programacion</li>
+<li>Java</li>
+<li>algoritmos</li>
+</ul>
+<hr />
+<h1>Tema 1. Introducción a la programación</h1>
+<aside class="study-callout"><div class="study-callout-title">Resumen</div><p>Programar consiste en utilizar un lenguaje de programación para resolver problemas mediante algoritmos. En esta asignatura se utilizará Java y Apache NetBeans como entorno de desarrollo.</p>
+</aside>
+<h2>1. Presentación de la asignatura</h2>
+<ul>
+<li>Profesor: Carlos Ramírez.</li>
+<li>Lenguaje elegido: Java.</li>
+<li>Entorno de desarrollo: Apache NetBeans.</li>
+<li>Materiales: documentación complementaria del campus, diapositivas del profesor basadas en la formación oficial de Java, guiones de estudio, ejercicios y recursos de preparación del examen.</li>
+<li>Las tutorías permiten resolver dudas y repasar el contenido de las grabaciones.</li>
+</ul>
+<h2>2. ¿Qué es programar?</h2>
+<p><strong>Programar</strong> consiste en utilizar un lenguaje de programación para resolver problemas.</p>
+<p>Un <strong>algoritmo</strong> es una secuencia ordenada y finita de instrucciones destinadas a resolver un problema.</p>
+<h3>2.1. Elementos de un algoritmo</h3>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Datos</td>
+<td>Información sobre la que se opera.</td>
+</tr>
+<tr>
+<td>Acciones</td>
+<td>Operaciones realizadas sobre los datos.</td>
+</tr>
+<tr>
+<td>Resultado</td>
+<td>Solución obtenida tras ejecutar las operaciones.</td>
+</tr>
+</tbody>
+</table>
+<h3>2.2. Representación de algoritmos</h3>
+<ul>
+<li><strong>Lenguaje natural:</strong> instrucciones expresadas con palabras.</li>
+<li><strong>Pseudocódigo:</strong> descripción estructurada de las instrucciones, independiente de un lenguaje concreto.</li>
+<li><strong>Diagrama de flujo:</strong> representación gráfica de las operaciones y decisiones.</li>
+</ul>
+<h3>2.3. Ejemplo: calcular la edad</h3>
+<p>Ejemplo didáctico complementario: calcular la edad a partir del año de nacimiento, el año actual y si ya se ha celebrado el cumpleaños.</p>
+<pre><code class="language-text">INICIO
+    Leer añoNacimiento
+    Leer añoActual
+    Leer cumpleañosCelebrado
+    edad ← añoActual - añoNacimiento
+    SI NO cumpleañosCelebrado ENTONCES
+        edad ← edad - 1
+    FIN SI
+    Mostrar edad
+FIN
+</code></pre>
+<pre><code class="language-mermaid">flowchart TD
+    A([Inicio]) --&gt; B[/Leer años y si ya ha cumplido años/]
+    B --&gt; C[Calcular diferencia de años]
+    C --&gt; D{¿Ya ha cumplido años?}
+    D --&gt;|Sí| F[/Mostrar edad/]
+    D --&gt;|No| E[Restar un año]
+    E --&gt; F
+    F --&gt; G([Fin])
+</code></pre>
+<p>Otro ejemplo mencionado en clase es la preparación de una tortilla de patatas: los ingredientes son los datos y los pasos de la receta son las acciones.</p>
+<h2>3. Lenguajes de programación</h2>
+<p>En la diapositiva se introducen distintas formas de clasificar los lenguajes: por generaciones, por orientación a objetos y por ejecución en cliente o servidor.</p>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tercera generación (3GL)</td>
+<td>C, Java</td>
+</tr>
+<tr>
+<td>Cuarta generación (4GL)</td>
+<td>SQL</td>
+</tr>
+<tr>
+<td>Orientados a objetos (OOP)</td>
+<td>Java, C++, C#</td>
+</tr>
+<tr>
+<td>Programación procedimental</td>
+<td>C</td>
+</tr>
+<tr>
+<td>Cliente web</td>
+<td>JavaScript</td>
+</tr>
+<tr>
+<td>Servidor web</td>
+<td>PHP, Java, ASP (tecnología)</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Aclaración técnica complementaria</div><p>HTML es un lenguaje de marcas, no un lenguaje de programación de propósito general. PHP admite programación orientada a objetos y JavaScript también puede ejecutarse en el servidor. Las categorías anteriores no son necesariamente excluyentes.</p>
+</aside>
+<h2>4. ¿Qué necesitamos para programar?</h2>
+<ul>
+<li>Buenos manuales y documentación de referencia.</li>
+<li>Un editor de texto o un entorno de desarrollo.</li>
+<li>Las herramientas necesarias para compilar y ejecutar el código.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Notepad / Notepad++</td>
+<td>Editores de texto.</td>
+</tr>
+<tr>
+<td>Visual Studio Code</td>
+<td>Editor de código extensible.</td>
+</tr>
+<tr>
+<td>Apache NetBeans</td>
+<td>IDE utilizado en la asignatura.</td>
+</tr>
+<tr>
+<td>IntelliJ IDEA</td>
+<td>IDE para Java, entre otros lenguajes.</td>
+</tr>
+<tr>
+<td>Atom</td>
+<td>Editor mencionado en clase, actualmente descontinuado.</td>
+</tr>
+<tr>
+<td>JDK</td>
+<td>Kit de desarrollo de Java que incluye herramientas como <code>javac</code> y <code>java</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>IDE:</strong> Integrated Development Environment (entorno de desarrollo integrado).</p>
+<h2>5. Primer programa en Java</h2>
+<p>Ejemplo de la captura de clase:</p>
+<pre><code class="language-java">public class Prueba {
+    public static void main(String[] args) {
+        System.out.println(&quot;Hello World!&quot;);
+    }
+}
+</code></pre>
+<p>Salida:</p>
+<pre><code class="language-text">Hello World!
+</code></pre>
+<h3>5.1. Anatomía del programa</h3>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>public class Prueba</code></td>
+<td>Declaración de una clase pública llamada Prueba.</td>
+</tr>
+<tr>
+<td><code>public</code></td>
+<td>Modificador de acceso público.</td>
+</tr>
+<tr>
+<td><code>static</code></td>
+<td>El método pertenece a la clase y puede invocarse sin crear una instancia.</td>
+</tr>
+<tr>
+<td><code>void</code></td>
+<td>El método no devuelve un valor.</td>
+</tr>
+<tr>
+<td><code>main</code></td>
+<td>Punto de entrada convencional del programa.</td>
+</tr>
+<tr>
+<td><code>String[] args</code></td>
+<td>Argumentos de línea de comandos.</td>
+</tr>
+<tr>
+<td><code>System.out.println()</code></td>
+<td>Muestra información en la salida estándar y termina la línea.</td>
+</tr>
+<tr>
+<td><code>;</code></td>
+<td>Finaliza determinadas instrucciones.</td>
+</tr>
+<tr>
+<td><code>{ }</code></td>
+<td>Delimitan bloques de código.</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Para recordar</div><p>En este ejemplo, el archivo debe llamarse <code>Prueba.java</code>, coincidiendo con el nombre de la clase pública. Java distingue mayúsculas y minúsculas.</p>
+</aside>
+<p>Como práctica complementaria, se puede compilar y ejecutar desde una terminal con el JDK instalado:</p>
+<pre><code class="language-bash">javac Prueba.java
+java Prueba
+</code></pre>
+<h2>6. Documentación oficial de Java (API)</h2>
+<p>La clase muestra cómo consultar la documentación de Java SE 8, donde se describen paquetes, clases, campos y métodos.</p>
+<ul>
+<li><a href="https://docs.oracle.com/javase/8/docs/api/">Documentación Java SE 8</a></li>
+<li><a href="https://docs.oracle.com/javase/8/docs/api/java/lang/System.html">Clase System</a></li>
+<li><a href="https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html">Clase Math</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/">Documentación Java SE 21</a></li>
+</ul>
+<h3>6.1. Clase System</h3>
+<p>Pertenece al paquete <code>java.lang</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>System.out</code></td>
+<td>Flujo de salida estándar (<code>PrintStream</code>).</td>
+</tr>
+<tr>
+<td><code>System.err</code></td>
+<td>Flujo de salida estándar de errores (<code>PrintStream</code>).</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-java">System.out.println(&quot;Mensaje normal&quot;);
+System.err.println(&quot;Mensaje de error&quot;);
+</code></pre>
+<h3>6.2. Clase Math</h3>
+<p>Pertenece al paquete <code>java.lang</code> y proporciona métodos estáticos para realizar operaciones matemáticas. No necesita una importación explícita.</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Función</th>
+<th>Ejemplo</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Math.max(a, b)</code></td>
+<td>Mayor de dos valores</td>
+<td><code>Math.max(4, 9)</code></td>
+<td><code>9</code></td>
+</tr>
+<tr>
+<td><code>Math.min(a, b)</code></td>
+<td>Menor de dos valores</td>
+<td><code>Math.min(4, 9)</code></td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td><code>Math.pow(a, b)</code></td>
+<td>Potencia</td>
+<td><code>Math.pow(2, 3)</code></td>
+<td><code>8.0</code></td>
+</tr>
+<tr>
+<td><code>Math.sqrt(a)</code></td>
+<td>Raíz cuadrada</td>
+<td><code>Math.sqrt(25)</code></td>
+<td><code>5.0</code></td>
+</tr>
+<tr>
+<td><code>Math.random()</code></td>
+<td>Número pseudoaleatorio de tipo <code>double</code></td>
+<td><code>Math.random()</code></td>
+<td>Desde 0.0 inclusive hasta 1.0 exclusive</td>
+</tr>
+</tbody>
+</table>
+<p>Otros métodos visibles en las capturas: <code>hypot</code>, <code>log</code>, <code>log10</code>, <code>log1p</code>, <code>incrementExact</code>, <code>multiplyExact</code>, <code>negateExact</code>, <code>getExponent</code>, <code>IEEEremainder</code>, <code>nextAfter</code>, <code>nextDown</code> y <code>nextUp</code>. No se profundiza en ellos en este resumen introductorio.</p>
+<aside class="study-callout"><div class="study-callout-title">Aplicación práctica complementaria: dado de seis caras</div><p><code>int dado = (int) (Math.random() * 6) + 1;</code></p>
+<p>Genera un número entero entre 1 y 6. Relacionado con la práctica [[Simulador de dados]].</p>
+</aside>
+<h2>7. Preguntas de repaso</h2>
+<details class="study-question"><summary>¿Qué es programar?</summary><div class="study-answer"><p>Utilizar un lenguaje de programación para resolver problemas.</p>
+</div></details>
+<details class="study-question"><summary>¿Qué es un algoritmo?</summary><div class="study-answer"><p>Una secuencia ordenada y finita de instrucciones que permite resolver un problema.</p>
+</div></details>
+<details class="study-question"><summary>¿Cómo se puede representar un algoritmo?</summary><div class="study-answer"><p>Mediante lenguaje natural, pseudocódigo o diagramas de flujo.</p>
+</div></details>
+<details class="study-question"><summary>¿Qué elementos necesita un algoritmo?</summary><div class="study-answer"><p>Datos y acciones sobre esos datos.</p>
+</div></details>
+<details class="study-question"><summary>¿Qué lenguaje y qué IDE se utilizan en la asignatura?</summary><div class="study-answer"><p>Java y Apache NetBeans.</p>
+</div></details>
+<details class="study-question"><summary>¿Qué diferencia existe entre System.out y System.err?</summary><div class="study-answer"><p>El primero corresponde a la salida estándar y el segundo a la salida estándar de errores.</p>
+</div></details>
+<details class="study-question"><summary>¿Qué devuelve Math.random()?</summary><div class="study-answer"><p>Un valor pseudoaleatorio double mayor o igual que 0.0 y menor que 1.0.</p>
+</div></details>
+<h2>8. Temario del campus</h2>
+<p>La captura del campus muestra los siguientes once temas. Los enlaces son referencias internas previstas para desarrollar conforme avancemos en la asignatura.</p>
+<ol>
+<li>Tema 1. Introducción a la programación (esta nota).</li>
+<li>[[Tema 02 - Introducción a la orientación a objetos]]</li>
+<li>[[Tema 03 - Identificación de los elementos de un programa informático]]</li>
+<li>[[Tema 04 - Utilización de objetos]]</li>
+<li>[[Tema 05 - Uso de estructuras de control]]</li>
+<li>[[Tema 06 - Desarrollo de clases]]</li>
+<li>[[Tema 07 - Aplicación de las estructuras de almacenamiento]]</li>
+<li>[[Tema 08 - Utilización avanzada de clases]]</li>
+<li>[[Tema 09 - Control y manejo de excepciones]]</li>
+<li>[[Tema 10 - Colecciones de datos]]</li>
+<li>[[Tema 11 - Lectura y escritura de información]]</li>
+</ol>
+<h2>9. Fuentes y alcance</h2>
+<ul>
+<li>Transcripción de la primera sesión de Programación.</li>
+<li>Capturas de las diapositivas, primer programa Java, documentación de System y Math, e índice del campus.</li>
+<li>La transcripción termina al introducir la pregunta «¿Qué es programar?». Los contenidos técnicos posteriores proceden de las capturas; las explicaciones adicionales, ejemplos y preguntas de repaso se han elaborado como apoyo didáctico. La nota queda abierta a ampliación con las siguientes grabaciones.</li>
+</ul>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

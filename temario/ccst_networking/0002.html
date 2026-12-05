@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>01 Fundamentos y modelos | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>01 Fundamentos y modelos</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/ccst_networking/01_Fundamentos_y_modelos.md">Archivo Markdown original exportado</a></p>
+<h1>Fundamentos de redes y modelos</h1>
+<blockquote>
+<p>Sistemas Informáticos · CCST Networking · DAM StudyHub</p>
+</blockquote>
+<h2>Apuntes de estudio complementarios</h2>
+<p>Una LAN conecta equipos en un ámbito local; una WAN conecta redes distantes. Un switch reenvía tramas según direcciones MAC; un router reenvía paquetes entre redes IP. Un punto de acceso conecta clientes inalámbricos a una red.</p>
+<table>
+<thead>
+<tr>
+<th>Capa TCP/IP</th>
+<th>Función</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aplicación</td>
+<td>Servicios</td>
+<td>HTTP, DNS, FTP</td>
+</tr>
+<tr>
+<td>Transporte</td>
+<td>Comunicación entre procesos</td>
+<td>TCP, UDP</td>
+</tr>
+<tr>
+<td>Internet</td>
+<td>Direccionamiento y encaminamiento</td>
+<td>IPv4, IPv6, ICMP</td>
+</tr>
+<tr>
+<td>Acceso a red</td>
+<td>Tramas y medio físico</td>
+<td>Ethernet, Wi-Fi</td>
+</tr>
+</tbody>
+</table>
+<p>El modelo OSI distingue física, enlace, red, transporte, sesión, presentación y aplicación. La encapsulación añade cabeceras a los datos. En cada salto enrutado cambian normalmente las MAC de enlace, no las IP de origen y destino, salvo mecanismos como NAT.</p>
+<p><strong>Autoevaluación:</strong> ¿Qué diferencia hay entre una trama y un paquete? ¿Qué dispositivo separa redes IP?</p>
+<h2>Prácticas del material Cisco Networking Essentials 3.0</h2>
+<p>Los objetivos y preguntas siguientes proceden de las guías del ZIP del proyecto. Los apuntes anteriores son explicaciones complementarias, no transcripciones oficiales.</p>
+<h3>13.1.3 — Packet Tracer: Identificación de direcciones MAC y direcciones IP</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Parte 1: Recopilar información de PDU para la comunicación de red local</li>
+<li>Parte 2: Recopilar información de PDU para la comunicación de red remota</li>
+</ul>
+<p><strong>Secuencia de trabajo indicada:</strong></p>
+<ul>
+<li>Parte 1: Recopilar información de PDU para la comunicación de red local</li>
+<li>Parte 2: Recopilar información de PDU para la comunicación de red remota</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Qué dispositivo tiene la MAC de destino que se muestra?</li>
+<li>¿Se utilizaron diferentes tipos de cables / medios para conectar dispositivos?</li>
+<li>¿Los cables cambiaron el manejo de la PDU de alguna manera?</li>
+<li>¿El punto de acceso inalámbrico hizo algo con las PDU que recibió?</li>
+<li>¿El punto de acceso cambió el direccionamiento de la PDU?</li>
+</ul>
+<p>Fuente: <code>13.1.3 Packet Tracer - Identify MAC and IP Addresses.docx</code>.</p>
+<h3>14.3.3 — Packet Tracer: observe el flujo de tráfico en una red enrutada</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Parte 1: Observar el flujo de tráfico en una LAN no enrutada</li>
+<li>Parte 2: Reconfigurar la red para enrutar entre las LAN</li>
+<li>Parte 3: Observar el flujo de tráfico en la red enrutada</li>
+</ul>
+<p><strong>Secuencia de trabajo indicada:</strong></p>
+<ul>
+<li>Parte 1: Observar el flujo de tráfico en una LAN no enrutada</li>
+<li>Parte 2: Reconfigurar la red para enrutar entre las LAN</li>
+<li>Parte 3: Observar el flujo de tráfico en la red enrutada</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Cuáles son las direcciones IP y MAC de origen y destino para la trama y el paquete?</li>
+<li>¿Por qué la dirección MAC de destino es la dirección de difusión?</li>
+<li>¿Qué hosts y otros tipos de dispositivos necesitaban procesar los paquetes de solicitud de ARP?</li>
+<li>¿Cuál es el impacto de esto en el funcionamiento eficiente de la red como está configurada actualmente?</li>
+<li>¿Qué tipo de PDU es esta?</li>
+</ul>
+<p>Fuente: <code>14.3.3 Packet Tracer - Observe Traffic Flow in a Routed Network.docx</code>.</p>
+<h2>Registro de aprendizaje</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Leer y comprender los conceptos.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizar las prácticas disponibles.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Registrar comandos, resultados y errores.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Responder las preguntas sin consultar los apuntes.</li>
+</ul>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

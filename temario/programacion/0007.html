@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tema 06 - String, substring y límites exclusivos | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Tema 06 - String, substring y límites exclusivos</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/programacion/Tema%2006%20-%20String%2C%20substring%20y%20l%C3%ADmites%20exclusivos.md">Archivo Markdown original exportado</a></p>
+<hr />
+<p>asignatura: Programación
+curso: 1º DAM
+tema: 4
+tipo: repaso
+estado: parcial
+tags:</p>
+<ul>
+<li>java</li>
+<li>string</li>
+<li>substring</li>
+<li>examen</li>
+</ul>
+<hr />
+<h1>String, substring y límites exclusivos</h1>
+<p>[[Inicio - Programación]] | [[Repaso - String, Random y estructuras de control]]</p>
+<aside class="study-callout"><div class="study-callout-title">Alcance</div><p>Resumen de la transcripción del profesor. Se clasifica provisionalmente en el Tema 04 — Utilización de objetos. Los ejemplos concretos y las preguntas de autoevaluación son ampliaciones didácticas, no preguntas oficiales del examen.</p>
+</aside>
+<h2>1. Ideas fundamentales de la sesión</h2>
+<ul>
+<li><code>substring()</code> extrae una subcadena. En Java el índice inicial se incluye y el final se excluye.</li>
+<li><code>Random.nextInt(limite)</code> excluye el límite superior; <code>Math.random()</code> excluye 1.0.</li>
+<li>Confundir un índice final con una longitud causa errores de una posición (<em>off-by-one</em>).</li>
+<li>Las convenciones varían entre lenguajes: consultar la documentación al migrar código.</li>
+<li>La generación de letras aleatorias y las estructuras condicionales se anuncian para sesiones posteriores.</li>
+</ul>
+<h2>2. Método substring()</h2>
+<pre><code class="language-java">String texto = &quot;Programacion&quot;;
+System.out.println(texto.substring(1, 4)); // rog
+System.out.println(texto.substring(5));    // amacion
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Variante</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>substring(inicio)</code></td>
+<td>Desde inicio hasta el final de la cadena</td>
+</tr>
+<tr>
+<td><code>substring(inicio, fin)</code></td>
+<td>Desde inicio incluido hasta fin excluido</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Longitud de la subcadena = fin - inicio.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Índice</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carácter</td>
+<td>P</td>
+<td><strong>r</strong></td>
+<td><strong>o</strong></td>
+<td><strong>g</strong></td>
+<td>r</td>
+<td>a</td>
+<td>m</td>
+<td>a</td>
+<td>c</td>
+<td>i</td>
+<td>o</td>
+<td>n</td>
+</tr>
+</tbody>
+</table>
+<aside class="study-callout"><div class="study-callout-title">Examen</div><p>En <code>substring(1, 4)</code> se extraen los índices 1, 2 y 3. El índice 4 es el primero que no se incluye. No es una longitud.</p>
+</aside>
+<h2>3. Límites exclusivos</h2>
+<table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Límite incluido</th>
+<th>Límite excluido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>substring(1, 4)</code></td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>azar.nextInt(6)</code></td>
+<td>0</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>Math.random()</code></td>
+<td>0.0</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+<p>La notación <code>[a,b)</code> representa un intervalo cerrado por la izquierda y abierto por la derecha.</p>
+<h2>4. Errores frecuentes (ampliación)</h2>
+<pre><code class="language-java">String texto = &quot;Hola Mundo&quot;;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>texto.substring(0, 4)</code></td>
+<td><code>Hola</code></td>
+</tr>
+<tr>
+<td><code>texto.substring(5, 10)</code></td>
+<td><code>Mundo</code></td>
+</tr>
+<tr>
+<td><code>texto.substring(5)</code></td>
+<td><code>Mundo</code></td>
+</tr>
+<tr>
+<td><code>texto.substring(0, 3)</code></td>
+<td><code>Hol</code></td>
+</tr>
+<tr>
+<td><code>texto.substring(4, 4)</code></td>
+<td>Cadena vacía</td>
+</tr>
+<tr>
+<td><code>texto.substring(6, 4)</code></td>
+<td>IndexOutOfBoundsException</td>
+</tr>
+<tr>
+<td><code>texto.substring(0, 11)</code></td>
+<td>IndexOutOfBoundsException</td>
+</tr>
+<tr>
+<td><code>texto.substring(-1, 4)</code></td>
+<td>IndexOutOfBoundsException</td>
+</tr>
+</tbody>
+</table>
+<p>Condición válida: <code>0 &lt;= inicio &lt;= fin &lt;= texto.length()</code>.</p>
+<aside class="study-callout"><div class="study-callout-title">Off-by-one</div><p>Para extraer los ocho primeros caracteres de una cadena suficientemente larga, usar <code>substring(0, 8)</code>, no <code>substring(0, 7)</code>.</p>
+</aside>
+<p>En Java los índices de String corresponden a unidades de código UTF-16, no necesariamente a caracteres visuales completos.</p>
+<h2>5. Comparación de lenguajes</h2>
+<p>Ejemplos didácticos con la cadena <code>Programacion</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Lenguaje</th>
+<th>Expresión</th>
+<th>Segundo parámetro</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Java</td>
+<td><code>texto.substring(1, 4)</code></td>
+<td>Final exclusivo</td>
+<td>rog</td>
+</tr>
+<tr>
+<td>Python</td>
+<td><code>texto[1:4]</code></td>
+<td>Final exclusivo</td>
+<td>rog</td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td><code>texto.substring(1, 4)</code></td>
+<td>Final exclusivo</td>
+<td>rog</td>
+</tr>
+<tr>
+<td>PHP</td>
+<td><code>substr($texto, 1, 4)</code></td>
+<td>Longitud</td>
+<td>rogr</td>
+</tr>
+<tr>
+<td>C#</td>
+<td><code>texto.Substring(1, 4)</code></td>
+<td>Longitud</td>
+<td>rogr</td>
+</tr>
+<tr>
+<td>C++</td>
+<td><code>texto.substr(1, 4)</code></td>
+<td>Longitud</td>
+<td>rogr</td>
+</tr>
+</tbody>
+</table>
+<p>Java rechaza un inicio mayor que el final; JavaScript <code>substring()</code> intercambia esos índices. No extrapolar este comportamiento a Java. La comparación se limita a estas operaciones, no a todos los métodos de cada lenguaje.</p>
+<h2>6. Aleatoriedad (adelanto y ampliación)</h2>
+<pre><code class="language-java">import java.util.Random;
+
+Random azar = new Random();
+int dado = azar.nextInt(6) + 1;
+char letra = (char) ('A' + azar.nextInt(26));
+</code></pre>
+<ul>
+<li>Dado: valores de 1 a 6.</li>
+<li>Letra: A a Z, códigos 65 a 90.</li>
+<li><code>nextInt(26)</code> devuelve de 0 a 25.</li>
+</ul>
+<h2>7. Condicionales (adelanto)</h2>
+<pre><code class="language-java">if (condicion) {
+    // condición verdadera
+} else {
+    // condición falsa
+}
+</code></pre>
+<pre><code class="language-mermaid">flowchart TD
+    A[Comprobar condición] --&gt; B{Verdadera?}
+    B --&gt;|Sí| C[Bloque if]
+    B --&gt;|No| D[Bloque else]
+    C --&gt; E[Continuar]
+    D --&gt; E
+</code></pre>
+<h2>8. Preguntas de autoevaluación</h2>
+<details class="study-question"><summary>1. ¿Qué devuelve <code>&quot;Programacion&quot;.substring(1, 4)</code>?</summary><div class="study-answer"><p><code>rog</code>.</p>
+</div></details>
+<details class="study-question"><summary>2. ¿Cuántas unidades extrae <code>substring(2, 7)</code>?</summary><div class="study-answer"><p>Cinco: 7 - 2.</p>
+</div></details>
+<details class="study-question"><summary>3. ¿Qué devuelve <code>&quot;Java&quot;.substring(1)</code>?</summary><div class="study-answer"><p><code>ava</code>.</p>
+</div></details>
+<details class="study-question"><summary>4. ¿Qué ocurre con <code>&quot;Java&quot;.substring(3, 1)</code>?</summary><div class="study-answer"><p>Se produce una excepción por índices inválidos.</p>
+</div></details>
+<details class="study-question"><summary>5. ¿Qué devuelve <code>&quot;Java&quot;.substring(4, 4)</code>?</summary><div class="study-answer"><p>Una cadena vacía.</p>
+</div></details>
+<details class="study-question"><summary>6. ¿Qué valores genera <code>nextInt(6)</code>?</summary><div class="study-answer"><p>Enteros de 0 a 5.</p>
+</div></details>
+<details class="study-question"><summary>7. ¿Puede Math.random() devolver exactamente 1.0?</summary><div class="study-answer"><p>No.</p>
+</div></details>
+<details class="study-question"><summary>8. ¿Cómo obtener los primeros ocho caracteres?</summary><div class="study-answer"><p><code>substring(0, 8)</code>, si la cadena tiene al menos ocho unidades de código.</p>
+</div></details>
+<details class="study-question"><summary>9. ¿Qué diferencia hay entre substring de Java y Substring de C#?</summary><div class="study-answer"><p>El segundo parámetro es el final exclusivo en Java y la longitud en C#.</p>
+</div></details>
+<details class="study-question"><summary>10. ¿Cómo generar una letra inglesa mayúscula aleatoria?</summary><div class="study-answer"><p><code>(char) ('A' + azar.nextInt(26))</code>.</p>
+</div></details>
+<h2>9. Checklist de examen</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Identificar índices inicial y final.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Calcular la longitud de una subcadena.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Predecir resultados de substring con uno o dos parámetros.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Detectar índices inválidos y errores off-by-one.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Comprender los límites de Random y Math.random().</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Diferenciar índice final de longitud.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Comprender el casting numérico a char.</li>
+</ul>
+<h2>10. Fuentes y alcance</h2>
+<p>Fuente principal: transcripción facilitada de la clase de Programación. Los ejemplos, tabla comparativa y preguntas son material didáctico complementario. El profesor recomienda consultar la documentación y practicar; no confirma preguntas concretas de examen.</p>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

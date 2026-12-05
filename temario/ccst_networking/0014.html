@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>13 IPv6 y NDP | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>13 IPv6 y NDP</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/ccst_networking/13_IPv6_y_NDP.md">Archivo Markdown original exportado</a></p>
+<h1>IPv6 y descubrimiento de vecinos</h1>
+<blockquote>
+<p>Sistemas Informáticos · CCST Networking · DAM StudyHub</p>
+</blockquote>
+<h2>Apuntes de estudio complementarios</h2>
+<p>IPv6 tiene 128 bits. Se eliminan ceros iniciales de cada hexteto y se puede usar <code>::</code> una única vez. Ejemplo: <code>2001:0db8:0000:0000:0000:0000:0000:0001</code> → <code>2001:db8::1</code>.</p>
+<p>Tipos: global unicast (habitualmente 2000::/3), link-local fe80::/10, multicast ff00::/8, loopback ::1. IPv6 no usa broadcast. NDP utiliza ICMPv6 (NS, NA, RS, RA y Redirect) para descubrimiento de vecinos y routers. SLAAC usa anuncios de router.</p>
+<pre><code class="language-text">ipv6 unicast-routing
+interface gigabitEthernet 0/0
+ ipv6 address 2001:db8:10::1/64
+ no shutdown
+</code></pre>
+<p>Verificación IOS: <code>show ipv6 interface brief</code>, <code>show ipv6 neighbors</code>. Linux: <code>ip -6 addr</code>, <code>ip -6 route</code>, <code>ip -6 neigh</code>.</p>
+<p><strong>Autoevaluación:</strong> ¿qué sustituye a ARP en IPv6?</p>
+<h2>Prácticas del material Cisco Networking Essentials 3.0</h2>
+<p>Los objetivos y preguntas siguientes proceden de las guías del ZIP del proyecto. Los apuntes anteriores son explicaciones complementarias, no transcripciones oficiales.</p>
+<h3>33.4.6 — Packet Tracer - Configuración de direccionamiento IPv6</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Parte 1: Configurar el direccionamiento IPv6 en el router</li>
+<li>Parte 2: Configurar el direccionamiento IPv6 en los servidores</li>
+<li>Parte 3: Configurar el direccionamiento IPv6 en los clientes</li>
+<li>Parte 4: Probar y verificar la conectividad de red</li>
+</ul>
+<p><strong>Secuencia de trabajo indicada:</strong></p>
+<ul>
+<li>Parte 1: Configurar el direccionamiento IPv6 en el router</li>
+<li>Parte 2: Configurar el direccionamiento IPv6 en los servidores</li>
+<li>Parte 3: Configurar el direccionamiento IPv6 en los clientes</li>
+<li>Parte 4: Probar y verificar la conectividad de red</li>
+<li>Paso 1: Habilitar el router para reenviar paquetes IPv6.</li>
+<li>Paso 2: Configurar el direccionamiento IPv6 en GigabitEthernet 0/0.</li>
+<li>Paso 3: Configurar el direccionamiento IPv6 en GigabitEthernet 1/0.</li>
+<li>Paso 4: Configurar el direccionamiento IPv6 en Serial 0/0/0.</li>
+<li>Paso 5: Verifique el direccionamiento IPv6 en R1.</li>
+<li>Paso 1: Configurar el direccionamiento IPv6 en el servidor de contabilidad.</li>
+<li>Paso 2: Configurar el direccionamiento IPv6 en el servidor CAD.</li>
+<li>Paso 1: Configurar el direccionamiento IPv6 en los clientes de ventas y facturación.</li>
+</ul>
+<p>Fuente: <code>33.4.6 Packet Tracer - Configure IPv6 Addressing.docx</code>.</p>
+<h3>33.5.4 — Laboratorio - Identificar direcciones IPv6</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Parte 1: Practicar con diferentes tipos de direcciones IPv6</li>
+<li>Parte 2: Examinar una interfaz y una dirección IPv6 de red de host</li>
+</ul>
+<p><strong>Secuencia de trabajo indicada:</strong></p>
+<ul>
+<li>Parte 1: Practicar con diferentes tipos de direcciones IPv6</li>
+<li>Parte 2: Examinar una interfaz y una dirección IPv6 de red de host</li>
+<li>Parte 1: Práctica con diferentes tipos de direcciones IPv6</li>
+<li>Paso 1: Una la dirección IPv6 con su tipo.</li>
+<li>Paso 2: Practique la compresión y descompresión de direcciones IPv6.</li>
+<li>Parte 2: Examine una interfaz y una dirección de red de host IPv6</li>
+<li>Paso 1: Revise la configuración de la dirección de red IPv6 de la PC.</li>
+<li>Paso 2: Verifique la configuración de la dirección IPv6 con el símbolo del sistema.</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Qué indica sobre la red con respecto a la dirección de unidifusión global IPv6, la dirección local única de IPv6 o la dirección de puerta de enlace IPv6?</li>
+<li>¿Qué tipo de direcciones IPv6 encontró al utilizar ipconfig /all?</li>
+</ul>
+<p>Fuente: <code>33.5.4 Lab - Identify IPv6 Addresses -.docx</code>.</p>
+<h3>34.1.4 — Packet Tracer - Detección de vecinos IPv6</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Parte 1: Red local de detección de vecinos IPv6</li>
+<li>Parte 2: Red remota de detección de vecinos IPv6</li>
+</ul>
+<p><strong>Secuencia de trabajo indicada:</strong></p>
+<ul>
+<li>Parte 1: Red local de detección de vecinos IPv6</li>
+<li>Parte 2: Red remota de detección de vecinos IPv6</li>
+<li>Parte 1: Red local de descubrimiento de vecinos IPv6</li>
+<li>Paso 1: Revise el router para ver si hay algún vecino que haya descubierto.</li>
+<li>Paso 2: Cambie al modo de simulación para capturar eventos.</li>
+<li>Parte 2: Detección de Vecinos IPv6 de una Red remota</li>
+<li>Paso 1: Capturar eventos para comunicación remota.</li>
+<li>Paso 2: Examine las salidas del router.</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Por qué están presentes PDU ND?</li>
+<li>¿Qué cambió en el direccionamiento de Capa 3?</li>
+<li>¿Qué direcciones de capa 2 se muestran?</li>
+<li>¿Hay alguna diferencia entre las capas de entrada y salida para la capa 2?</li>
+<li>¿Qué direcciones se muestran para lo siguiente?</li>
+</ul>
+<p>Fuente: <code>34.1.4 Packet Tracer - IPv6 Neighbor Discovery.docx</code>.</p>
+<h2>Registro de aprendizaje</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Leer y comprender los conceptos.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizar las prácticas disponibles.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Registrar comandos, resultados y errores.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Responder las preguntas sin consultar los apuntes.</li>
+</ul>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

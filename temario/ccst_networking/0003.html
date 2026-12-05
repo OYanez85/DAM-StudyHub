@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>02 Medios fisicos Ethernet NIC | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>02 Medios fisicos Ethernet NIC</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/ccst_networking/02_Medios_fisicos_Ethernet_NIC.md">Archivo Markdown original exportado</a></p>
+<h1>Medios físicos, Ethernet y tarjetas de red</h1>
+<blockquote>
+<p>Sistemas Informáticos · CCST Networking · DAM StudyHub</p>
+</blockquote>
+<h2>Apuntes de estudio complementarios</h2>
+<p>El cableado de cobre Ethernet utiliza pares trenzados; la fibra transporta luz y permite distancias mayores según el estándar. Cat 6A admite 10GBASE-T hasta 100 m en un canal conforme a la norma. Un conector RJ45 (8P8C) no garantiza por sí solo la categoría del enlace.</p>
+<p>T568B, pines 1–8: blanco/naranja, naranja, blanco/verde, azul, blanco/azul, verde, blanco/marrón, marrón. T568A intercambia los pares verde y naranja. Para cable directo se usa el mismo esquema en ambos extremos. Comprueba continuidad y, si necesitas certificar 10 GbE, utiliza certificación de canal adecuada.</p>
+<p>Una NIC tiene una dirección MAC y negocia velocidad y dúplex. Ethernet II incluye MAC destino, MAC origen, EtherType, carga útil y FCS (este último puede no aparecer en una captura).</p>
+<pre><code class="language-bash">ip -br link
+ip -s link
+ethtool enp3s0
+</code></pre>
+<p>Sustituye <code>enp3s0</code> por la interfaz real. En Windows: <code>getmac /v</code> y <code>Get-NetAdapter</code> (PowerShell).</p>
+<p><strong>Autoevaluación:</strong> ¿Por qué un enlace puede negociar 1 Gb/s aunque el cable sea Cat 6A?</p>
+<h2>Prácticas del material Cisco Networking Essentials 3.0</h2>
+<p>Los objetivos y preguntas siguientes proceden de las guías del ZIP del proyecto. Los apuntes anteriores son explicaciones complementarias, no transcripciones oficiales.</p>
+<h3>18.2.3 — Laboratorio: Ver la información de una NIC inalámbrica y cableada</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Parte 1: Identificar y trabajar con NIC de PC</li>
+<li>Parte 2: Identifcar y utilizar los iconos de red de la bandeja del sistema</li>
+</ul>
+<p><strong>Secuencia de trabajo indicada:</strong></p>
+<ul>
+<li>Parte 1: Identificar y trabajar con NIC de PC</li>
+<li>Parte 2: Identifcar y utilizar los iconos de red de la bandeja del sistema</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Cuál es el Identificador de conjunto de servicios (SSID) para el enrutador inalámbrico de la conexión?</li>
+<li>¿Cuál es la velocidad de la conexión inalámbrica?</li>
+<li>¿Cuál es la dirección MAC de la NIC inalámbrica?</li>
+<li>¿Por qué activaría más de una NIC en una PC?</li>
+</ul>
+<p>Fuente: <code>18.2.3 Lab - View Wireless and Wired NIC Information.docx</code>.</p>
+<h3>21.1.4 — Laboratorio - Determinar la dirección MAC de un host</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Determinar la dirección MAC de una computadora con Windows conectada a una red Ethernet a través del comando ipconfig /all.</li>
+<li>Analizar una dirección MAC para determinar cuál es el fabricante.</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Cuántas direcciones MAC detectó en su PC?</li>
+<li>¿Cuántos proveedores diferentes detectó?</li>
+<li>¿Por qué una computadora puede tener más de una dirección MAC?</li>
+<li>¿Con qué otro nombre se conoce la dirección MAC?</li>
+</ul>
+<p>Fuente: <code>21.1.4 Lab - Determine the MAC Address of a Host.docx</code>.</p>
+<h3>21.2.7 — Laboratorio: utilice Wireshark para examinar tramas de Ethernet</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Parte 1: Examinar los campos de encabezado de una trama de Ethernet II</li>
+<li>Parte 2: Utilizar Wireshark para capturar y analizar tramas de Ethernet</li>
+</ul>
+<p><strong>Secuencia de trabajo indicada:</strong></p>
+<ul>
+<li>Parte 1: Examinar los campos de encabezado de una trama de Ethernet II</li>
+<li>Parte 2: Utilizar Wireshark para capturar y analizar tramas de Ethernet</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Qué característica significativa tiene el contenido del campo de dirección de destino?</li>
+<li>¿Por qué envía la PC un ARP de difusión antes de enviar la primera solicitud de ping?</li>
+<li>¿Cuál es la dirección MAC del origen en la primera trama?</li>
+<li>¿Cuál es el ID de proveedor (OUI) de la NIC de origen en la respuesta ARP?</li>
+<li>¿Qué porción de la dirección MAC corresponde al OUI?</li>
+</ul>
+<p>Fuente: <code>21.2.7 Lab - Use Wireshark to Examine Ethernet Frames.docx</code>.</p>
+<h2>Registro de aprendizaje</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Leer y comprender los conceptos.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizar las prácticas disponibles.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Registrar comandos, resultados y errores.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Responder las preguntas sin consultar los apuntes.</li>
+</ul>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

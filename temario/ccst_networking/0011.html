@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>10 Cisco IOS | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>10 Cisco IOS</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/ccst_networking/10_Cisco_IOS.md">Archivo Markdown original exportado</a></p>
+<h1>Cisco IOS: CLI y comandos show</h1>
+<blockquote>
+<p>Sistemas Informáticos · CCST Networking · DAM StudyHub</p>
+</blockquote>
+<h2>Apuntes de estudio complementarios</h2>
+<table>
+<thead>
+<tr>
+<th>Prompt</th>
+<th>Modo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Router&gt;</code></td>
+<td>EXEC usuario</td>
+</tr>
+<tr>
+<td><code>Router#</code></td>
+<td>EXEC privilegiado</td>
+</tr>
+<tr>
+<td><code>Router(config)#</code></td>
+<td>Configuración global</td>
+</tr>
+<tr>
+<td><code>Router(config-if)#</code></td>
+<td>Configuración de interfaz</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">enable
+configure terminal
+hostname R1
+end
+show running-config
+show startup-config
+show ip interface brief
+show interfaces
+show version
+copy running-config startup-config
+</code></pre>
+<p><code>?</code> muestra ayuda contextual, Tab completa comandos, <code>exit</code> retrocede un nivel y <code>end</code> vuelve a EXEC privilegiado. Los comandos disponibles dependen del equipo y versión.</p>
+<p><strong>Autoevaluación:</strong> ¿qué ocurre tras reiniciar si solo cambiaste running-config?</p>
+<h2>Prácticas del material Cisco Networking Essentials 3.0</h2>
+<p>Los objetivos y preguntas siguientes proceden de las guías del ZIP del proyecto. Los apuntes anteriores son explicaciones complementarias, no transcripciones oficiales.</p>
+<h3>27.2.6 — Packet Tracer - Navega por el IOS</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Parte 1: Establecer conexiones básicas, acceder a la CLI y explorar la Ayuda</li>
+<li>Parte 2: Explorar los modos EXEC</li>
+<li>Parte 3: Configurar el reloj (tiempo)</li>
+<li>Antecedentes/Escenario</li>
+<li>En esta actividad, practicará las habilidades necesarias para navegar dentro de Cisco IOS, tales como los distintos modos de acceso de usuario, diversos modos de configuración y comandos comunes que se utilizan habitualmente. También practicará el acceso a la ayuda contextual mediante la configuración del comando clock.</li>
+</ul>
+<p><strong>Secuencia de trabajo indicada:</strong></p>
+<ul>
+<li>Parte 1: Establecer conexiones básicas, acceder a la CLI y explorar la Ayuda</li>
+<li>Parte 2: Explorar los modos EXEC</li>
+<li>Parte 3: Configurar el reloj (tiempo)</li>
+<li>Paso 2: Establecer una sesión de terminal con el S1.</li>
+<li>Paso 3: Examinar la ayuda de IOS.</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Cuál es el parámetro de bits por segundo?</li>
+<li>¿Cuál es la petición de entrada que aparece en la pantalla?</li>
+<li>¿Qué comando comienza con la letra “C”?</li>
+<li>¿Qué comandos se muestran?</li>
+<li>¿Qué información se muestra para el comando enable?</li>
+</ul>
+<p>Fuente: <code>27.2.6 Packet Tracer - Navigate the IOS.docx</code>.</p>
+<h3>27.3.3 — Packet Tracer: Utilizar los comandos show de Cisco IOS</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Utilizar los comandos show de Cisco IOS</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Cuántas rutas aparecen en la tabla?</li>
+<li>¿Qué interfaz se encuentra activa y en funcionamiento?</li>
+<li>¿Qué paquete de tecnología está habilitado en este momento en el router?</li>
+<li>¿Qué protocolos están habilitados actualmente en el enrutador?</li>
+<li>¿Cuál es la salida?</li>
+</ul>
+<p>Fuente: <code>27.3.3 Packet Tracer - Use Cisco IOS Show Commands.docx</code>.</p>
+<h2>Registro de aprendizaje</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Leer y comprender los conceptos.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizar las prácticas disponibles.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Registrar comandos, resultados y errores.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Responder las preguntas sin consultar los apuntes.</li>
+</ul>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

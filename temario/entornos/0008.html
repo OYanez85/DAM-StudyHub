@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tema 2.2 - Cortocircuito, simulacion de dados y exportacion de proyectos | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>Tema 2.2 - Cortocircuito, simulacion de dados y exportacion de proyectos</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/entornos/Tema%202.2%20-%20Cortocircuito%2C%20simulacion%20de%20dados%20y%20exportacion%20de%20proyectos.md">Archivo Markdown original exportado</a></p>
+<hr />
+<p>title: &quot;Cortocircuito, simulación de dados y exportación de proyectos&quot;
+asignatura: Entornos de Desarrollo
+curso: 1.º DAM
+tema: 2
+tags:</p>
+<ul>
+<li>DAM</li>
+<li>entornos-de-desarrollo</li>
+<li>java</li>
+<li>operadores-logicos</li>
+<li>pruebas</li>
+<li>IDE
+tipo: apuntes</li>
+</ul>
+<hr />
+<h1>Tema 2 — Cortocircuito, simulación de dados y exportación de proyectos</h1>
+<aside class="study-callout"><div class="study-callout-title">Resumen</div><p>La tutoría finaliza el Tema 2 mediante una demostración de un algoritmo de dados, la evaluación en cortocircuito y la exportación de proyectos entre entornos de desarrollo. Se insiste en verificar el código guardado antes de compartirlo.</p>
+</aside>
+<h2>1. Evaluación en cortocircuito</h2>
+<p>La evaluación en cortocircuito (<em>short-circuit evaluation</em>) permite evitar la evaluación de una parte de una expresión lógica cuando su resultado ya se conoce.</p>
+<p>En Java:</p>
+<table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Significado</th>
+<th>Cuándo se omite el segundo operando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&amp;&amp;</code></td>
+<td>AND lógico</td>
+<td>Cuando el primero es <code>false</code></td>
+</tr>
+<tr>
+<td><code>||</code></td>
+<td>OR lógico</td>
+<td>Cuando el primero es <code>true</code></td>
+</tr>
+</tbody>
+</table>
+<p>Java evalúa los operandos de izquierda a derecha. Los paréntesis determinan la agrupación de expresiones, pero no obligan a evaluar un operando que el cortocircuito permite omitir.</p>
+<h3>Ejemplo complementario en Java</h3>
+<pre><code class="language-java">if (numero != 0 &amp;&amp; 100 / numero &gt; 5) {
+    System.out.println(&quot;Condición cumplida&quot;);
+}
+</code></pre>
+<p>Si <code>numero</code> vale cero, la primera condición es falsa y no se realiza la división. Así se evita una división por cero.</p>
+<pre><code class="language-mermaid">flowchart TD
+    A[Evaluar condición A] --&gt; B{A es verdadera?}
+    B --&gt;|No| C[Resultado falso]
+    B --&gt;|Sí| D[Evaluar condición B]
+    D --&gt; E[Resultado de B]
+</code></pre>
+<aside class="study-callout"><div class="study-callout-title">Para el examen</div><p>En <code>A &amp;&amp; B</code>, si A es falsa, B no se evalúa. En <code>A || B</code>, si A es verdadera, B no se evalúa.</p>
+</aside>
+<h2>2. Optimización de expresiones booleanas</h2>
+<p>El profesor explica que el orden de las condiciones puede aumentar las oportunidades de cortocircuito y evitar comprobaciones innecesarias.</p>
+<p>Como ampliación didáctica, si las condiciones son independientes y no tienen efectos secundarios, puede convenir:</p>
+<ul>
+<li>En un AND, comprobar primero una condición barata o con alta probabilidad de ser falsa.</li>
+<li>En un OR, comprobar primero una condición barata o con alta probabilidad de ser verdadera.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Precaución</div><p>Cambiar el orden no siempre es equivalente: puede modificar los efectos secundarios, las excepciones o el comportamiento del programa. La claridad y la corrección tienen prioridad sobre la microoptimización.</p>
+</aside>
+<h2>3. Simulación de un dado</h2>
+<p>El profesor ejecuta un algoritmo que asigna resultados de impacto a las tiradas. En la transcripción aparecen las categorías fallo, impacto mínimo, impacto máximo y muerte segura. Se observan los ejemplos de tirada 3 (impacto mínimo) y tirada 5 (impacto máximo).</p>
+<p>El código original no aparece completo, por lo que no se puede reconstruir con certeza la correspondencia de todos los valores ni el intervalo utilizado. La mención del cero es ambigua y no demuestra que el algoritmo lo genere.</p>
+<h3>Ampliación didáctica: dado convencional de seis caras</h3>
+<pre><code class="language-java">import java.util.Random;
+
+public class Dado {
+    public static void main(String[] args) {
+        Random random = new Random();
+        int tirada = random.nextInt(6) + 1;
+        System.out.println(&quot;La tirada es: &quot; + tirada);
+    }
+}
+</code></pre>
+<p>Alternativa:</p>
+<pre><code class="language-java">int tirada = (int) (Math.random() * 6) + 1;
+</code></pre>
+<p>Ambas expresiones generan valores enteros entre 1 y 6. Estos ejemplos son complementarios, no una reproducción del código del profesor.</p>
+<h2>4. Validación y pruebas del código</h2>
+<p>Durante la demostración se producen varias tiradas y el profesor comprueba si aparecen distintos valores. También propone imprimir el valor del dado junto al resultado para facilitar la comprobación.</p>
+<p>Una secuencia corta puede contener valores repetidos sin que exista un error en la generación aleatoria.</p>
+<h3>Ampliación: estrategia de pruebas</h3>
+<ul>
+<li>Comprobar que los valores pertenecen al intervalo previsto.</li>
+<li>Probar de forma controlada cada valor posible y su categoría esperada.</li>
+<li>Ejecutar muchas tiradas para observar su distribución.</li>
+<li>No confundir una prueba estadística con una prueba de la lógica de clasificación.</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Relación con el Tema 3</div><p>Separar la generación aleatoria de la clasificación permite probar cada componente de manera independiente.</p>
+</aside>
+<h2>5. Codificación de caracteres</h2>
+<p>El profesor observa problemas al mostrar caracteres acentuados en la salida del programa.</p>
+<p>Como ampliación, conviene comprobar que el archivo fuente, el compilador y la consola utilizan codificaciones compatibles, preferiblemente UTF-8. Por ejemplo:</p>
+<pre><code class="language-bash">javac -encoding UTF-8 Dado.java
+java Dado
+</code></pre>
+<p>Este comando fija la codificación del fuente durante la compilación, pero no garantiza por sí solo que la terminal muestre correctamente todos los caracteres.</p>
+<h2>6. Exportación e importación de proyectos</h2>
+<p>El profesor exporta el proyecto desde NetBeans y abre el archivo fuente en otro entorno. Los IDE mencionados incluyen NetBeans, Visual Studio Code e IntelliJ IDEA. Eclipse forma parte de los entornos estudiados en el Tema 2.</p>
+<p>El código fuente Java puede reutilizarse en distintos IDE. Sin embargo, la configuración específica de un proyecto no siempre es directamente compatible.</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Portabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Archivos <code>.java</code></td>
+<td>Reutilizables si se conservan paquetes y dependencias</td>
+</tr>
+<tr>
+<td><code>pom.xml</code></td>
+<td>Facilita la importación de proyectos Maven compatibles</td>
+</tr>
+<tr>
+<td>Configuración del IDE</td>
+<td>Puede requerir adaptación</td>
+</tr>
+<tr>
+<td><code>.class</code> y <code>.jar</code></td>
+<td>Requieren un entorno de ejecución compatible</td>
+</tr>
+</tbody>
+</table>
+<h3>Incidencia de la demostración</h3>
+<p>La primera exportación no contenía los cambios que el profesor esperaba porque no había guardado correctamente el código. Guardó el proyecto, repitió la exportación y volvió a enviarlo con una aclaración.</p>
+<pre><code class="language-mermaid">flowchart TD
+    A[Editar código] --&gt; B[Guardar archivos]
+    B --&gt; C[Compilar y ejecutar]
+    C --&gt; D{Resultado correcto?}
+    D --&gt;|No| A
+    D --&gt;|Sí| E[Exportar proyecto]
+    E --&gt; F[Abrir y verificar copia exportada]
+    F --&gt; G[Compartir archivo]
+</code></pre>
+<h3>Lista de comprobación antes de entregar una práctica</h3>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Guardar todos los archivos.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Compilar y ejecutar el programa.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Verificar los resultados y los casos límite.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Exportar el proyecto con sus fuentes y configuración necesaria.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Abrir la copia exportada y comprobar su contenido.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Entregar la versión correcta.</li>
+</ul>
+<h2>7. Conceptos clave para el examen</h2>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Definición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cortocircuito</td>
+<td>Omisión de operandos cuya evaluación ya no es necesaria</td>
+</tr>
+<tr>
+<td>AND lógico</td>
+<td>Verdadero únicamente cuando ambos operandos son verdaderos</td>
+</tr>
+<tr>
+<td>OR lógico</td>
+<td>Verdadero cuando al menos un operando es verdadero</td>
+</tr>
+<tr>
+<td>Número pseudoaleatorio</td>
+<td>Valor generado mediante un algoritmo que simula aleatoriedad</td>
+</tr>
+<tr>
+<td>UTF-8</td>
+<td>Codificación de caracteres Unicode</td>
+</tr>
+<tr>
+<td>Exportación</td>
+<td>Preparación de una copia transferible de archivos o proyecto</td>
+</tr>
+<tr>
+<td>Importación</td>
+<td>Incorporación de archivos o proyectos a un entorno de desarrollo</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Autoevaluación</h2>
+<h3>1. ¿Cuándo deja de evaluar Java una expresión AND con <code>&amp;&amp;</code>?</h3>
+<details class="study-question"><summary>Respuesta</summary><div class="study-answer"><p>Cuando el operando izquierdo es falso.</p>
+</div></details>
+<h3>2. ¿Cuándo se produce cortocircuito con <code>||</code>?</h3>
+<details class="study-question"><summary>Respuesta</summary><div class="study-answer"><p>Cuando el operando izquierdo es verdadero.</p>
+</div></details>
+<h3>3. ¿Por qué importa el orden de las condiciones?</h3>
+<details class="study-question"><summary>Respuesta</summary><div class="study-answer"><p>Porque puede evitar evaluaciones innecesarias y también afectar a excepciones o efectos secundarios.</p>
+</div></details>
+<h3>4. ¿Qué diferencia existe entre <code>&amp;&amp;</code> y <code>&amp;</code> con operandos booleanos?</h3>
+<details class="study-question"><summary>Respuesta</summary><div class="study-answer"><p>El primero permite cortocircuito; el segundo evalúa ambos operandos.</p>
+</div></details>
+<h3>5. ¿Cómo se genera un dado convencional con Random?</h3>
+<details class="study-question"><summary>Respuesta</summary><div class="study-answer"><p>Con random.nextInt(6) + 1.</p>
+</div></details>
+<h3>6. ¿Las tiradas repetidas demuestran que un dado está trucado?</h3>
+<details class="study-question"><summary>Respuesta</summary><div class="study-answer"><p>No. Las repeticiones son compatibles con la aleatoriedad.</p>
+</div></details>
+<h3>7. ¿Por qué conviene imprimir la tirada y su resultado?</h3>
+<details class="study-question"><summary>Respuesta</summary><div class="study-answer"><p>Para comprobar que la clasificación corresponde al valor generado.</p>
+</div></details>
+<h3>8. ¿Qué puede causar una visualización incorrecta de tildes?</h3>
+<details class="study-question"><summary>Respuesta</summary><div class="study-answer"><p>Una incompatibilidad de codificación entre el archivo, las herramientas y la consola.</p>
+</div></details>
+<h3>9. ¿Qué debe hacerse antes de exportar un proyecto?</h3>
+<details class="study-question"><summary>Respuesta</summary><div class="study-answer"><p>Guardar, compilar, ejecutar y verificar los archivos; posteriormente comprobar la copia exportada.</p>
+</div></details>
+<h3>10. ¿Puede reutilizarse el código Java entre diferentes IDE?</h3>
+<details class="study-question"><summary>Respuesta</summary><div class="study-answer"><p>Sí, aunque puede ser necesario adaptar la configuración, los paquetes y las dependencias.</p>
+</div></details>
+<h2>9. Indicaciones del profesor</h2>
+<ul>
+<li>Se da por finalizado el Tema 2.</li>
+<li>Se prevén aproximadamente tres o cuatro sesiones para el Tema 3; es una estimación, no un calendario confirmado.</li>
+<li>Posteriormente se trabajará UML como herramienta gráfica para el análisis y diseño de aplicaciones orientadas a objetos.</li>
+<li>Las dudas pueden plantearse por el buzón o correo electrónico de la asignatura.</li>
+</ul>
+<h2>10. Apuntes relacionados</h2>
+<ul>
+<li>[[ED - T2 - Ubuntu Desktop y maquinas virtuales]]</li>
+<li>[[ED - T2 - Java en Linux, IDE, Docker y Kubernetes]]</li>
+<li>[[ED - T1 - Bytecode, JVM y portabilidad]]</li>
+</ul>
+<aside class="study-callout"><div class="study-callout-title">Conclusión</div><p>El código debe ser correcto, verificable y transferible. El cortocircuito permite evitar evaluaciones innecesarias; las pruebas ayudan a verificar el comportamiento y la revisión de la exportación evita entregar versiones incompletas.</p>
+</aside>
+<aside class="study-callout"><div class="study-callout-title">Criterio de elaboración</div><p>Apuntes basados en la transcripción facilitada. Los ejemplos de código, las tablas técnicas y las preguntas de autoevaluación son ampliaciones didácticas. No se dispone del código original completo del dado ni del formato exacto del archivo exportado.</p>
+</aside>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>

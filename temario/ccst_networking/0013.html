@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>12 ICMP diagnostico | DAM StudyHub</title><link rel="stylesheet" href="../../estilos.css"><link rel="stylesheet" href="../../temario/lectura.css"></head><body><header><nav aria-label="Navegación"><a href="../../index.html">Página principal</a><a href="../../mis-apuntes.html">Área personal</a></nav><strong>DAM StudyHub</strong><span class="identidad">Entrega T2</span></header><main class="lectura"><h1>12 ICMP diagnostico</h1><p><a href="index.html">← Volver a la asignatura</a> · <a href="../../apuntes/ccst_networking/12_ICMP_diagnostico.md">Archivo Markdown original exportado</a></p>
+<h1>ICMP, ping, traceroute y diagnóstico</h1>
+<blockquote>
+<p>Sistemas Informáticos · CCST Networking · DAM StudyHub</p>
+</blockquote>
+<h2>Apuntes de estudio complementarios</h2>
+<p>ICMP transporta mensajes de control y error. Ping usa Echo Request/Reply. Traceroute explora saltos mediante TTL/Hop Limit y respuestas de tiempo excedido. La ausencia de respuesta no prueba que un dispositivo esté apagado.</p>
+<p>Método ascendente: enlace físico → IP/prefijo → gateway → ruta remota → DNS → aplicación.</p>
+<table>
+<thead>
+<tr>
+<th>Linux</th>
+<th>Windows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ip addr</code></td>
+<td><code>ipconfig /all</code></td>
+</tr>
+<tr>
+<td><code>ip route</code></td>
+<td><code>route print</code></td>
+</tr>
+<tr>
+<td><code>ping -c 4 HOST</code></td>
+<td><code>ping HOST</code></td>
+</tr>
+<tr>
+<td><code>traceroute HOST</code></td>
+<td><code>tracert HOST</code></td>
+</tr>
+<tr>
+<td><code>ip neigh</code></td>
+<td><code>arp -a</code></td>
+</tr>
+</tbody>
+</table>
+<p>Registra resultados antes y después de cambiar un parámetro. Evita cambiar varios elementos simultáneamente.</p>
+<h2>Prácticas del material Cisco Networking Essentials 3.0</h2>
+<p>Los objetivos y preguntas siguientes proceden de las guías del ZIP del proyecto. Los apuntes anteriores son explicaciones complementarias, no transcripciones oficiales.</p>
+<h3>17.1.6 — Packet Tracer: Usar el comando ping</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Usar el comando ping para identificar configuraciones incorrectas en una PC.</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Cuáles PC tienen problemas para conectarse al servidor Web?</li>
+<li>¿Obtuvo una respuesta al ping? ¿Qué dirección IP se muestra en la respuesta, en caso de existir alguna?</li>
+<li>¿El ping produjo una respuesta? ¿Qué dirección IP se devolvió, si la hay?</li>
+<li>¿El ping produjo una respuesta? De ser así, entonces la PC puede comunicarse con el servidor Web a través de la dirección IP, pero no a través del nombre de dominio. Esto puede indicar un problema en la configuración del servidor DNS en la PC.</li>
+</ul>
+<p>Fuente: <code>17.1.6 Packet Tracer - Use the ping Command.docx</code>.</p>
+<h3>29.2.6 — Packet Tracer: Identificación del direccionamiento IPv4 e IPv6</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Parte 1: Completar la documentación de la tabla de direccionamiento</li>
+<li>Parte 2: Probar la conectividad mediante el comando ping</li>
+<li>Parte 3: Descubrir la ruta mediante su rastreo</li>
+</ul>
+<p><strong>Secuencia de trabajo indicada:</strong></p>
+<ul>
+<li>Parte 1: Completar la documentación de la tabla de direccionamiento</li>
+<li>Parte 2: Probar la conectividad mediante el comando ping</li>
+<li>Parte 3: Descubrir la ruta mediante su rastreo</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿El resultado fue correcto?</li>
+<li>¿Qué direcciones se encontraron en el camino?</li>
+<li>¿A qué interfaces se asocian las cuatro direcciones?</li>
+</ul>
+<p>Fuente: <code>29.2.6 Packet Tracer - Verify IPv4 and IPv6 Addressing.docx</code>.</p>
+<h3>29.2.7 — Packet Tracer - Use Ping y Traceroute para probar la conectividad de red</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>Parte 1: Probar y restaurar la conectividad IPv4</li>
+<li>Parte 2: Probar y restaurar la conectividad IPv6</li>
+<li>Escenario</li>
+<li>En esta actividad, hay problemas de conectividad. Además de reunir y registrar información acerca de la red, localizará los problemas e implementará soluciones razonables para restaurar la conectividad.</li>
+</ul>
+<p><strong>Secuencia de trabajo indicada:</strong></p>
+<ul>
+<li>Parte 1: Probar y restaurar la conectividad IPv4</li>
+<li>Parte 2: Probar y restaurar la conectividad IPv6</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Cuál es la última dirección IPv4 a la que se llegó correctamente?</li>
+<li>¿Cuál es la otra?</li>
+<li>¿Cuáles son?</li>
+<li>¿Cuál es el error?</li>
+<li>¿Qué solución propondría para corregir el problema?</li>
+</ul>
+<p>Fuente: <code>29.2.7 Packet Tracer - Use Ping and Traceroute to Test Network Connectivity.docx</code>.</p>
+<h3>29.3.1 — Packet Tracer - Utilice ICMP para probar y corregir la conectividad de red</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>En esta actividad de Packet Tracer, utilizará ICMP para probar la conectividad de la red y localizar problemas de red. También corregirá problemas de configuración simples y restaurará la conectividad a la red.</li>
+<li>Use ICMP para localizar problemas de conectividad.</li>
+<li>Configure los dispositivos de red para corregir problemas de conectividad.</li>
+</ul>
+<p>Fuente: <code>29.3.1 Packet Tracer - Use ICMP to Test and Correct Network Connectivity.docx</code>.</p>
+<h3>36.4.10 — Laboratorio - Solucionar problemas utilizando utilidades de red</h3>
+<p><strong>Objetivos de la guía:</strong></p>
+<ul>
+<li>=   Interpretar el resultado de las utilidades de la línea de comandos de la red que se usan con frecuencia.</li>
+<li>=   Determinar qué utilidad de red puede proporcionar la información necesaria para realizar las actividades de solución de problemas en una estrategia ascendente de solución de problemas.</li>
+</ul>
+<p><strong>Secuencia de trabajo indicada:</strong></p>
+<ul>
+<li>Parte 1: Conexiones de red</li>
+<li>Paso 1: Conectarse a una red inalámbrica.</li>
+<li>Paso 2: Verificar que el adaptador de red esté funcionando.</li>
+<li>Paso 3: Confirmar la configuración de red correcta.</li>
+<li>Parte 2: Conectividad externa</li>
+<li>Paso 1: Probar la conectividad externa.</li>
+<li>Paso 2: Pruebe la conectividad de la capa de aplicaciones.</li>
+</ul>
+<p><strong>Preguntas de la práctica:</strong></p>
+<ul>
+<li>¿Cuál es el nombre de una conexión inalámbrica disponible?</li>
+<li>¿Está habilitado DHCP en la PC?</li>
+<li>¿Cuándo finaliza el arrendamiento DHCP?</li>
+<li>¿Fue el comando ping exitoso?</li>
+<li>¿Qué problemas pueden hacer que una computadora reciba una dirección APIPA?</li>
+</ul>
+<p>Fuente: <code>36.4.10 Lab - Troubleshoot Using Network Utilities.docx</code>.</p>
+<h2>Registro de aprendizaje</h2>
+<ul>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Leer y comprender los conceptos.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Realizar las prácticas disponibles.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Registrar comandos, resultados y errores.</li>
+<li class="study-task"><input type="checkbox" aria-label="Marcar tarea"> Responder las preguntas sin consultar los apuntes.</li>
+</ul>
+</main><footer>Proyecto académico · Selección de apuntes de estudio</footer></body></html>
